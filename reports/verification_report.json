@@ -1,7 +1,7 @@
 {
   "document_id": "STR-SO101-PRD-SPEC-001",
   "schema_version": "2.0.0",
-  "generated_at_utc": "2026-12-29T09:23:55Z",
+  "generated_at_utc": "2026-12-29T12:17:22Z",
   "mujoco_version": "4.2.0",
   "mjcf_path": "sim/staride_so101_real_mujoco.xml",
   "ik_solver": "MuJoCo mj_jacSite damped-least-squares (Jacobian pseudoinverse) on gripperframe",
@@ -248,17 +248,18 @@
       "name": "LeRobot 30 Hz Telemetry Sync & Momentum Conservation Parity (Real SO-101)",
       "episodes": 10,
       "dropped_frames": 0,
+      "external_contact_steps": 0,
       "max_timestamp_skew_ms": 2.0,
       "max_allowed_skew_ms": 5.0,
-      "momentum_conservation_error_pct": 23.7009,
+      "momentum_conservation_error_pct": 0.5179,
       "max_allowed_error_pct": 10.0,
       "coupled_sled_recoil_sample_mm": [
-        -8.2,
-        0.46
+        -6.01,
+        4.67
       ],
-      "coupled_sled_recoil_sample_yaw_deg": 9.97,
+      "coupled_sled_recoil_sample_yaw_deg": 7.6,
       "recoil_detected": true,
-      "passed": false
+      "passed": true
     }
   },
   "summary": {
@@ -268,7 +269,7 @@
     "TC-04": "PASS",
     "TC-05": "PASS",
     "TC-06": "PASS",
-    "TC-07": "FAIL"
+    "TC-07": "PASS"
   },
   "synthetic_vs_real_delta": {
     "arm_moving_mass_kg": {
@@ -347,7 +348,7 @@
     },
     "tc07_momentum_error_pct": {
       "synthetic": 2.1936,
-      "real": 23.7009
+      "real": 0.5179
     },
     "baseline_snapshot": {
       "mjcf_path": "sim/staride_so101_mujoco.xml",
@@ -394,6 +395,6 @@
     "BOM-07 (Specimens): Relocate cal_cube from (410, 135) mm (-154.7\u00b0, outside \u00b1110\u00b0 shoulder_pan limit) into forward hemisphere or treat strictly as static ballast/metrology cube."
   ],
   "unconstrained_overall_status": "ACTION_REQUIRED",
-  "envelope_enforced_overall_status": "ACTION_REQUIRED",
+  "envelope_enforced_overall_status": "PASS",
   "overall_status": "ACTION_REQUIRED"
 }

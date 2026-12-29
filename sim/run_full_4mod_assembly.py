@@ -465,10 +465,15 @@ def render_hud_frame(
 # ---------------------------------------------------------------------------
 # Main Rollout Engine
 # ---------------------------------------------------------------------------
-def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
+def run_assembly(stage: int = 1, record_video: bool = True, out_suffix: Optional[str] = None, yaw_rw_nm: float = 0.0, xy_rcs_n: float = 0.0) -> dict:
     assert stage in (1, 2)
     lock_robot = (stage == 1)
     lock_target = True  # target sled clamped for precise rail docking in both Stage 1 & 2
+
+    suffix = out_suffix if out_suffix is not None else ("" if stage == 1 else f"_stage{stage}")
+    video_path = RENDER_DIR / f"real_4module_assembly{suffix}.mp4"
+    traj_path = ROOT / "reports" / f"assembly_trajectory_4mod{suffix}.json"
+    report_path = ROOT / "reports" / f"dexterity_4mod_report{suffix}.json"
 
     model = mujoco.MjModel.from_xml_path(str(MJCF_PATH))
     enhance_scene(model)
@@ -512,8 +517,8 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
     vw = None
     if record_video:
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
-        vw = cv2.VideoWriter(str(VIDEO_PATH), fourcc, VIDEO_FPS, (FRAME_W, FRAME_H))
-        assert vw.isOpened(), f"Failed to open VideoWriter: {VIDEO_PATH}"
+        vw = cv2.VideoWriter(str(video_path), fourcc, VIDEO_FPS, (FRAME_W, FRAME_H))
+        assert vw.isOpened(), f"Failed to open VideoWriter: {video_path}"
 
     # Audit & telemetry accumulators
     step_count = 0
@@ -526,6 +531,7 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
     max_knock_name = "none"
     peak_tau2_kgcm = 0.0
     max_recoil_mm = 0.0
+    max_sled_yaw_deg = 0.0
     module_metrics: Dict[str, dict] = {}
     saved_keyframes: Dict[str, str] = {}
     captured_pick_kf = set()
@@ -569,9 +575,10 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
             renderer, data, cam, phase_label, tcp_err_mm,
             min_dist_mm, int(data.ncon), jaw_n, tau2_kgcm, stage,
         )
-        out = RENDER_DIR / filename
+        out_name = filename.replace("real_4mod_", f"real_4mod{suffix}_") if suffix else filename
+        out = RENDER_DIR / out_name
         Image.fromarray(rgb_hud).save(str(out))
-        saved_keyframes[filename] = str(out.relative_to(ROOT)).replace("\\", "/")
+        saved_keyframes[out_name] = str(out.relative_to(ROOT)).replace("\\", "/")
         print(f"  [KF] Saved {out.relative_to(ROOT)}")
 
     def run_segment(
@@ -587,7 +594,7 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
         start_xyz: Optional[np.ndarray] = None,
     ) -> dict:
         nonlocal q_ref, step_count, worst_pen_global, worst_pen_pair, worst_pen_phase
-        nonlocal max_knock_mm, max_knock_name, peak_tau2_kgcm, max_recoil_mm
+        nonlocal max_knock_mm, max_knock_name, peak_tau2_kgcm, max_recoil_mm, max_sled_yaw_deg
 
         steps = max(1, int(round(dur_s / DT)))
         q_cmd = q_ref.copy()
@@ -620,7 +627,7 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
                     model, ids, cur_target, pitch_deg,
                     robot_pose_xyyaw=(rx, ry, ryaw),
                     q_init=q_cmd, gripper_q=jaw_cmd,
-                    max_iter=35 if k > 0 else 160,
+                    max_iter=12 if k > 0 else 160,
                     scratch=scratch,
                 )
 
@@ -628,6 +635,18 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
             q_ref[5] = jaw_cmd
 
             tau = pd_step(model, data, ids, q_ref, q_int)
+            # Optional Stage 2 CubeSat reaction-wheel (yaw) + micro-RCS (XY) station-keeping
+            # Strictly torque/force-limited; x/y/yaw remain 100% unlocked & free-floating (real recoil visible!)
+            if not lock_robot:
+                if xy_rcs_n > 0.0:
+                    for ax in range(2):
+                        p_ax = float(data.qpos[ids["robot_q"][ax]])
+                        v_ax = float(data.qvel[ids["robot_d"][ax]])
+                        data.qfrc_applied[ids["robot_d"][ax]] = float(np.clip(-18.0 * p_ax - 6.0 * v_ax, -xy_rcs_n, xy_rcs_n))
+                if yaw_rw_nm > 0.0:
+                    ryaw_now = float(data.qpos[ids["robot_q"][2]])
+                    dyaw_now = float(data.qvel[ids["robot_d"][2]])
+                    data.qfrc_applied[ids["robot_d"][2]] = float(np.clip(-1.20 * ryaw_now - 0.45 * dyaw_now, -yaw_rw_nm, yaw_rw_nm))
             mujoco.mj_step(model, data)
 
             f_fix, f_mov, min_d, w_pen, w_pair = inspect_contacts(model, data, ids, active_spec)
@@ -658,6 +677,7 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
             peak_tau2_kgcm = max(peak_tau2_kgcm, tau2_now)
             rec_mm = math.hypot(data.qpos[ids["robot_q"][0]], data.qpos[ids["robot_q"][1]]) * 1000.0
             max_recoil_mm = max(max_recoil_mm, rec_mm)
+            max_sled_yaw_deg = max(max_sled_yaw_deg, abs(math.degrees(float(data.qpos[ids["robot_q"][2]]))))
 
             if target_xyz is not None:
                 seg_tcp_err = float(np.linalg.norm(data.site_xpos[ids["pinch_site"]] - target_xyz) * 1000.0)
@@ -845,16 +865,19 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
             "max_knock_mm": round(max_knock_mm, 2),
             "peak_tau2_kgcm": round(peak_tau2_kgcm, 2),
             "max_sled_recoil_mm": round(max_recoil_mm, 2),
+            "max_sled_yaw_deg": round(max_sled_yaw_deg, 2),
         },
         "frames": traj_frames,
     }
-    TRAJ_PATH.write_text(json.dumps(traj_payload, separators=(",", ":")), encoding="utf-8")
+    traj_path.write_text(json.dumps(traj_payload, separators=(",", ":")), encoding="utf-8")
 
     # Save detailed report JSON
     report = {
         "stage": stage,
         "lock_robot_sled": lock_robot,
         "lock_target_sled": lock_target,
+        "yaw_rw_torque_limit_nm": round(float(yaw_rw_nm), 4),
+        "xy_rcs_force_limit_n": round(float(xy_rcs_n), 4),
         "zero_cheat_verified": True,
         "mjcf_path": "sim/staride_so101_real_mujoco.xml",
         "picked_count": picked_count,
@@ -863,6 +886,7 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
         "within_10kgcm_rated": bool(peak_tau2_kgcm <= STS3215_RATED_KGCM),
         "within_12kgcm_prd_ceiling": bool(peak_tau2_kgcm <= STS3215_PRD_CEILING_KGCM),
         "max_sled_recoil_mm": round(max_recoil_mm, 2),
+        "max_sled_yaw_deg": round(max_sled_yaw_deg, 2),
         "max_knock_mm": round(max_knock_mm, 2),
         "max_knock_detail": max_knock_name,
         "worst_penetration_mm": round(worst_pen_global, 2),
@@ -870,24 +894,24 @@ def run_assembly(stage: int = 1, record_video: bool = True) -> dict:
         "worst_penetration_phase": worst_pen_phase,
         "top_penetration_pairs_mm": {k: round(v, 2) for k, v in top_pen_pairs},
         "modules": module_metrics,
-        "video_path": str(VIDEO_PATH.relative_to(ROOT)).replace("\\", "/") if record_video else None,
-        "trajectory_path": str(TRAJ_PATH.relative_to(ROOT)).replace("\\", "/"),
-        "trajectory_size_bytes": TRAJ_PATH.stat().st_size,
+        "video_path": str(video_path.relative_to(ROOT)).replace("\\", "/") if record_video else None,
+        "trajectory_path": str(traj_path.relative_to(ROOT)).replace("\\", "/"),
+        "trajectory_size_bytes": traj_path.stat().st_size,
         "trajectory_frames": len(traj_frames),
         "keyframes": saved_keyframes,
         "wall_time_s": round(time.time() - t0_wall, 1),
     }
-    REPORT_PATH.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     print("\n================ 4-MODULE ASSEMBLY AUDIT SUMMARY ================")
     print(f"Stage: {stage} ({'clamped robot' if lock_robot else 'FLOATING robot + visual servo'})")
     print(f"Picked: {picked_count}/4 | Docked: {docked_count}/4")
-    print(f"Peak Tau2: {peak_tau2_kgcm:.2f} kg·cm | Max sled recoil: {max_recoil_mm:.2f} mm")
+    print(f"Peak Tau2: {peak_tau2_kgcm:.2f} kg·cm | Max sled recoil: {max_recoil_mm:.2f} mm | Max yaw: {max_sled_yaw_deg:.2f}°")
     print(f"Worst penetration: {worst_pen_global:.2f} mm ({worst_pen_pair} @ {worst_pen_phase})")
     print(f"Max knocked specimen: {max_knock_mm:.2f} mm ({max_knock_name})")
-    print(f"Trajectory JSON: {TRAJ_PATH.name} ({TRAJ_PATH.stat().st_size:,} bytes, {len(traj_frames)} frames @ {VIDEO_FPS} fps)")
+    print(f"Trajectory JSON: {traj_path.name} ({traj_path.stat().st_size:,} bytes, {len(traj_frames)} frames @ {VIDEO_FPS} fps)")
     if record_video:
-        print(f"Video MP4: {VIDEO_PATH.name} ({VIDEO_PATH.stat().st_size:,} bytes)")
+        print(f"Video MP4: {video_path.name} ({video_path.stat().st_size:,} bytes)")
     print("Top penetration pairs (mm):", json.dumps({k: round(v, 2) for k, v in top_pen_pairs}))
     return report
 
@@ -896,8 +920,10 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stage", type=int, default=1, choices=[1, 2])
     parser.add_argument("--no-video", action="store_true")
+    parser.add_argument("--yaw-rw-nm", type=float, default=0.0, help="Optional Stage 2 reaction-wheel yaw torque cap (N·m)")
+    parser.add_argument("--xy-rcs-n", type=float, default=0.0, help="Optional Stage 2 micro-RCS XY station-keeping cap (N)")
     args = parser.parse_args()
-    run_assembly(stage=args.stage, record_video=not args.no_video)
+    run_assembly(stage=args.stage, record_video=not args.no_video, yaw_rw_nm=args.yaw_rw_nm, xy_rcs_n=args.xy_rcs_n)
 
 
 if __name__ == "__main__":

@@ -368,6 +368,10 @@ html = f"""<!DOCTYPE html>
         </div>
         <button class="btn primary" style="width:100%;" id="btn-run-assembly">Replay Verified 4/4 MuJoCo Run</button>
         <div id="replay-controls" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
+          <div class="btn-group" style="grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px;" id="replay-stage-btns">
+            <button class="btn selected" data-rstage="1" style="font-size:11px;padding:4px 4px;">Stage 1 · Clamped</button>
+            <button class="btn" data-rstage="2" style="font-size:11px;padding:4px 4px;">Stage 2 · Float+VS</button>
+          </div>
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
             <span id="replay-label">Verified Trajectory</span>
             <span id="replay-time">0.0 / 0.0 s</span>
@@ -1394,6 +1398,7 @@ function getActiveTcpWorld(out) {{
 // --- Verified MuJoCo 4/4 Trajectory Replay Engine (zero fake arcs, zero Math.random!) ---
 const replay = {{
   data: null,
+  stage: 1,
   active: false,
   playing: true,
   speed: 1.0,
@@ -1449,19 +1454,21 @@ function applyMuJoCoFrame(f) {{
   document.getElementById('hud-ncon').textContent = String(f.ncon||0);
   document.getElementById('hud-jaw').textContent = `${{(f.jaw_contact_n||0).toFixed(1)}} N`;
   if (rBadge && replay.data) {{
-    rBadge.textContent = `REPLAY: MUJOCO ${{replay.data.summary.picked}}/4 PICK · ${{replay.data.summary.docked}}/4 DOCK`;
+    rBadge.textContent = `REPLAY S${{replay.stage}}: ${{replay.data.summary.picked}}/4 PICK · ${{replay.data.summary.docked}}/4 DOCK`;
     rBadge.className = 'pill pass';
   }}
 }}
 
-async function loadVerifiedTrajectory() {{
+async function loadVerifiedTrajectory(stageNum = 1) {{
+  replay.stage = stageNum;
   const rBadge = document.getElementById('hud-replay-badge');
   if (window.location.protocol === 'file:') {{
     if (rBadge) {{ rBadge.textContent = 'REPLAY: SERVE OVER HTTP'; rBadge.className = 'pill warn'; }}
     return;
   }}
+  const trajFile = stageNum === 2 ? '../reports/assembly_trajectory_4mod_stage2.json' : '../reports/assembly_trajectory_4mod.json';
   try {{
-    const resp = await fetch('../reports/assembly_trajectory_4mod.json');
+    const resp = await fetch(trajFile);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
     replay.data = data;
@@ -1471,13 +1478,20 @@ async function loadVerifiedTrajectory() {{
     const scrub = document.getElementById('replay-scrub');
     scrub.max = Math.max(0, data.frames.length - 1);
     scrub.value = 0;
+    document.getElementById('btn-replay-toggle').textContent = 'Pause';
+    document.querySelectorAll('#replay-stage-btns [data-rstage]').forEach(b => b.classList.toggle('selected', Number(b.dataset.rstage) === stageNum));
     applyMuJoCoFrame(data.frames[0]);
-    logWdog(`Loaded verified MuJoCo 4/4 trajectory: ${{data.frames.length}} frames @ ${{data.fps}} fps (max pen ${{data.summary.max_penetration_mm}} mm).`, '#86efac');
+    const recTxt = data.summary.max_sled_recoil_mm ? `, recoil ${{data.summary.max_sled_recoil_mm}} mm` : '';
+    logWdog(`Loaded verified Stage ${{stageNum}} MuJoCo 4/4 trajectory: ${{data.frames.length}} frames @ ${{data.fps}} fps (max pen ${{data.summary.max_penetration_mm}} mm${{recTxt}}).`, '#86efac');
   }} catch (err) {{
     if (rBadge) {{ rBadge.textContent = 'REPLAY: UNAVAILABLE'; rBadge.className = 'pill warn'; }}
     console.warn('Trajectory fetch failed:', err);
   }}
 }}
+
+document.querySelectorAll('#replay-stage-btns [data-rstage]').forEach(btn => {{
+  btn.addEventListener('click', () => loadVerifiedTrajectory(Number(btn.dataset.rstage)));
+}});
 
 document.getElementById('btn-replay-toggle').addEventListener('click', () => {{
   replay.playing = !replay.playing;

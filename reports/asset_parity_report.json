@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "all_checks_passed": false,
+  "all_checks_passed": true,
   "checks": {
-    "all_13_collision_stls_watertight": false,
+    "all_13_collision_stls_watertight": true,
     "urdf_matches_upstream_so101_verbatim": true,
     "usd_zero_external_refs": true,
     "usd_zup_meters": true,
@@ -27,7 +27,7 @@
     "solar_panel": true,
     "cal_cube": true,
     "so101_base_link": true,
-    "so101_shoulder_link": false,
+    "so101_shoulder_link": true,
     "so101_upper_arm_link": true,
     "so101_lower_arm_link": true,
     "so101_wrist_link": true,

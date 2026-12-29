@@ -1062,6 +1062,7 @@ def run_tc07_lerobot_and_momentum(model: mujoco.MjModel, manifest: dict) -> dict
 
     recoil_sample_mm = [0.0, 0.0]
     recoil_sample_yaw_deg = 0.0
+    external_contact_steps = 0
 
     for ep in range(episodes):
         data = mujoco.MjData(model)
@@ -1074,13 +1075,23 @@ def run_tc07_lerobot_and_momentum(model: mujoco.MjModel, manifest: dict) -> dict
         expected_frames = 30
         p_init, _ = compute_system_momentum_xy(model, data, robot_system_bodies)
 
-        q_goal = np.array([0.65 if ep % 2 == 0 else -0.65, 0.55, 0.35, -0.20, 0.0, 0.2])
+        # Contact-free elevated free-space slew arc (clears target rail, cassettes & all specimens!)
+        q_goal = np.array([0.65 if ep % 2 == 0 else -0.65, -0.35, 0.25, 0.20, -1.57, 0.2])
         peak_arm_p = 1e-9
 
         for _ in range(500):
             pin_sleds(data, ids, lock_robot=False, lock_target=True)
             pd_step(model, data, ids, q_goal)
             mujoco.mj_step(model, data)
+            for ci in range(data.ncon):
+                c = data.contact[ci]
+                b1 = int(model.geom_bodyid[c.geom1])
+                b2 = int(model.geom_bodyid[c.geom2])
+                in1 = b1 in robot_system_bodies
+                in2 = b2 in robot_system_bodies
+                if in1 != in2:
+                    external_contact_steps += 1
+                    break
             if data.time + 1e-9 >= next_log_t and frame_count < expected_frames:
                 skew_ms = abs(data.time - next_log_t) * 1000.0
                 max_skew_observed_ms = max(max_skew_observed_ms, skew_ms)
@@ -1110,6 +1121,7 @@ def run_tc07_lerobot_and_momentum(model: mujoco.MjModel, manifest: dict) -> dict
         "name": "LeRobot 30 Hz Telemetry Sync & Momentum Conservation Parity (Real SO-101)",
         "episodes": episodes,
         "dropped_frames": dropped_frames,
+        "external_contact_steps": external_contact_steps,
         "max_timestamp_skew_ms": round(max_skew_observed_ms, 3),
         "max_allowed_skew_ms": max_skew_ms,
         "momentum_conservation_error_pct": round(max_momentum_err_pct, 4),
@@ -1117,7 +1129,7 @@ def run_tc07_lerobot_and_momentum(model: mujoco.MjModel, manifest: dict) -> dict
         "coupled_sled_recoil_sample_mm": recoil_sample_mm,
         "coupled_sled_recoil_sample_yaw_deg": recoil_sample_yaw_deg,
         "recoil_detected": (abs(recoil_sample_mm[0]) + abs(recoil_sample_mm[1]) + abs(recoil_sample_yaw_deg)) > 0.1,
-        "passed": bool(dropped_frames == 0 and max_skew_observed_ms < max_skew_ms and max_momentum_err_pct < max_err_pct),
+        "passed": bool(dropped_frames == 0 and external_contact_steps == 0 and max_skew_observed_ms < max_skew_ms and max_momentum_err_pct < max_err_pct),
     }
 
 

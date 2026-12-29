@@ -1,0 +1,132 @@
+{
+  "stage": 2,
+  "lock_robot_sled": false,
+  "lock_target_sled": true,
+  "yaw_rw_torque_limit_nm": 0.12,
+  "xy_rcs_force_limit_n": 0.4,
+  "zero_cheat_verified": true,
+  "mjcf_path": "sim/staride_so101_real_mujoco.xml",
+  "picked_count": 4,
+  "docked_count": 4,
+  "peak_shoulder_torque_kgcm": 12.0,
+  "within_10kgcm_rated": false,
+  "within_12kgcm_prd_ceiling": true,
+  "max_sled_recoil_mm": 11.44,
+  "max_sled_yaw_deg": 2.41,
+  "max_knock_mm": 0.0,
+  "max_knock_detail": "cal_cube during all_docked:settle",
+  "worst_penetration_mm": 0.55,
+  "worst_penetration_pair": "col_truss_left_stem<->pad_moving_jaw",
+  "worst_penetration_phase": "truss_left:jaw_pinch",
+  "top_penetration_pairs_mm": {
+    "col_truss_left_stem<->pad_moving_jaw": 0.55,
+    "col_truss_right_stem<->pad_moving_jaw": 0.55,
+    "col_solar_left_stem<->pad_moving_jaw": 0.53,
+    "col_solar_right_stem<->pad_moving_jaw": 0.52,
+    "col_solar_right_stem<->pad_fixed_jaw": 0.38,
+    "col_truss_left_stem<->pad_fixed_jaw": 0.34,
+    "col_truss_right_stem<->pad_fixed_jaw": 0.34,
+    "col_solar_left_stem<->pad_fixed_jaw": 0.32
+  },
+  "modules": {
+    "solar_left": {
+      "slot": "rail_slot_2",
+      "picked_ok": true,
+      "docked_ok": true,
+      "lift_height_mm": 64.15,
+      "pinch_fixed_n": 18.66,
+      "pinch_moving_n": 18.61,
+      "peak_jaw_contact_n": 99.6,
+      "slot_xy_err_mm": 2.39,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": 4.51,
+      "final_xyz_m": [
+        0.4622,
+        0.587,
+        0.098
+      ],
+      "settled_xy_err_mm": 1.34,
+      "settled_seat_z_mm": -0.01,
+      "settled_tilt_deg": 0.0,
+      "settled_yaw_deg": 3.2
+    },
+    "solar_right": {
+      "slot": "rail_slot_3",
+      "picked_ok": true,
+      "docked_ok": true,
+      "lift_height_mm": 69.39,
+      "pinch_fixed_n": 18.54,
+      "pinch_moving_n": 18.42,
+      "peak_jaw_contact_n": 91.94,
+      "slot_xy_err_mm": 1.95,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": -1.03,
+      "final_xyz_m": [
+        0.5419,
+        0.5854,
+        0.098
+      ],
+      "settled_xy_err_mm": 2.02,
+      "settled_seat_z_mm": -0.01,
+      "settled_tilt_deg": 0.0,
+      "settled_yaw_deg": -1.03
+    },
+    "truss_left": {
+      "slot": "rail_slot_1",
+      "picked_ok": true,
+      "docked_ok": true,
+      "lift_height_mm": 84.77,
+      "pinch_fixed_n": 18.51,
+      "pinch_moving_n": 18.47,
+      "peak_jaw_contact_n": 90.87,
+      "slot_xy_err_mm": 2.02,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": -0.2,
+      "final_xyz_m": [
+        0.3801,
+        0.588,
+        0.098
+      ],
+      "settled_xy_err_mm": 2.06,
+      "settled_seat_z_mm": -0.01,
+      "settled_tilt_deg": 0.0,
+      "settled_yaw_deg": -0.26
+    },
+    "truss_right": {
+      "slot": "rail_slot_4",
+      "picked_ok": true,
+      "docked_ok": true,
+      "lift_height_mm": 83.44,
+      "pinch_fixed_n": 17.82,
+      "pinch_moving_n": 17.63,
+      "peak_jaw_contact_n": 88.0,
+      "slot_xy_err_mm": 5.67,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": -0.09,
+      "final_xyz_m": [
+        0.6245,
+        0.5894,
+        0.098
+      ],
+      "settled_xy_err_mm": 5.67,
+      "settled_seat_z_mm": -0.01,
+      "settled_tilt_deg": 0.0,
+      "settled_yaw_deg": -0.09
+    }
+  },
+  "video_path": "reports/renders/real_4module_assembly_stage2.mp4",
+  "trajectory_path": "reports/assembly_trajectory_4mod_stage2.json",
+  "trajectory_size_bytes": 889623,
+  "trajectory_frames": 1553,
+  "keyframes": {
+    "real_4mod_stage2_02_solar_pick.png": "reports/renders/real_4mod_stage2_02_solar_pick.png",
+    "real_4mod_stage2_03_carry_high.png": "reports/renders/real_4mod_stage2_03_carry_high.png",
+    "real_4mod_stage2_01_truss_pick.png": "reports/renders/real_4mod_stage2_01_truss_pick.png",
+    "real_4mod_stage2_04_all_docked.png": "reports/renders/real_4mod_stage2_04_all_docked.png"
+  },
+  "wall_time_s": 262.7
+}
