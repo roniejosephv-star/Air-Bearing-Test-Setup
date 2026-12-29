@@ -170,6 +170,11 @@
         <geom name="assembly_rail_vis" type="mesh" mesh="assembly_rail_mesh" material="alu_silver" class="visual_only"/>
         <geom name="col_rail_core" type="box" pos="0 0 0.013" size="0.170 0.012 0.013" material="alu_silver" friction="0.8 0.02 0.01"/>
         <geom name="col_rail_pallet" type="box" pos="0 0 0.028" size="0.185 0.058 0.002" material="alu_silver" friction="0.9 0.02 0.01"/>
+        <!-- 35° Chamfered Dock Funnels (Y front/rear + outer X stops; clear of 4mm truss-solar gap) -->
+        <geom name="col_rail_funnel_front" type="box" pos="0 -0.0693 0.0362" size="0.185 0.0020 0.0090" euler="0.61087 0 0" material="cassette_blue" friction="0.18 0.005 0.005"/>
+        <geom name="col_rail_funnel_rear"  type="box" pos="0  0.0693 0.0362" size="0.185 0.0020 0.0090" euler="-0.61087 0 0" material="cassette_blue" friction="0.18 0.005 0.005"/>
+        <geom name="col_rail_funnel_left"  type="box" pos="-0.1903 0 0.0362" size="0.0020 0.058 0.0090" euler="0 -0.61087 0" material="cassette_blue" friction="0.18 0.005 0.005"/>
+        <geom name="col_rail_funnel_right" type="box" pos=" 0.1903 0 0.0362" size="0.0020 0.058 0.0090" euler="0 0.61087 0" material="cassette_blue" friction="0.18 0.005 0.005"/>
         <site name="rail_slot_1" pos="-0.1200 0.0 0.0300" size="0.008" rgba="0 1 0.5 1"/>
         <site name="rail_slot_2" pos="-0.0400 0.0 0.0300" size="0.008" rgba="0 1 0.5 1"/>
         <site name="rail_slot_3" pos="0.0400 0.0 0.0300" size="0.008" rgba="0 1 0.5 1"/>

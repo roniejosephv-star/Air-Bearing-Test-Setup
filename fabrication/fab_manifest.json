@@ -1,0 +1,80 @@
+{
+  "schema": "staride_fab_manifest_v1",
+  "items": [
+    {
+      "file": "fabrication/stls/robot_sled_plate_6061_mm.stl",
+      "material": "6061-T6 CNC",
+      "qty": 1,
+      "units": "mm",
+      "bbox_mm": [
+        300.0,
+        272.0,
+        8.0
+      ],
+      "volume_cm3": 525.3,
+      "est_mass_g": 1418.3,
+      "faces": 1580,
+      "watertight": true
+    },
+    {
+      "file": "fabrication/stls/target_sled_plate_6061_mm.stl",
+      "material": "6061-T6 CNC",
+      "qty": 1,
+      "units": "mm",
+      "bbox_mm": [
+        340.0,
+        140.0,
+        8.0
+      ],
+      "volume_cm3": 375.17,
+      "est_mass_g": 1013.0,
+      "faces": 1480,
+      "watertight": true
+    },
+    {
+      "file": "fabrication/stls/rail_dock_funnel_frame_mm.stl",
+      "material": "PLA-CF 3D Print",
+      "qty": 1,
+      "units": "mm",
+      "bbox_mm": [
+        394.2,
+        152.2,
+        18.74
+      ],
+      "volume_cm3": 125.21,
+      "est_mass_g": 161.5,
+      "faces": 960,
+      "watertight": true
+    },
+    {
+      "file": "fabrication/stls/cassette_solar_wing_mm.stl",
+      "material": "PLA-CF 3D Print",
+      "qty": 2,
+      "units": "mm",
+      "bbox_mm": [
+        66.0,
+        142.0,
+        18.0
+      ],
+      "volume_cm3": 38.0,
+      "est_mass_g": 49.0,
+      "faces": 692,
+      "watertight": true
+    },
+    {
+      "file": "fabrication/stls/thandle_specimen_adapter_mm.stl",
+      "material": "TPU-95A / PLA-CF",
+      "qty": 5,
+      "units": "mm",
+      "bbox_mm": [
+        34.0,
+        34.0,
+        46.0
+      ],
+      "volume_cm3": 17.58,
+      "est_mass_g": 21.3,
+      "faces": 316,
+      "watertight": true
+    }
+  ]
+}

@@ -282,6 +282,9 @@ def run_bench_stage(
     micro_slope_deg: float = 0.0,
     tether_k_nm: float = 0.0,
     noisy_vision: bool = False,
+    vision_latency_steps: Optional[int] = None,
+    vision_dropout_prob: Optional[float] = None,
+    report_out: Optional[Path] = None,
 ) -> dict:
     assert stage in (1, 2, 3)
     lock_robot = (stage == 1)
@@ -291,7 +294,7 @@ def run_bench_stage(
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
     video_path = RENDER_DIR / f"bench_stage{stage}_4mod.mp4"
     traj_path = TRAJ_DIR / f"staride_replay_v2_stage{stage}.json"
-    report_path = ROOT / "reports" / f"bench_stage{stage}_report.json"
+    report_path = report_out if report_out is not None else (ROOT / "reports" / f"bench_stage{stage}_report.json")
 
     model = mujoco.MjModel.from_xml_path(str(MJCF_PATH))
     model.vis.headlight.ambient[:] = [0.34, 0.36, 0.40]
@@ -318,9 +321,11 @@ def run_bench_stage(
     scratch = mujoco.MjData(model)
 
     # Real AprilTag overhead gantry tracker (125 Hz sampled, optional noise/latency)
+    lat_s = vision_latency_steps if vision_latency_steps is not None else (3 if noisy_vision else 0)
+    drop_p = vision_dropout_prob if vision_dropout_prob is not None else (0.02 if noisy_vision else 0.0)
     tracker = AprilTagGantryTracker(
-        latency_steps=3 if noisy_vision else 0,
-        dropout_prob=0.02 if noisy_vision else 0.0,
+        latency_steps=lat_s,
+        dropout_prob=drop_p,
         pos_sigma_m=0.0008 if noisy_vision else 0.0,
         yaw_sigma_rad=math.radians(0.35) if noisy_vision else 0.0,
     )
@@ -452,15 +457,24 @@ def run_bench_stage(
         for k in range(steps):
             pin_sleds(data, ids, lock_robot=lock_robot, lock_target=lock_target)
 
-            # Sample AprilTag gantry tracker @ 125 Hz (every 4 steps)
+            # Sample AprilTag gantry tracker @ 125 Hz (every 4 steps) + EMA low-pass filter
             if k % 4 == 0:
                 rx_t, ry_t, ryaw_t = float(data.qpos[ids["robot_q"][0]]), float(data.qpos[ids["robot_q"][1]]), float(data.qpos[ids["robot_q"][2]])
                 tx_t, ty_t, tyaw_t = float(data.qpos[ids["target_q"][0]]), float(data.qpos[ids["target_q"][1]]), float(data.qpos[ids["target_q"][2]])
                 meas = tracker.measure_with_latency({10: (rx_t, ry_t, ryaw_t), 20: (tx_t, ty_t, tyaw_t)}, step_count * DT)
                 mr, mt = meas[10], meas[20]
-                last_est_robot = (mr.xy_m[0], mr.xy_m[1], mr.yaw_rad)
-                last_est_target = (mt.xy_m[0], mt.xy_m[1], mt.yaw_rad)
-                last_april_err_mm = math.hypot(mr.xy_m[0] - rx_t, mr.xy_m[1] - ry_t) * 1000.0
+                alpha = 0.25 if noisy_vision else 1.0
+                last_est_robot = (
+                    (1.0 - alpha) * last_est_robot[0] + alpha * mr.xy_m[0],
+                    (1.0 - alpha) * last_est_robot[1] + alpha * mr.xy_m[1],
+                    (1.0 - alpha) * last_est_robot[2] + alpha * mr.yaw_rad,
+                )
+                last_est_target = (
+                    (1.0 - alpha) * last_est_target[0] + alpha * mt.xy_m[0],
+                    (1.0 - alpha) * last_est_target[1] + alpha * mt.xy_m[1],
+                    (1.0 - alpha) * last_est_target[2] + alpha * mt.yaw_rad,
+                )
+                last_april_err_mm = math.hypot(last_est_robot[0] - rx_t, last_est_robot[1] - ry_t) * 1000.0
 
             if start_xyz is not None and target_xyz is not None:
                 al = min(1.0, k / max(1, steps - 1))
@@ -548,11 +562,15 @@ def run_bench_stage(
         handle_world = data.site_xpos[ids["spec_handle_sites"][sname]].copy()
         r_pick_vec = handle_world[:2] - ROBOT_HOME_XY
         r_pick_unit = r_pick_vec / np.linalg.norm(r_pick_vec)
+        # Right-hand lateral unit vector matching solve_ik_radial (fixed jaw sits at -8.4 mm lat -> shift -lat to clear stem!)
+        lat_pick_unit = np.array([r_pick_unit[1], -r_pick_unit[0]])
+        jaw_clear_xy = -0.0075 * lat_pick_unit if "truss" in sname else -0.0065 * lat_pick_unit
         r_slot_vec = slot_world[:2] - ROBOT_HOME_XY
         r_slot_unit = r_slot_vec / np.linalg.norm(r_slot_vec)
 
         p_pick = np.array([handle_world[0], handle_world[1], handle_world[2] - 0.002])
-        p_pre = np.array([handle_world[0] - 0.085 * r_pick_unit[0], handle_world[1] - 0.085 * r_pick_unit[1], handle_world[2] - 0.001])
+        p_pick_clear = np.array([handle_world[0] + jaw_clear_xy[0], handle_world[1] + jaw_clear_xy[1], handle_world[2] - 0.002])
+        p_pre = np.array([p_pick_clear[0] - 0.085 * r_pick_unit[0], p_pick_clear[1] - 0.085 * r_pick_unit[1], handle_world[2] - 0.001])
         p_high_pre = np.array([p_pre[0], p_pre[1], handle_world[2] + 0.075])
         p_lift = np.array([handle_world[0], handle_world[1], handle_world[2] + mod["lift_dz"]])
         p_lift_high = np.array([handle_world[0], handle_world[1], max(p_lift[2], mod["transit_z"] - 0.015)])
@@ -575,9 +593,9 @@ def run_bench_stage(
         run_segment(f"{sname}:tuck_pan", sname, None, 10.0, JAW_OPEN_Q, 0.80, max_speed=2.10, q_override=tuck_pan_q)
         run_segment(f"{sname}:open_hover", sname, p_high_pre, mod["pitch_pick_deg"], JAW_OPEN_Q, 1.15, max_speed=1.80, q_override=q_hp)
         run_segment(f"{sname}:pre_grasp", sname, p_pre, mod["pitch_pick_deg"], JAW_OPEN_Q, 0.95, max_speed=1.80, start_xyz=p_high_pre)
-        run_segment(f"{sname}:insert_stem", sname, p_pick, mod["pitch_pick_deg"], JAW_OPEN_Q, 1.30, max_speed=2.10, start_xyz=p_pre)
-        run_segment(f"{sname}:insert_settle", sname, p_pick, mod["pitch_pick_deg"], JAW_OPEN_Q, 0.35, max_speed=1.80)
-        res_pinch = run_segment(f"{sname}:jaw_pinch", sname, p_pick, mod["pitch_pick_deg"], JAW_CLOSE_Q, 0.85, max_speed=0.45)
+        run_segment(f"{sname}:insert_stem", sname, p_pick_clear, mod["pitch_pick_deg"], JAW_OPEN_Q, 1.30, max_speed=1.85, start_xyz=p_pre)
+        run_segment(f"{sname}:insert_settle", sname, p_pick_clear, mod["pitch_pick_deg"], JAW_OPEN_Q, 0.45, max_speed=1.40)
+        res_pinch = run_segment(f"{sname}:jaw_pinch", sname, p_pick, mod["pitch_pick_deg"], JAW_CLOSE_Q, 0.95, max_speed=0.45, start_xyz=p_pick_clear)
         if mod["kf"]:
             save_kf(mod["kf"], f"{sname}:jaw_pinch", res_pinch["tcp_err_mm"], res_pinch["last_fix_n"] + res_pinch["last_mov_n"], res_pinch["tau2_kgcm"], res_pinch["min_dist_mm"], res_pinch["min_fz"])
         res_lift = run_segment(f"{sname}:lift_check", sname, p_lift, mod["pitch_pick_deg"], JAW_CLOSE_Q, 1.35, max_speed=1.70, start_xyz=p_pick)
