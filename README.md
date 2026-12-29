@@ -37,7 +37,7 @@ staride-so101-testbed/
 ├── scripts/
 │   └── bootstrap_windows.ps1              # 1-click Windows PowerShell venv + MuJoCo setup
 ├── assets/
-│   └── staride_quote_drawing.png          # Original Staride air-bearing supplier drawing
+│   └── staride_quote_drawing.jpg          # Original Staride air-bearing supplier drawing
 ├── docs/
 │   └── STR-SO101-PRD-SPEC-001.md          # Full PRD & Product Specification
 ├── config/

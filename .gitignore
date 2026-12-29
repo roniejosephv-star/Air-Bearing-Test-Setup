@@ -12,5 +12,7 @@ desktop.ini
 *.tmp
 *.log
 
-# Scratch
+# Scratch / MuJoCo logs
 scratch/
+MUJOCO_LOG.TXT
+

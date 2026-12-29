@@ -2,7 +2,7 @@
 
 > **Operating Mode:** Autonomous End-to-End Engineering with Staged Human Review Reports  
 > **Host OS:** Windows 10/11 (PowerShell) running Antigravity IDE  
-> **Ground Truth:** `docs/STR-SO101-PRD-SPEC-001.md`, `config/staride_agent_manifest.json`, `assets/staride_quote_drawing.png`
+> **Ground Truth:** `docs/STR-SO101-PRD-SPEC-001.md`, `config/staride_agent_manifest.json`, `assets/staride_quote_drawing.jpg`
 
 ---
 
