@@ -20,6 +20,7 @@
     "mjcf_2s_zero_deep_penetrations": true
   },
   "collision_stls_watertight": {
+    "air_bearing_s102501": true,
     "robot_sled": true,
     "target_sled": true,
     "assembly_rail": true,
@@ -36,10 +37,10 @@
   },
   "urdf": {
     "urdf_version_loader": "0.0.60",
-    "num_links": 26,
-    "num_joints": 25,
+    "num_links": 32,
+    "num_joints": 31,
     "num_actuated_joints": 17,
-    "scene_geometries_loaded": 20,
+    "scene_geometries_loaded": 26,
     "so101_link_masses_kg": {
       "base_link": 0.147,
       "shoulder_link": 0.100006,
@@ -122,12 +123,12 @@
     "shoulder_pan_world_xyz_m": [
       0.5000000089686047,
       0.325,
-      0.1848
+      0.19379999999999997
     ],
     "zero_pose_tcp_world_xyz_m": [
       0.500009211982845,
       0.6775261702201599,
-      0.34886971024033286
+      0.3578697102403329
     ]
   },
   "usd": {
@@ -144,10 +145,10 @@
       -9.8100004196167
     ],
     "external_layer_refs": [],
-    "total_prims": 147,
-    "mesh_prims": 15,
-    "total_embedded_verts": 5332,
-    "total_embedded_tris": 11615,
+    "total_prims": 153,
+    "mesh_prims": 21,
+    "total_embedded_verts": 4796,
+    "total_embedded_tris": 10312,
     "rigid_body_prims": 19,
     "so101_link_masses_kg": {
       "base_link": 0.1469999998807907,
@@ -243,12 +244,12 @@
     "shoulder_pan_world_xyz_m": [
       0.50000000897657,
       0.325,
-      0.18480000000000002
+      0.1938
     ],
     "zero_pose_tcp_world_xyz_m": [
       0.500009213506013,
       0.6775261697666822,
-      0.34886970457746047
+      0.3578697045774604
     ]
   },
   "mjcf": {

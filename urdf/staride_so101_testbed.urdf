@@ -43,14 +43,14 @@
       <geometry><box size="1.000 0.800 0.100"/></geometry>
     </collision>
     <!-- 4x EPDM Perimeter Bumpers (20 x 25 mm, flush at X=0..1.0, Y=0..0.8, world Z=-0.0095..0.0155) -->
-    <visual><origin xyz="0 -0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
-    <collision><origin xyz="0 -0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
-    <visual><origin xyz="0 0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
-    <collision><origin xyz="0 0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
-    <visual><origin xyz="-0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
-    <collision><origin xyz="-0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
-    <visual><origin xyz="0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
-    <collision><origin xyz="0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
+    <visual><origin xyz="0 -0.410 0.0780" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0 -0.410 0.0780" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
+    <visual><origin xyz="0 0.410 0.0780" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0 0.410 0.0780" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
+    <visual><origin xyz="-0.510 0 0.0780" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="-0.510 0 0.0780" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
+    <visual><origin xyz="0.510 0 0.0780" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0.510 0 0.0780" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
   </link>
 
   <!-- =================================================================== -->
@@ -85,7 +85,7 @@
   </joint>
   <link name="robot_base_sled">
     <inertial>
-      <origin xyz="0.0 0.0 0.052" rpy="0 0 0"/>
+      <origin xyz="0 0 0.061" rpy="0 0 0"/>
       <mass value="4.00"/>
       <inertia ixx="0.01908" ixy="0" ixz="0" iyy="0.03295" iyz="0" izz="0.04613"/>
     </inertial>
@@ -105,7 +105,7 @@
   <!-- Mount offset places shoulder_pan strictly at world (0.500, 0.325)   -->
   <!-- =================================================================== -->
   <joint name="so101_base_mount_joint" type="fixed">
-    <origin xyz="0 -0.0388353 0.1224" rpy="0 0 1.570796327"/>
+    <origin xyz="0 -0.0388353 0.1314" rpy="0 0 1.570796327"/>
     <parent link="robot_base_sled"/>
     <child link="base_link"/>
   </joint>
@@ -303,7 +303,7 @@
   </joint>
   <link name="target_sled">
     <inertial>
-      <origin xyz="0.0 0.0 0.036" rpy="0 0 0"/>
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
       <mass value="2.50"/>
       <inertia ixx="0.004604" ixy="0" ixz="0" iyy="0.024604" iyz="0" izz="0.028167"/>
     </inertial>
@@ -318,7 +318,7 @@
     </collision>
   </link>
   <joint name="target_rail_fixed" type="fixed">
-    <origin xyz="0.0 -0.054 0.068" rpy="0 0 0"/>
+    <origin xyz="0 -0.054 0.077" rpy="0 0 0"/>
     <parent link="target_sled"/>
     <child link="assembly_rail"/>
   </joint>
@@ -479,4 +479,19 @@
       <geometry><mesh filename="../assets/meshes/collision/cal_cube.stl"/></geometry>
     </collision>
   </link>
+
+  <!-- COTS New Way S102501 + S8013B06 + S8013H03 + SMC KQ2L04-M3G -->
+  <joint name="j_robot_base_sled_pad_A_s102501" type="fixed"><origin xyz="0.00000 0.12500 0.0" rpy="0 0 0"/><parent link="robot_base_sled"/><child link="robot_base_sled_pad_A_s102501"/></joint>
+  <link name="robot_base_sled_pad_A_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <joint name="j_robot_base_sled_pad_B_s102501" type="fixed"><origin xyz="-0.10825 -0.06250 0.0" rpy="0 0 0"/><parent link="robot_base_sled"/><child link="robot_base_sled_pad_B_s102501"/></joint>
+  <link name="robot_base_sled_pad_B_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <joint name="j_robot_base_sled_pad_C_s102501" type="fixed"><origin xyz="0.10825 -0.06250 0.0" rpy="0 0 0"/><parent link="robot_base_sled"/><child link="robot_base_sled_pad_C_s102501"/></joint>
+  <link name="robot_base_sled_pad_C_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <joint name="j_target_sled_pad_A_s102501" type="fixed"><origin xyz="0.00000 0.05000 0.0" rpy="0 0 0"/><parent link="target_sled"/><child link="target_sled_pad_A_s102501"/></joint>
+  <link name="target_sled_pad_A_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <joint name="j_target_sled_pad_B_s102501" type="fixed"><origin xyz="-0.13000 -0.05000 0.0" rpy="0 0 0"/><parent link="target_sled"/><child link="target_sled_pad_B_s102501"/></joint>
+  <link name="target_sled_pad_B_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <joint name="j_target_sled_pad_C_s102501" type="fixed"><origin xyz="0.13000 -0.05000 0.0" rpy="0 0 0"/><parent link="target_sled"/><child link="target_sled_pad_C_s102501"/></joint>
+  <link name="target_sled_pad_C_s102501"><visual><geometry><mesh filename="../assets/meshes/collision/air_bearing_s102501.stl"/></geometry><material name="pla_charcoal"/></visual></link>
+  <!-- /COTS New Way S102501 -->
 </robot>

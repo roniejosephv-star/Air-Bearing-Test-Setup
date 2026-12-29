@@ -21,7 +21,7 @@
     "so101_base_link": [
       0.5,
       0.286165,
-      0.1224
+      0.1314
     ],
     "so101_base_yaw_rad": 1.570796,
     "specimens": {
@@ -83,7 +83,7 @@
       "bbox_max_zup_m": [
         1.02,
         0.82,
-        0.026
+        0.0405
       ],
       "local_origin": "world (0,0,0), usable granite top Z=0"
     },
@@ -106,35 +106,35 @@
     },
     "robot_sled": {
       "path": "assets/meshes/visual/robot_sled.glb",
-      "size_bytes": 885556,
-      "verts": 8656,
-      "faces": 7721,
+      "size_bytes": 950500,
+      "verts": 9392,
+      "faces": 8154,
       "bbox_min_zup_m": [
         -0.15,
         -0.11,
-        -0.0
+        0.0
       ],
       "bbox_max_zup_m": [
-        0.15711,
-        0.145,
-        0.1204
+        0.154,
+        0.148,
+        0.1294
       ],
       "local_origin": "sled center (0,0,0), bottom of air bearings Z=0"
     },
     "target_sled": {
       "path": "assets/meshes/visual/target_sled.glb",
-      "size_bytes": 636456,
-      "verts": 4850,
-      "faces": 4260,
+      "size_bytes": 732060,
+      "verts": 6218,
+      "faces": 5271,
       "bbox_min_zup_m": [
         -0.17,
         -0.07,
-        -0.0
+        0.0
       ],
       "bbox_max_zup_m": [
         0.17,
         0.07,
-        0.0987
+        0.1077
       ],
       "local_origin": "sled center (0,0,0), bottom of air bearings Z=0"
     },
@@ -310,9 +310,9 @@
     },
     "staride_full_assembly": {
       "path": "assets/meshes/visual/staride_full_assembly.glb",
-      "size_bytes": 30454440,
-      "verts": 219642,
-      "faces": 417185,
+      "size_bytes": 30617964,
+      "verts": 221746,
+      "faces": 418629,
       "bbox_min_zup_m": [
         -0.088,
         -0.088,
@@ -324,9 +324,43 @@
         1.22028
       ],
       "local_origin": "world (0,0,0), usable granite top Z=0"
+    },
+    "air_bearing_s102501": {
+      "path": "assets/meshes/visual/air_bearing_s102501.glb",
+      "size_bytes": 77904,
+      "verts": 1062,
+      "faces": 843,
+      "bbox_min_zup_m": [
+        -0.02664,
+        -0.01255,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.01255,
+        0.01255,
+        0.0395
+      ],
+      "local_origin": "carbon face center Z=0, ball center Z=13.51 mm"
     }
   },
   "collision_stl": {
+    "air_bearing_s102501": {
+      "path": "assets/meshes/collision/air_bearing_s102501.stl",
+      "size_bytes": 1284,
+      "verts": 16,
+      "faces": 24,
+      "bbox_min_zup_m": [
+        -0.0125,
+        -0.0125,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.0125,
+        0.0125,
+        0.027
+      ],
+      "watertight": true
+    },
     "robot_sled": {
       "path": "assets/meshes/collision/robot_sled.stl",
       "size_bytes": 3684,
@@ -339,8 +373,8 @@
       ],
       "bbox_max_zup_m": [
         0.15,
-        0.145,
-        0.12
+        0.148,
+        0.129
       ],
       "watertight": true
     },
@@ -357,7 +391,7 @@
       "bbox_max_zup_m": [
         0.17,
         0.07,
-        0.068
+        0.077
       ],
       "watertight": true
     },
@@ -442,7 +476,7 @@
       "bbox_max_zup_m": [
         0.06463,
         0.05525,
-        0.06961
+        0.06964
       ],
       "watertight": true
     },
@@ -454,10 +488,10 @@
       "bbox_min_zup_m": [
         -0.05064,
         -0.02638,
-        -0.06473
+        -0.06446
       ],
       "bbox_max_zup_m": [
-        0.01209,
+        0.01211,
         0.02888,
         0.04625
       ],
@@ -470,11 +504,11 @@
       "faces": 1600,
       "bbox_min_zup_m": [
         -0.13017,
-        -0.03837,
+        -0.03849,
         -0.0136
       ],
       "bbox_max_zup_m": [
-        0.01188,
+        0.01182,
         0.01207,
         0.05363
       ],
@@ -486,13 +520,13 @@
       "verts": 708,
       "faces": 1600,
       "bbox_min_zup_m": [
-        -0.14566,
-        -0.01509,
+        -0.14559,
+        -0.01504,
         -0.0121
       ],
       "bbox_max_zup_m": [
         0.01284,
-        0.02196,
+        0.02203,
         0.05225
       ],
       "watertight": true
@@ -503,12 +537,12 @@
       "verts": 764,
       "faces": 1600,
       "bbox_min_zup_m": [
-        -0.01979,
+        -0.0198,
         -0.06611,
         -0.00907
       ],
       "bbox_max_zup_m": [
-        0.01566,
+        0.01559,
         0.01218,
         0.05331
       ],
@@ -522,12 +556,12 @@
       "bbox_min_zup_m": [
         -0.0352,
         -0.028,
-        -0.10448
+        -0.10442
       ],
       "bbox_max_zup_m": [
         0.03033,
         0.024,
-        0.00108
+        0.00107
       ],
       "watertight": true
     },

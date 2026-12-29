@@ -18,7 +18,7 @@ coordinate_convention:
 upstream_arm:
   repo: "TheRobotStudio/SO-ARM100"
   urdf_path: "assets/external/SO-ARM100/Simulation/SO101/so101_new_calib.urdf"
-  mount_pos_on_robot_sled_m: [0.0, -0.0388353, 0.1224]
+  mount_pos_on_robot_sled_m: [0.0, -0.0388353, 0.1314]
   mount_quat_wxyz: [0.7071067812, 0.0, 0.0, 0.7071067812]
   gripperframe_pos_m: [-0.0079, -0.000218121, -0.0981274]
   gripperframe_quat_wxyz: [1.326794897e-6, 0.0, 1.0, 0.0]
@@ -53,6 +53,37 @@ environment:
   gravity_m_s2: [0.0, 0.0, -9.81]
   timestep_s: 0.002
   air_fly_height_m: 0.000005
+  air_bearing_stack:
+    bearing_sku: "New Way S102501"
+    bearing_od_m: 0.025
+    bearing_height_m: 0.013
+    carbon_face_od_m: 0.02319
+    bottom_chamfer_m: 0.00152
+    ball_socket_floor_z_m: 0.00701
+    ball_radius_m: 0.0065
+    ball_center_z_m: 0.01351
+    port_z_m: 0.00663
+    port_thread: "M3x0.5-6H"
+    bearing_mass_kg: 0.014
+    ideal_load_lapped_n_60psi: 80.0
+    load_granite_n_60psi: 70.0
+    stiffness_n_per_um: 18.0
+    flow_nlpm_60psi: 0.53
+    ball_screw_sku: "New Way S8013B06"
+    ball_screw_thread: "M10x0.75x54mm"
+    jam_nut_af_m: 0.016
+    jam_nut_h_m: 0.0043
+    washer_h_m: 0.0023
+    nut_housing_sku: "New Way S8013H03"
+    nut_housing_od_thread: "M16x2.0"
+    elbow_fitting_sku: "SMC KQ2L04-M3G"
+    elbow_l1_m: 0.0154
+    elbow_l2_m: 0.0143
+    elbow_release_od_m: 0.0082
+    elbow_mass_kg: 0.0027
+    sled_plate_bottom_z_m: 0.027
+    sled_plate_thickness_m: 0.008
+    pad_a_ear_width_m: 0.046
   air_film_damping_ns_m: 0.80
   air_film_yaw_damping_nms_rad: 0.08
   micro_slope_deg_default: 0.0
@@ -62,8 +93,9 @@ environment:
     usable_top_z_m: 0.0
     bumper_half_thickness_m: 0.010
     bumper_half_height_m: 0.0125
-    bumper_center_z_world_m: 0.003
-    bumper_z_span_world_m: [-0.0095, 0.0155]
+    # Raised to protect S102501 porous carbon bearings (Z=0..13 mm) — hits 8 mm 6061-T6 plate (Z=27..35 mm)!
+    bumper_center_z_world_m: 0.028
+    bumper_z_span_world_m: [0.0155, 0.0405]
   gantry_vision:
     top_z_m: 1.200
     camera_pos_world_m: [0.500, 0.400, 1.157]
@@ -75,14 +107,14 @@ environment:
       - { id: 1, pos_world_m: [0.958, 0.042, 0.0004] }
       - { id: 2, pos_world_m: [0.958, 0.758, 0.0004] }
       - { id: 3, pos_world_m: [0.042, 0.758, 0.0004] }
-    robot_sled_tag: { id: 10, local_pos_m: [0.0, 0.0, 0.121], size_m: 0.048 }
-    target_sled_tag: { id: 20, local_pos_m: [0.0, 0.0, 0.069], size_m: 0.048 }
+    robot_sled_tag: { id: 10, local_pos_m: [0.0, 0.0, 0.130], size_m: 0.048 }
+    target_sled_tag: { id: 20, local_pos_m: [0.0, 0.0, 0.078], size_m: 0.048 }
 
 sleds:
   robot_base_sled:
     home_xy_m: [0.500, 0.325]
     mass_kg: 4.00
-    com_local_m: [0.0, 0.0, 0.052]
+    com_local_m: [0.0, 0.0, 0.061]
     diaginertia_kgm2: [0.01908, 0.03295, 0.04613]
     pads_local_xy_m:
       A: [0.00000, 0.1250]
@@ -94,15 +126,15 @@ sleds:
     home_xy_m: [0.500, 0.640]
     mass_kg: 2.50
     rail_mass_kg: 0.25
-    com_local_m: [0.0, 0.0, 0.036]
+    com_local_m: [0.0, 0.0, 0.045]
     diaginertia_kgm2: [0.004604, 0.024604, 0.028167]
     pads_local_xy_m:
       A: [0.000, 0.050]
       B: [-0.130, -0.050]
       C: [0.130, -0.050]
-    rail_local_pos_m: [0.0, -0.054, 0.068]
+    rail_local_pos_m: [0.0, -0.054, 0.077]
     rail_top_local_z_m: 0.030
-    rail_top_world_z_m: 0.098
+    rail_top_world_z_m: 0.107
     pallet_half_size_m: [0.185, 0.058, 0.002]
     dock_slots_local_x_m: [-0.120, -0.040, 0.040, 0.120]
     dock_capture_xy_mm: 6.0

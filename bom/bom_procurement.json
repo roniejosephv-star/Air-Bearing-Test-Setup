@@ -35,13 +35,13 @@
     {
       "item_id": "BOM-03",
       "subsystem": "Air Bearings",
-      "component": "Ø25 mm Porous Carbon Flat Air Bearings + 13 mm Ball-Joint Mounting Studs",
-      "specification": "New Way S102501 (Ø25x13 mm, 80 N ideal load @ 60 psi / 4.14 bar, 18 N/um, 5 um fly height, M3x0.5 port, 0.56-0.69 NLPM) — 3 per sled",
+      "component": "Ø25 mm Porous Carbon Air Bearings + S8013B06 Ball Screws + S8013H03 Nut Housings + SMC KQ2L04-M3G Elbows",
+      "specification": "New Way S102501 (Ø25x13 mm, 70 N granite / 80 N lapped @ 60 psi, 18 N/um, 5 um fly, 0.53 NLPM, M3x0.5) + S8013B06 (M10x0.75x54, 16 mm hex nut) + S8013H03 (M16x2.0 OD housing) + SMC KQ2L04-M3G elbow",
       "qty": 6,
       "unit_price_inr": 14500,
       "unit_price_usd": 173,
       "lead_time_days": 21,
-      "sourcing_notes": "SKU refs: New Way S102501 (HW-06) + Grade 25 SS 13 mm tooling ball stud SOLD SEPARATELY (HW-07). Critical-path 21-day lead — order first!",
+      "sourcing_notes": "SKU refs: New Way S102501 (HW-06) + S8013B06/S8013H03 + SMC KQ2L04-M3G (HW-07, SOLD SEPARATELY!). Critical-path 21-day lead — order first!",
       "status": "Pending",
       "physics_critical": true
     },

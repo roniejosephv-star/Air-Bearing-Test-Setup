@@ -8,12 +8,12 @@
       "units": "mm",
       "bbox_mm": [
         300.0,
-        272.0,
+        258.0,
         8.0
       ],
-      "volume_cm3": 525.3,
-      "est_mass_g": 1418.3,
-      "faces": 1580,
+      "volume_cm3": 512.59,
+      "est_mass_g": 1384.0,
+      "faces": 1172,
       "watertight": true
     },
     {
@@ -26,9 +26,9 @@
         140.0,
         8.0
       ],
-      "volume_cm3": 375.17,
-      "est_mass_g": 1013.0,
-      "faces": 1480,
+      "volume_cm3": 376.37,
+      "est_mass_g": 1016.2,
+      "faces": 1048,
       "watertight": true
     },
     {

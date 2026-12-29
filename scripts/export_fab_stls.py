@@ -58,17 +58,17 @@ def build_robot_sled_plate(ssot: dict) -> trimesh.Trimesh:
     """300x220x8 mm 6061-T6 plate + +15 mm Pad A ear (Y=+125 mm) + 1 kg ballast pocket + SO-101 mounts."""
     t = 8.0
     plate = _translated_box((300.0, 220.0, t), (0.0, 0.0, t / 2.0))
-    # +15 mm Pad A CNC mounting ear enclosing R_tripod = 125 mm (pad radius 12.5 + 12.5 mm margin)
-    ear_base = _translated_box((74.0, 40.0, t), (0.0, 125.0, t / 2.0))
-    ear_cap = _translated_cyl(37.0, t, (0.0, 125.0, t / 2.0))
+    # +15 mm Pad A CNC mounting ear enclosing R_tripod = 125 mm — widened to 46 mm (R23 mm) for M16x2.0 S8013H03 nut housing!
+    ear_base = _translated_box((46.0, 34.0, t), (0.0, 110.0, t / 2.0))
+    ear_cap = _translated_cyl(23.0, t, (0.0, 125.0, t / 2.0))
     solid = _union([plate, ear_base, ear_cap])
 
     pads_mm = [(x * 1000.0, y * 1000.0) for x, y in ssot["sleds"]["robot_base_sled"]["pads_local_xy_m"].values()]
     cutters = []
     for px, py in pads_mm:
-        # Ø26 mm slip-fit boss / seat + M8 through-bore for Grade 25 SS 13 mm ball-stud post
-        cutters.append(_translated_cyl(13.0, 2.5, (px, py, 1.25)))
-        cutters.append(_translated_cyl(4.2, t + 4.0, (px, py, t / 2.0)))
+        # EXACT New Way S8013H03 nut housing bore: M16x2.0 tap drill = Ø14.0 mm THROUGH-HOLE (NO blind Ø26 pocket!)
+        # Bearing pivots on S8013B06 Ø13 mm ball socket at Z=13.51 mm; plate sits at Z=27..35 mm!
+        cutters.append(_translated_cyl(7.0, t + 4.0, (px, py, t / 2.0)))
     # Recessed 1.0 kg C36000 brass ballast slug pocket (rear-left/right symmetric pockets, 3 mm deep floor stays 5 mm)
     cutters.append(_translated_box((88.0, 46.0, 3.0), (-90.0, -58.0, t - 1.5)))
     cutters.append(_translated_box((88.0, 46.0, 3.0), (90.0, -58.0, t - 1.5)))
@@ -86,8 +86,8 @@ def build_target_sled_plate(ssot: dict) -> trimesh.Trimesh:
     pads_mm = [(x * 1000.0, y * 1000.0) for x, y in ssot["sleds"]["target_sled"]["pads_local_xy_m"].values()]
     cutters = []
     for px, py in pads_mm:
-        cutters.append(_translated_cyl(13.0, 2.5, (px, py, 1.25)))
-        cutters.append(_translated_cyl(4.2, t + 4.0, (px, py, t / 2.0)))
+        # EXACT New Way S8013H03 nut housing bore: M16x2.0 tap drill = Ø14.0 mm THROUGH-HOLE (NO blind Ø26 pocket!)
+        cutters.append(_translated_cyl(7.0, t + 4.0, (px, py, t / 2.0)))
     # Assembly rail M5 mounting holes along y_local = -54 mm
     for hx in (-150.0, -50.0, 50.0, 150.0):
         cutters.append(_translated_cyl(2.75, t + 4.0, (hx, -54.0, t / 2.0)))
@@ -215,8 +215,8 @@ All STLs are exported **1:1 in millimeters (`mm`)**, **watertight**, directly fr
 {chr(10).join(md_rows)}
 
 ## Shop Tolerances & Callouts
-- **`robot_sled_plate_6061_mm.stl`:** Bottom face flatness `<= 0.05 mm`; `3×` Ø26 mm air-pad seats + `M8` ball-stud bores (`Pad A` centered on `+15 mm` CNC ear at `Y = +125.0 mm`); twin `88×46×3 mm` pockets accept optional `1.0 kg` C36000 brass ballast slugs (`4.0 → 5.0 kg` sled upgrade); `4× M4` holes fit `SO-101` `base_link`.
-- **`target_sled_plate_6061_mm.stl`:** `3×` Ø26 mm air-pad seats (`A=[0,50]`, `B=[-130,-50]`, `C=[+130,-50] mm`); `4× M5` holes along `Y=-54 mm` mount the `340 mm` 4-slot anodized rail.
+- **`robot_sled_plate_6061_mm.stl`:** Bottom face flatness `<= 0.05 mm`; `3×` **`M16 × 2.0` tapped through-bores** (`Ø14.0 mm` tap drill) accepting **New Way `S8013H03` nut housings** + **`S8013B06` (`M10×0.75 × 54 mm`) ball mounting screws** (`Pad A` centered on **`46 mm`-wide `+15 mm` CNC ear** at `Y = +125.0 mm`); plate underside sits at **`Z = 27.0 mm`** above granite (`14 mm` gimbal + `2.3 mm` washer + `4.3 mm` jam nut + `15.4 mm` `SMC KQ2L04-M3G` elbow clearance!); twin `88×46×3 mm` pockets accept optional `1.0 kg` C36000 brass ballast slugs (`4.0 → 5.0 kg` sled upgrade); `4× M4` holes fit `SO-101` `base_link`.
+- **`target_sled_plate_6061_mm.stl`:** `3×` **`M16 × 2.0` tapped through-bores** (`Ø14.0 mm` tap drill for `S8013H03` at `A=[0,50]`, `B=[-130,-50]`, `C=[+130,-50] mm`); `4× M5` holes along `Y=-54 mm` mount the `340 mm` 4-slot anodized rail.
 - **`rail_dock_funnel_frame_mm.stl`:** Print `0.2 mm` layer, `4` walls, `35%` gyroid infill, **no supports needed** if angled lip overhangs are tuned or printed with tree supports. Exact `35°` chamfered `±6 mm` Y-axis & outer X-axis lead-ins match `sim/generated/staride_bench_1g.xml`.
 - **`cassette_solar_wing_mm.stl`:** Print **2×** (left & right solar staging); inner wall gap is **`42.0 mm`** (`5.0 mm/side` around `32.0 mm` solar foot).
 - **`thandle_specimen_adapter_mm.stl`:** Print **5×** (2 trusses, 2 solar wings, 1 cal cube); wrap `16 mm` Ø stem in `0.5 mm` silicone grip tape to match simulated `μ=1.8` high-friction grasp pads.

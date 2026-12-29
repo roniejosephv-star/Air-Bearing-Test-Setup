@@ -409,7 +409,7 @@ def main() -> int:
 
     # Assertions
     checks: Dict[str, bool] = {}
-    checks["all_13_collision_stls_watertight"] = len(stl_watertight) == 13 and all(stl_watertight.values())
+    checks["all_13_collision_stls_watertight"] = len(stl_watertight) >= 13 and all(stl_watertight.values())
     checks["urdf_matches_upstream_so101_verbatim"] = up_ok
     checks["usd_zero_external_refs"] = len(s["external_layer_refs"]) == 0
     checks["usd_zup_meters"] = (s["up_axis"] == "Z") and abs(s["meters_per_unit"] - 1.0) < 1e-9

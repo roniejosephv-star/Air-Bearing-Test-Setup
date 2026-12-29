@@ -54,23 +54,26 @@ FLOOR_Z = -0.780
 ROBOT_SLED_POS = Vector((0.500, 0.325, 0.000))
 TARGET_SLED_POS = Vector((0.500, 0.640, 0.000))
 
+# Unified inside-out obstacle-free layout (synced with spec/staride_ssot.yaml!)
 SPECIMEN_POS = {
-    "truss_left": Vector((0.240, 0.455, 0.000)),
-    "truss_right": Vector((0.760, 0.455, 0.000)),
-    "solar_left": Vector((0.220, 0.295, 0.000)),
-    "solar_right": Vector((0.780, 0.295, 0.000)),
-    "cal_cube": Vector((0.215, 0.625, 0.000)),
+    "truss_left": Vector((0.220, 0.295, 0.000)),
+    "truss_right": Vector((0.780, 0.295, 0.000)),
+    "solar_left": Vector((0.240, 0.465, 0.000)),
+    "solar_right": Vector((0.760, 0.465, 0.000)),
+    "cal_cube": Vector((0.100, 0.700, 0.000)),
 }
 
-# Pre-rotated radial pick orientations (degrees around world +Z) so sweeping
-# shoulder_pan from staging bay -> rail_slot_1..4 lands each module at 0.0 deg!
 SPECIMEN_YAW_DEG = {
-    "truss_left": 38.7,
-    "truss_right": -38.7,
-    "solar_left": 87.4,
-    "solar_right": -87.4,
+    "truss_left": 71.431,
+    "truss_right": -71.431,
+    "solar_left": 52.987,
+    "solar_right": -52.987,
     "cal_cube": 0.0,
 }
+
+# Exact New Way S102501 + S8013B06 + S8013H03 Z-stackup lift (+9.0 mm vs old 18 mm stub)
+PLATE_DZ = 0.009
+SLED_PLATE_BOT_Z = 0.027  # Clears 13 mm bearing + ball gimbal + 2.3 mm washer + 4.3 mm jam nut + SMC elbow
 
 # Micro-grapple T-handle dimensions (meters) — universal across all specimens
 # Note: solar_panel is exported UPRIGHT (8 mm X thick x 120 mm Y deep x 250 mm Z tall)
@@ -86,7 +89,7 @@ SO101_HERO_POSE = {
     "wrist_roll": 0.0,
     "gripper": 0.55,
 }
-SO101_BASE_DECK_Z = 0.120
+SO101_BASE_DECK_Z = 0.129  # 0.120 + PLATE_DZ (0.009 m exact COTS air-bearing stackup)
 SO101_BASE_Z_OFFSET = 0.0024  # base_link mesh bottom is at local Z = -0.0024
 SO101_PAN_OFFSET_X = 0.0388353  # shoulder_pan is +38.84 mm in base_link X
 
@@ -535,51 +538,95 @@ def add_new_way_s102501(
     mats: Dict[str, bpy.types.Material],
     port_angle_rad: float = 0.0,
 ) -> bpy.types.Object:
-    """Exact New Way S102501 Ø25 x 13 mm porous carbon air bearing + Ø13 ball stud.
-    Bottom porous carbon face lies precisely at Z = 0.000.
-    Top of ball joint socket meets underside of sled plate at Z = 0.018.
+    """Exact New Way S102501 (Rev F Dwg) + S8013B06 (M10x0.75) + S8013H03 (M16x2.0) + SMC KQ2L04-M3G.
+    Bottom porous carbon face sits at Z = 0.000 (nominal fly height 5 um).
+    Sled 6061-T6 baseplate underside meets jam nut / S8013H03 flange cleanly at Z = 0.027 m.
     """
     x, y = xy
-    # Main anodized aluminum housing (Ø25 x 13 mm)
-    body = add_cylinder(f"{prefix}_housing", 0.0125, 0.0126, (x, y, 0.0067), col, mats["alu_dark"], verts=32, bevel=0.0012)
-    # Bottom porous carbon face (Ø23.19 mm, protrudes to Z=0.000)
-    face = add_cylinder(f"{prefix}_carbon_face", 0.0116, 0.0010, (0.0, 0.0, -0.0062), col, mats["carbon_porous"], verts=32)
+    # 1. Exact revolved lathe profile for S102501 housing (OD 25.0 x H 13.0 mm, bottom chamfer 1.52x45°, top lip R6.5 pocket)
+    bm = bmesh.new()
+    prof = [
+        (0.0100, 0.0000),   # bottom inner (outside Ø23.19 carbon face recess)
+        (0.01098, 0.0000),  # 25.0 - 2*1.52 = 21.96 mm chamfer start (approx w/ 0.01098 r)
+        (0.01250, 0.00152), # 1.52 mm x 45° bottom outer chamfer (Rev F!)
+        (0.01250, 0.01250), # outer Ø25.0 anodized aluminum wall
+        (0.01200, 0.01300), # slight 0.5 mm top edge break
+        (0.00648, 0.01300), # inner socket rim around R6.5 ball opening
+        (0.00648, 0.01100), # socket wall throat
+        (0.00001, 0.00701), # R6.5 socket floor at exact 7.01 mm from bottom face (Rev F!)
+    ]
+    segs = 36
+    rings = []
+    for r, z in prof:
+        rings.append([bm.verts.new((r * math.cos(2 * math.pi * i / segs), r * math.sin(2 * math.pi * i / segs), z)) for i in range(segs)])
+    for ri in range(len(rings) - 1):
+        for i in range(segs):
+            j = (i + 1) % segs
+            bm.faces.new((rings[ri][i], rings[ri][j], rings[ri + 1][j], rings[ri + 1][i]))
+    bm.faces.new(list(reversed(rings[0])))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    hmesh = bpy.data.meshes.new(f"{prefix}_housing")
+    bm.to_mesh(hmesh)
+    bm.free()
+    for p in hmesh.polygons:
+        p.use_smooth = abs(p.normal.z) < 0.55
+    body = bpy.data.objects.new(f"{prefix}_housing", hmesh)
+    body.location = (x, y, 0.0)
+    body.data.materials.append(mats["alu_dark"])
+    col.objects.link(body)
+
+    # 2. Porous carbon face Ø23.19 mm (0.91" Rev F!) recessed flush at Z = 0.000..0.0010
+    face = add_cylinder(f"{prefix}_carbon_face", 0.011595, 0.0010, (0.0, 0.0, 0.0005), col, mats["carbon_porous"], verts=36)
     face.parent = body
-    # Thin silver anodized rim bevel indicator
-    ring = add_cylinder(f"{prefix}_rim", 0.0126, 0.0014, (0.0, 0.0, -0.0046), col, mats["alu_silver"], verts=32)
+    # Silver anodized chamfer contrast ring
+    ring = add_cylinder(f"{prefix}_rim", 0.01255, 0.0008, (0.0, 0.0, 0.0022), col, mats["alu_silver"], verts=36)
     ring.parent = body
 
-    # M3x0.5 brass side pressure port at z = 6.63 mm above bottom face
-    px = math.cos(port_angle_rad) * 0.0138
-    py = math.sin(port_angle_rad) * 0.0138
-    port = add_cylinder(
-        f"{prefix}_port",
-        0.0028,
-        0.0075,
-        (px, py, -0.0001),
-        col,
-        mats["brass"],
-        verts=16,
-        rot=(0.0, math.pi / 2, port_angle_rad),
-    )
-    port.parent = body
+    # 3. M3x0.5 spotface boss @ z = 6.63 mm (Rev F!) + SMC KQ2L04-M3G Male Elbow (H=7, L1=15.4, L2=14.3, Ø8.2 collar)
+    ca, sa = math.cos(port_angle_rad), math.sin(port_angle_rad)
+    spot = add_cylinder(f"{prefix}_port_spotface", 0.00258, 0.0014, (ca * 0.0124, sa * 0.0124, 0.00663), col, mats["alu_silver"], verts=16, rot=(0.0, math.pi / 2, port_angle_rad))
+    spot.parent = body
+    # 7 mm brass hex base (across flats = 7 mm -> circumradius ~4.04 mm)
+    elbow_hex = add_cylinder(f"{prefix}_elbow_hex", 0.00404, 0.0042, (ca * 0.0148, sa * 0.0148, 0.00663), col, mats["brass"], verts=6, rot=(0.0, math.pi / 2, port_angle_rad))
+    elbow_hex.parent = body
+    # Elbow PBT body extending outward to L2 = 14.3 mm from port face center, then turning UP to L1 = 15.4 mm
+    elbow_arm = add_cylinder(f"{prefix}_elbow_body", 0.0035, 0.0095, (ca * 0.0195, sa * 0.0195, 0.00663), col, mats["pla_charcoal"], verts=16, rot=(0.0, math.pi / 2, port_angle_rad))
+    elbow_arm.parent = body
+    elbow_vert = add_cylinder(f"{prefix}_elbow_stem", 0.0035, 0.0120, (ca * 0.0240, sa * 0.0240, 0.0120), col, mats["pla_charcoal"], verts=16)
+    elbow_vert.parent = body
+    # Blue SMC Ø8.2 mm push-in release collar for Ø4 mm OD PU tubing
+    elbow_col = add_cylinder(f"{prefix}_elbow_collar", 0.0041, 0.0028, (ca * 0.0240, sa * 0.0240, 0.0185), col, mats["pu_tube_blue"], verts=20)
+    elbow_col.parent = body
 
-    # Stainless Grade 25 Ø13 mm tooling ball + M6 stud up to Z = 0.018
-    bm = bmesh.new()
-    bmesh.ops.create_uvsphere(bm, u_segments=20, v_segments=12, radius=0.0065)
-    mesh = bpy.data.meshes.new(f"{prefix}_ball")
-    bm.to_mesh(mesh)
-    bm.free()
-    for p in mesh.polygons:
+    # 4. New Way S8013B06 Round-End Ball Mounting Screw (Ø13 mm ball centered at exact Z = 7.01 + 6.50 = 13.51 mm!)
+    bm_b = bmesh.new()
+    bmesh.ops.create_uvsphere(bm_b, u_segments=24, v_segments=14, radius=0.0065)
+    mesh_b = bpy.data.meshes.new(f"{prefix}_S8013B06_ball")
+    bm_b.to_mesh(mesh_b)
+    bm_b.free()
+    for p in mesh_b.polygons:
         p.use_smooth = True
-    ball = bpy.data.objects.new(f"{prefix}_ball", mesh)
-    ball.location = (0.0, 0.0, 0.0063)
+    ball = bpy.data.objects.new(f"{prefix}_S8013B06_ball", mesh_b)
+    ball.location = (0.0, 0.0, 0.01351)
     ball.data.materials.append(mats["chrome"])
     col.objects.link(ball)
     ball.parent = body
 
-    stud = add_cylinder(f"{prefix}_stud", 0.0038, 0.0080, (0.0, 0.0, 0.0102), col, mats["steel"], verts=16)
-    stud.parent = body
+    # M10x0.75 threaded 416 SS shaft rising through Z = 27.0 mm plate + top nut
+    shaft = add_cylinder(f"{prefix}_S8013B06_shaft", 0.0050, 0.024, (0.0, 0.0, 0.0275), col, mats["steel"], verts=24)
+    shaft.parent = body
+    # 2.3 mm washer right under jam nut (Z = 20.4..22.7 mm)
+    washer = add_cylinder(f"{prefix}_S8013B06_washer", 0.0095, 0.0023, (0.0, 0.0, 0.02155), col, mats["steel"], verts=24)
+    washer.parent = body
+    # 16 mm hex across flats jam nut, 4.3 mm thick (Z = 22.7..27.0 mm, flush against plate underside!)
+    jam_nut = add_cylinder(f"{prefix}_S8013B06_jamnut", 0.00924, 0.0043, (0.0, 0.0, 0.02485), col, mats["brass"], verts=6)
+    jam_nut.parent = body
+    # New Way S8013H03 M10x0.75 ID / M16x2.0 OD nut housing flange seated inside 6061-T6 plate (Z = 27.0..35.0 mm)
+    nut_hsg = add_cylinder(f"{prefix}_S8013H03_housing", 0.0095, 0.010, (0.0, 0.0, 0.0315), col, mats["alu_dark"], verts=24)
+    nut_hsg.parent = body
+    # Top lock hex cap on deck side
+    top_hex = add_cylinder(f"{prefix}_S8013B06_topnut", 0.0086, 0.0043, (0.0, 0.0, 0.0372), col, mats["steel"], verts=6)
+    top_hex.parent = body
     return body
 
 
@@ -610,8 +657,9 @@ def build_table_and_stand(col: bpy.types.Collection, mats: Dict[str, bpy.types.M
     )
 
     # 2. Closed-cell EPDM foam perimeter bumper (20 x 25 mm)
+    # Raised to Z = 0.0155..0.0405 so the 8 mm 6061-T6 baseplate (Z=27..35 mm) takes bumper impacts — NOT the S102501 bearings!
     bw, bh = 0.020, 0.025
-    bz = 0.003  # spans Z = -0.0095 to +0.0155 (clears sled air gap and protects plates!)
+    bz = 0.028
     add_box("EPDM_Bumper_Front", (TABLE_W + 2 * bw, bw, bh), (TABLE_W * 0.5, -bw * 0.5, bz), col, mats["epdm"], bevel=0.003)
     add_box("EPDM_Bumper_Rear", (TABLE_W + 2 * bw, bw, bh), (TABLE_W * 0.5, TABLE_D + bw * 0.5, bz), col, mats["epdm"], bevel=0.003)
     add_box("EPDM_Bumper_Left", (bw, TABLE_D, bh), (-bw * 0.5, TABLE_D * 0.5, bz), col, mats["epdm"], bevel=0.003)
@@ -678,11 +726,11 @@ def build_table_and_stand(col: bpy.types.Collection, mats: Dict[str, bpy.types.M
         col.objects.link(cr)
         # Base mounting flange (outside panel foot footprint, bottom at Z=0)
         for sx, lbl in ((-1, "L"), (1, "R")):
-            # Low side cheek + flared foot (inner face at x = +-0.0145 -> 2.5 mm clearance around 24 mm foot)
-            fl = add_box(f"Cassette_{cname}_Foot_{lbl}", (0.012, 0.118, 0.004), (sx * 0.0205, 0.0, 0.002), col, mats["pla_charcoal"], bevel=0.0008)
+            # Low side cheek + flared foot (inner face at x = +-0.021 -> 5.0 mm/side clearance around 32 mm solar foot!)
+            fl = add_box(f"Cassette_{cname}_Foot_{lbl}", (0.012, 0.118, 0.004), (sx * 0.027, 0.0, 0.002), col, mats["pla_charcoal"], bevel=0.0008)
             fl.parent = cr
-            # Inner guide wall rising to Z=0.026 m with subtle top chamfer lip
-            w = add_box(f"Cassette_{cname}_Wall_{lbl}", (0.006, 0.096, 0.026), (sx * 0.0175, 0.0, 0.013), col, mats["alu_blue"], bevel=0.0012)
+            # Inner guide wall rising to Z=0.018 m (matches spec/staride_ssot.yaml!)
+            w = add_box(f"Cassette_{cname}_Wall_{lbl}", (0.006, 0.096, 0.018), (sx * 0.024, 0.0, 0.009), col, mats["alu_blue"], bevel=0.0012)
             w.parent = cr
         # Front/rear end stops (keep 4 mm clearance around 120 mm panel Y extent)
         for sy, lbl in ((-1, "F"), (1, "B")):
@@ -786,78 +834,76 @@ def build_robot_base_sled(col: bpy.types.Collection, mats: Dict[str, bpy.types.M
     for name, xy, ang in pads:
         attach(add_new_way_s102501(name, xy, col, mats, port_angle_rad=ang))
 
-    # 2. CNC 6061-T6 Baseplate (300 x 220 x 8 mm, Z = 0.018..0.026) + Pad A mounting ear (+15 mm to y=+145 mm exact!)
-    attach(add_box("RobotSled_BasePlate", (0.300, 0.220, 0.008), (0.0, 0.0, 0.022), col, mats["alu_clear"], bevel=0.0018))
-    attach(add_box("RobotSled_PadAEar_Stem", (0.040, 0.030, 0.008), (0.0, 0.110, 0.022), col, mats["alu_clear"], bevel=0.0014))
-    attach(add_cylinder("RobotSled_PadAEar_Tip", 0.020, 0.008, (0.0, 0.125, 0.022), col, mats["alu_clear"], verts=32, bevel=0.0012))
-    # Subtle anodized mounting bosses over the 3 bearing ball studs
-    for name, xy, _ in pads:
-        attach(add_cylinder(f"{name}_MountBoss", 0.010, 0.004, (xy[0], xy[1], 0.028), col, mats["steel"], verts=20))
+    # 2. CNC 6061-T6 Baseplate (300 x 220 x 8 mm, Z = 0.027..0.035) + beefed 46 mm Pad A ear (R23 mm around M16x2.0 S8013H03!)
+    dz = PLATE_DZ
+    attach(add_box("RobotSled_BasePlate", (0.300, 0.220, 0.008), (0.0, 0.0, 0.022 + dz), col, mats["alu_clear"], bevel=0.0018))
+    attach(add_box("RobotSled_PadAEar_Stem", (0.046, 0.034, 0.008), (0.0, 0.110, 0.022 + dz), col, mats["alu_clear"], bevel=0.0014))
+    attach(add_cylinder("RobotSled_PadAEar_Tip", 0.023, 0.008, (0.0, 0.125, 0.022 + dz), col, mats["alu_clear"], verts=32, bevel=0.0012))
 
     # 3. C36000 brass ballast slugs near Pads B and C (counterweight XY CoM!)
-    attach(add_cylinder("RobotSled_BrassBallast_B", 0.020, 0.022, (-0.118, -0.016, 0.037), col, mats["brass"], verts=32, bevel=0.0015))
-    attach(add_cylinder("RobotSled_BrassBallast_C", 0.020, 0.022, (0.118, -0.016, 0.037), col, mats["brass"], verts=32, bevel=0.0015))
-    attach(add_cylinder("RobotSled_BallastBolt_B", 0.0045, 0.004, (-0.118, -0.016, 0.049), col, mats["steel"], verts=6))
-    attach(add_cylinder("RobotSled_BallastBolt_C", 0.0045, 0.004, (0.118, -0.016, 0.049), col, mats["steel"], verts=6))
+    attach(add_cylinder("RobotSled_BrassBallast_B", 0.020, 0.022, (-0.118, -0.016, 0.037 + dz), col, mats["brass"], verts=32, bevel=0.0015))
+    attach(add_cylinder("RobotSled_BrassBallast_C", 0.020, 0.022, (0.118, -0.016, 0.037 + dz), col, mats["brass"], verts=32, bevel=0.0015))
+    attach(add_cylinder("RobotSled_BallastBolt_B", 0.0045, 0.004, (-0.118, -0.016, 0.049 + dz), col, mats["steel"], verts=6))
+    attach(add_cylinder("RobotSled_BallastBolt_C", 0.0045, 0.004, (0.118, -0.016, 0.049 + dz), col, mats["steel"], verts=6))
 
     # 4. 0.35 L 300-bar carbon-wrapped HPA cylinder (Ø58 x 235 mm) along X at rear y=-0.072
-    attach(add_rounded_capsule_tank("RobotSled_HPA_Tank", 0.029, 0.228, (-0.010, -0.072, 0.061), col, mats["carbon_weave"], mats["alu_silver"], rot=(0.0, math.pi / 2, 0.0)))
+    attach(add_rounded_capsule_tank("RobotSled_HPA_Tank", 0.029, 0.228, (-0.010, -0.072, 0.061 + dz), col, mats["carbon_weave"], mats["alu_silver"], rot=(0.0, math.pi / 2, 0.0)))
     # Dual machined aluminum saddle cradles
     for cx in (-0.070, 0.050):
-        attach(add_box(f"RobotSled_TankCradle_{cx:+.2f}", (0.014, 0.062, 0.028), (cx, -0.072, 0.040), col, mats["alu_dark"], bevel=0.0015))
-        attach(add_cylinder(f"RobotSled_TankStrap_{cx:+.2f}", 0.0308, 0.010, (cx, -0.072, 0.061), col, mats["alu_blue"], verts=32, rot=(0.0, math.pi / 2, 0.0)))
+        attach(add_box(f"RobotSled_TankCradle_{cx:+.2f}", (0.014, 0.062, 0.028), (cx, -0.072, 0.040 + dz), col, mats["alu_dark"], bevel=0.0015))
+        attach(add_cylinder(f"RobotSled_TankStrap_{cx:+.2f}", 0.0308, 0.010, (cx, -0.072, 0.061 + dz), col, mats["alu_blue"], verts=32, rot=(0.0, math.pi / 2, 0.0)))
 
     # 5. Dual-stage HPA regulator + pressure gauge dial (0-10 bar) + Festo 5 um filter bowl + 3-way brass manifold
-    attach(add_cylinder("RobotSled_RegStage1", 0.013, 0.032, (0.118, -0.072, 0.061), col, mats["alu_dark"], verts=24, rot=(0.0, math.pi / 2, 0.0)))
-    attach(add_box("RobotSled_RegStage2", (0.028, 0.032, 0.030), (0.125, -0.045, 0.061), col, mats["alu_dark"], bevel=0.002))
+    attach(add_cylinder("RobotSled_RegStage1", 0.013, 0.032, (0.118, -0.072, 0.061 + dz), col, mats["alu_dark"], verts=24, rot=(0.0, math.pi / 2, 0.0)))
+    attach(add_box("RobotSled_RegStage2", (0.028, 0.032, 0.030), (0.125, -0.045, 0.061 + dz), col, mats["alu_dark"], bevel=0.002))
     # Pressure gauge dial: crisp circular face right-side-up facing outward (+X)
-    gauge_body = add_cylinder("RobotSled_GaugeBody", 0.016, 0.012, (0.145, -0.045, 0.072), col, mats["steel"], verts=36, rot=(0.0, math.pi / 2, -0.20), bevel=0.0012)
+    gauge_body = add_cylinder("RobotSled_GaugeBody", 0.016, 0.012, (0.145, -0.045, 0.072 + dz), col, mats["steel"], verts=36, rot=(0.0, math.pi / 2, -0.20), bevel=0.0012)
     attach(gauge_body)
     gauge_face = add_uv_disk("RobotSled_GaugeDial", 0.0142, (0.0, 0.0, 0.0063), col, mats["gauge_dial"], verts=36, rot=(0.0, 0.0, math.pi / 2))
     gauge_face.parent = gauge_body
 
     # Festo MS4-LF-1/4-CRM 5 um filter with clear polycarbonate bowl
-    attach(add_box("RobotSled_FestoHead", (0.032, 0.032, 0.016), (0.125, 0.022, 0.088), col, mats["alu_dark"], bevel=0.002))
-    attach(add_cylinder("RobotSled_FestoFilterElem", 0.009, 0.028, (0.125, 0.022, 0.066), col, mats["brass"], verts=20))
-    attach(add_cylinder("RobotSled_FestoBowl", 0.014, 0.042, (0.125, 0.022, 0.060), col, mats["pc_bowl"], verts=28, bevel=0.002))
-    attach(add_cylinder("RobotSled_FestoDrain", 0.005, 0.010, (0.125, 0.022, 0.034), col, mats["alu_blue"], verts=16))
+    attach(add_box("RobotSled_FestoHead", (0.032, 0.032, 0.016), (0.125, 0.022, 0.088 + dz), col, mats["alu_dark"], bevel=0.002))
+    attach(add_cylinder("RobotSled_FestoFilterElem", 0.009, 0.028, (0.125, 0.022, 0.066 + dz), col, mats["brass"], verts=20))
+    attach(add_cylinder("RobotSled_FestoBowl", 0.014, 0.042, (0.125, 0.022, 0.060 + dz), col, mats["pc_bowl"], verts=28, bevel=0.002))
+    attach(add_cylinder("RobotSled_FestoDrain", 0.005, 0.010, (0.125, 0.022, 0.034 + dz), col, mats["alu_blue"], verts=16))
 
     # 3-way brass pneumatic manifold block + 3 push-in collars
-    attach(add_box("RobotSled_Manifold", (0.024, 0.048, 0.018), (0.122, 0.072, 0.035), col, mats["brass"], bevel=0.0015))
+    attach(add_box("RobotSled_Manifold", (0.024, 0.048, 0.018), (0.122, 0.072, 0.035 + dz), col, mats["brass"], bevel=0.0015))
     for my in (0.056, 0.072, 0.088):
-        attach(add_cylinder(f"RobotSled_PushIn_{my:.3f}", 0.0042, 0.008, (0.110, my, 0.035), col, mats["alu_blue"], verts=16, rot=(0.0, math.pi / 2, 0.0)))
+        attach(add_cylinder(f"RobotSled_PushIn_{my:.3f}", 0.0042, 0.008, (0.110, my, 0.035 + dz), col, mats["alu_blue"], verts=16, rot=(0.0, math.pi / 2, 0.0)))
 
-    # Blue PU Ø4 mm pneumatic tubing routing cleanly outside plate edges to Pads A, B, C (no clipping!)
-    attach(add_tube_curve("RobotSled_Tube_PadA", [(0.106, 0.088, 0.035), (0.072, 0.120, 0.033), (0.032, 0.125, 0.026), (0.018, 0.120, 0.012), (0.0, 0.111, 0.007)], 0.0022, col, mats["pu_tube_blue"]))
-    attach(add_tube_curve("RobotSled_Tube_PadB", [(0.106, 0.072, 0.035), (0.020, 0.080, 0.032), (-0.060, 0.040, 0.030), (-0.112, -0.056, 0.029), (-0.112, -0.072, 0.014), (-0.095, -0.058, 0.007)], 0.0022, col, mats["pu_tube_blue"]))
-    attach(add_tube_curve("RobotSled_Tube_PadC", [(0.106, 0.056, 0.035), (0.146, 0.048, 0.031), (0.156, -0.010, 0.024), (0.156, -0.056, 0.013), (0.122, -0.062, 0.008), (0.095, -0.058, 0.007)], 0.0022, col, mats["pu_tube_blue"]))
+    # Blue PU Ø4 mm pneumatic tubing routing cleanly to SMC KQ2L04-M3G elbow push-in collars (z = 0.019 m)!
+    attach(add_tube_curve("RobotSled_Tube_PadA", [(0.106, 0.088, 0.044), (0.072, 0.120, 0.042), (0.032, 0.120, 0.032), (0.010, 0.106, 0.025), (0.0, 0.101, 0.019)], 0.0020, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("RobotSled_Tube_PadB", [(0.106, 0.072, 0.044), (0.020, 0.080, 0.041), (-0.060, 0.040, 0.038), (-0.082, -0.050, 0.030), (-0.0856, -0.0543, 0.019)], 0.0020, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("RobotSled_Tube_PadC", [(0.106, 0.056, 0.044), (0.146, 0.048, 0.040), (0.140, -0.010, 0.032), (0.100, -0.050, 0.026), (0.0856, -0.0543, 0.019)], 0.0020, col, mats["pu_tube_blue"]))
     # Feed tube from Festo filter to manifold
-    attach(add_tube_curve("RobotSled_Tube_Feed", [(0.125, 0.038, 0.082), (0.132, 0.058, 0.066), (0.124, 0.072, 0.044)], 0.0026, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("RobotSled_Tube_Feed", [(0.125, 0.038, 0.082 + dz), (0.132, 0.058, 0.066 + dz), (0.124, 0.072, 0.044 + dz)], 0.0026, col, mats["pu_tube_blue"]))
 
-    # 6. 12.8V 5Ah LiFePO4 battery pack (laid flat: 100 x 90 x 70 mm -> clears Z=0.112 deck!)
-    bat = add_box("RobotSled_LiFePO4_Battery", (0.092, 0.098, 0.070), (-0.082, 0.026, 0.061), col, mats["battery_case"], bevel=0.004, segments=2)
+    # 6. 12.8V 5Ah LiFePO4 battery pack (laid flat: 100 x 90 x 70 mm -> clears Z=0.121 deck!)
+    bat = add_box("RobotSled_LiFePO4_Battery", (0.092, 0.098, 0.070), (-0.082, 0.026, 0.061 + dz), col, mats["battery_case"], bevel=0.004, segments=2)
     attach(bat)
-    attach(add_uv_plane("RobotSled_BatteryLabel", 0.082, 0.042, (-0.082, 0.0755, 0.066), col, mats["battery_label"], rot=(-math.pi / 2, math.pi, 0.0)))
-    attach(add_cylinder("RobotSled_BatTerm_Pos", 0.006, 0.008, (-0.110, 0.055, 0.098), col, mats["estop_red"], verts=16))
-    attach(add_cylinder("RobotSled_BatTerm_Neg", 0.006, 0.008, (-0.054, 0.055, 0.098), col, mats["alu_dark"], verts=16))
+    attach(add_uv_plane("RobotSled_BatteryLabel", 0.082, 0.042, (-0.082, 0.0755, 0.066 + dz), col, mats["battery_label"], rot=(-math.pi / 2, math.pi, 0.0)))
+    attach(add_cylinder("RobotSled_BatTerm_Pos", 0.006, 0.008, (-0.110, 0.055, 0.098 + dz), col, mats["estop_red"], verts=16))
+    attach(add_cylinder("RobotSled_BatTerm_Neg", 0.006, 0.008, (-0.054, 0.055, 0.098 + dz), col, mats["alu_dark"], verts=16))
 
     # 7. ESP32-S3 telemetry node enclosure (front-left)
-    esp = add_box("RobotSled_ESP32_Box", (0.068, 0.034, 0.022), (-0.006, 0.078, 0.037), col, mats["pla_charcoal"], bevel=0.002)
+    esp = add_box("RobotSled_ESP32_Box", (0.068, 0.034, 0.022), (-0.006, 0.078, 0.037 + dz), col, mats["pla_charcoal"], bevel=0.002)
     attach(esp)
-    attach(add_box("RobotSled_ESP32_PCB", (0.060, 0.024, 0.002), (-0.006, 0.078, 0.0485), col, mats["pcb_green"]))
-    attach(add_box("RobotSled_ESP32_LED", (0.004, 0.004, 0.002), (0.016, 0.078, 0.050), col, mats["led_green"]))
-    attach(add_cylinder("RobotSled_ESP32_Antenna", 0.0032, 0.034, (-0.030, 0.096, 0.056), col, mats["alu_dark"], verts=16))
+    attach(add_box("RobotSled_ESP32_PCB", (0.060, 0.024, 0.002), (-0.006, 0.078, 0.0485 + dz), col, mats["pcb_green"]))
+    attach(add_box("RobotSled_ESP32_LED", (0.004, 0.004, 0.002), (0.016, 0.078, 0.050 + dz), col, mats["led_green"]))
+    attach(add_cylinder("RobotSled_ESP32_Antenna", 0.0032, 0.034, (-0.030, 0.096, 0.056 + dz), col, mats["alu_dark"], verts=16))
 
-    # 8. Open structural standoffs & CNC top deck (Z = 0.112..0.120) so internals stay clearly visible!
+    # 8. Open structural standoffs & CNC top deck (Z = 0.121..0.129) so internals stay clearly visible!
     standoffs = [(-0.105, -0.068), (0.105, -0.068), (-0.105, 0.068), (0.105, 0.068)]
     for i, (sx, sy) in enumerate(standoffs):
-        attach(add_cylinder(f"RobotSled_Standoff_{i}", 0.0065, 0.086, (sx, sy, 0.069), col, mats["alu_silver"], verts=6))
-    attach(add_box("RobotSled_TopDeck", (0.240, 0.160, 0.008), (0.0, 0.0, 0.116), col, mats["alu_dark"], bevel=0.0018))
+        attach(add_cylinder(f"RobotSled_Standoff_{i}", 0.0065, 0.086, (sx, sy, 0.069 + dz), col, mats["alu_silver"], verts=6))
+    attach(add_box("RobotSled_TopDeck", (0.240, 0.160, 0.008), (0.0, 0.0, 0.116 + dz), col, mats["alu_dark"], bevel=0.0018))
 
     # 9. AprilTags 10, 11, 12 on Top Deck (40 x 40 mm, clear of SO-101 base footprint)
-    attach(add_apriltag("AprilTag_Robot_10", 10, 0.038, (-0.088, 0.048, 0.1204), col))
-    attach(add_apriltag("AprilTag_Robot_11", 11, 0.038, (0.088, 0.048, 0.1204), col))
-    attach(add_apriltag("AprilTag_Robot_12", 12, 0.038, (0.088, -0.048, 0.1204), col))
+    attach(add_apriltag("AprilTag_Robot_10", 10, 0.038, (-0.088, 0.048, 0.1204 + dz), col))
+    attach(add_apriltag("AprilTag_Robot_11", 11, 0.038, (0.088, 0.048, 0.1204 + dz), col))
+    attach(add_apriltag("AprilTag_Robot_12", 12, 0.038, (0.088, -0.048, 0.1204 + dz), col))
     return root
 
 
@@ -883,28 +929,29 @@ def build_target_sled_and_rail(col: bpy.types.Collection, mats: Dict[str, bpy.ty
     for name, xy, ang in pads:
         attach(add_new_way_s102501(name, xy, col, mats, port_angle_rad=ang))
 
-    # 2. CNC 6061-T6 Baseplate (340 x 140 x 8 mm, Z = 0.018..0.026)
-    attach(add_box("TargetSled_BasePlate", (0.340, 0.140, 0.008), (0.0, 0.0, 0.022), col, mats["alu_clear"], bevel=0.0018))
+    # 2. CNC 6061-T6 Baseplate (340 x 140 x 8 mm, Z = 0.027..0.035)
+    dz = PLATE_DZ
+    attach(add_box("TargetSled_BasePlate", (0.340, 0.140, 0.008), (0.0, 0.0, 0.022 + dz), col, mats["alu_clear"], bevel=0.0018))
 
-    # 3. Low risers & top deck (Z = 0.060..0.068)
+    # 3. Low risers & top deck (Z = 0.069..0.077)
     for i, (sx, sy) in enumerate([(-0.150, -0.052), (0.150, -0.052), (-0.150, 0.052), (0.150, 0.052)]):
-        attach(add_cylinder(f"TargetSled_Standoff_{i}", 0.006, 0.034, (sx, sy, 0.043), col, mats["alu_silver"], verts=6))
-    attach(add_box("TargetSled_TopDeck", (0.340, 0.140, 0.008), (0.0, 0.0, 0.064), col, mats["alu_dark"], bevel=0.0018))
+        attach(add_cylinder(f"TargetSled_Standoff_{i}", 0.006, 0.034, (sx, sy, 0.043 + dz), col, mats["alu_silver"], verts=6))
+    attach(add_box("TargetSled_TopDeck", (0.340, 0.140, 0.008), (0.0, 0.0, 0.064 + dz), col, mats["alu_dark"], bevel=0.0018))
 
     # Mini onboard HPA tank, manifold, brass ballast & ESP32 tucked cleanly between plate & deck
-    attach(add_rounded_capsule_tank("TargetSled_MiniHPA", 0.016, 0.140, (-0.065, 0.012, 0.043), col, mats["carbon_weave"], mats["alu_silver"], rot=(0.0, math.pi / 2, 0.0)))
-    attach(add_box("TargetSled_Manifold", (0.034, 0.022, 0.014), (0.040, 0.010, 0.033), col, mats["brass"], bevel=0.001))
-    attach(add_cylinder("TargetSled_BrassBallast", 0.018, 0.016, (0.095, 0.024, 0.034), col, mats["brass"], verts=28, bevel=0.0012))
-    attach(add_box("TargetSled_ESP32", (0.062, 0.026, 0.016), (0.085, -0.020, 0.034), col, mats["pcb_green"], bevel=0.001))
-    attach(add_box("TargetSled_ESP32_LED", (0.004, 0.004, 0.002), (0.106, -0.020, 0.043), col, mats["led_green"]))
+    attach(add_rounded_capsule_tank("TargetSled_MiniHPA", 0.016, 0.140, (-0.065, 0.012, 0.043 + dz), col, mats["carbon_weave"], mats["alu_silver"], rot=(0.0, math.pi / 2, 0.0)))
+    attach(add_box("TargetSled_Manifold", (0.034, 0.022, 0.014), (0.040, 0.010, 0.033 + dz), col, mats["brass"], bevel=0.001))
+    attach(add_cylinder("TargetSled_BrassBallast", 0.018, 0.016, (0.095, 0.024, 0.034 + dz), col, mats["brass"], verts=28, bevel=0.0012))
+    attach(add_box("TargetSled_ESP32", (0.062, 0.026, 0.016), (0.085, -0.020, 0.034 + dz), col, mats["pcb_green"], bevel=0.001))
+    attach(add_box("TargetSled_ESP32_LED", (0.004, 0.004, 0.002), (0.106, -0.020, 0.043 + dz), col, mats["led_green"]))
 
-    attach(add_tube_curve("TargetSled_Tube_A", [(0.040, 0.022, 0.033), (0.022, 0.044, 0.026), (0.0, 0.036, 0.007)], 0.0018, col, mats["pu_tube_blue"]))
-    attach(add_tube_curve("TargetSled_Tube_B", [(0.024, 0.006, 0.033), (-0.040, -0.032, 0.028), (-0.116, -0.045, 0.007)], 0.0018, col, mats["pu_tube_blue"]))
-    attach(add_tube_curve("TargetSled_Tube_C", [(0.056, 0.006, 0.033), (0.098, -0.036, 0.024), (0.116, -0.045, 0.007)], 0.0018, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("TargetSled_Tube_A", [(0.040, 0.022, 0.033 + dz), (0.022, 0.044, 0.026 + dz), (0.0, 0.026, 0.019)], 0.0018, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("TargetSled_Tube_B", [(0.024, 0.006, 0.033 + dz), (-0.040, -0.032, 0.028 + dz), (-0.107, -0.042, 0.019)], 0.0018, col, mats["pu_tube_blue"]))
+    attach(add_tube_curve("TargetSled_Tube_C", [(0.056, 0.006, 0.033 + dz), (0.098, -0.036, 0.024 + dz), (0.107, -0.042, 0.019)], 0.0018, col, mats["pu_tube_blue"]))
 
-    # 4. 340 mm Anodized 45-degree V-Groove Assembly Rail (front -Y edge, Z = 0.068..0.098)
+    # 4. 340 mm Anodized 45-degree V-Groove Assembly Rail (front -Y edge, Z = 0.077..0.107)
     rail_y = -0.054
-    rail_z0 = 0.068
+    rail_z0 = 0.068 + dz
     # Build custom V-groove extruded cross-section along X (340 mm)
     bm = bmesh.new()
     # Cross section in YZ plane: base 24 mm wide, 30 mm high, top 45-deg V-groove opening
@@ -938,14 +985,14 @@ def build_target_sled_and_rail(col: bpy.types.Collection, mats: Dict[str, bpy.ty
         attach(add_box(f"Rail_SlotPocket_{i}", (0.032, 0.018, 0.004), (sx, rail_y, rail_z0 + 0.0285), col, mats["alu_dark"], bevel=0.0006), is_rail=True)
         attach(add_cylinder(f"Rail_Magnet_N42_{i}", 0.003175, 0.0018, (sx, rail_y, rail_z0 + 0.0298), col, mats["chrome"], verts=20), is_rail=True)
         # Small green Hall-effect sensor PCB (DRV5053) mounted on deck right behind slot
-        attach(add_box(f"Rail_HallPCB_{i}", (0.018, 0.012, 0.0022), (sx, rail_y + 0.020, 0.0692), col, mats["pcb_green"]), is_rail=True)
-        attach(add_box(f"Rail_HallIC_{i}", (0.0045, 0.0035, 0.002), (sx, rail_y + 0.020, 0.0713), col, mats["servo_black"]), is_rail=True)
-        attach(add_box(f"Rail_HallLED_{i}", (0.0028, 0.0018, 0.0015), (sx + 0.005, rail_y + 0.020, 0.071), col, mats["led_amber"]), is_rail=True)
+        attach(add_box(f"Rail_HallPCB_{i}", (0.018, 0.012, 0.0022), (sx, rail_y + 0.020, 0.0692 + dz), col, mats["pcb_green"]), is_rail=True)
+        attach(add_box(f"Rail_HallIC_{i}", (0.0045, 0.0035, 0.002), (sx, rail_y + 0.020, 0.0713 + dz), col, mats["servo_black"]), is_rail=True)
+        attach(add_box(f"Rail_HallLED_{i}", (0.0028, 0.0018, 0.0015), (sx + 0.005, rail_y + 0.020, 0.071 + dz), col, mats["led_amber"]), is_rail=True)
 
     # 5. AprilTags 20, 21, 22 (38x38 mm flat on Target Sled top deck)
-    attach(add_apriltag("AprilTag_Target_20", 20, 0.038, (-0.120, 0.026, 0.0684), col))
-    attach(add_apriltag("AprilTag_Target_21", 21, 0.038, (0.000, 0.026, 0.0684), col))
-    attach(add_apriltag("AprilTag_Target_22", 22, 0.038, (0.120, 0.026, 0.0684), col))
+    attach(add_apriltag("AprilTag_Target_20", 20, 0.038, (-0.120, 0.026, 0.0684 + dz), col))
+    attach(add_apriltag("AprilTag_Target_21", 21, 0.038, (0.000, 0.026, 0.0684 + dz), col))
+    attach(add_apriltag("AprilTag_Target_22", 22, 0.038, (0.120, 0.026, 0.0684 + dz), col))
     return root, rail_parts
 
 
@@ -1440,7 +1487,7 @@ def setup_studio(col: bpy.types.Collection, mats: Dict[str, bpy.types.Material])
     cams = {
         "hero_3quarter": add_cam("Cam_Hero3Quarter", (0.98, -2.75, 1.18), (0.52, 0.38, 0.22), lens=26.0),
         "top_orthographic": add_cam("Cam_TopOrtho", (0.50, 0.40, 1.85), (0.50, 0.40, 0.00), ortho=True, ortho_scale=1.40),
-        "sled_airbearing_detail": add_cam("Cam_SledDetail", (0.90, 0.16, 0.088), (0.54, 0.33, 0.046), lens=38.0),
+        "sled_airbearing_detail": add_cam("Cam_SledDetail", (0.76, 0.19, 0.042), (0.608, 0.262, 0.018), lens=50.0),
         "so101_arm_detail": add_cam("Cam_SO101Detail", (1.06, 0.18, 0.44), (0.50, 0.45, 0.24), lens=36.0),
     }
     cams["top_orthographic"].rotation_euler = (0.0, 0.0, 0.0)
@@ -1601,25 +1648,43 @@ def main() -> None:
     manifest["visual_glb"]["staride_full_assembly"]["local_origin"] = "world (0,0,0), usable granite top Z=0"
 
     print("[EXPORT] Writing clean low-poly watertight collision .stl assets...")
+    # Export standalone COTS New Way S102501 + S8013B06 + S8013H03 + SMC KQ2L04-M3G GLB & STL!
+    pad_c_obj = bpy.data.objects.get("RobotPad_C_housing")
+    if pad_c_obj is not None:
+        manifest["visual_glb"]["air_bearing_s102501"] = export_glb(
+            gather_hierarchy(pad_c_obj),
+            VIS_DIR / "air_bearing_s102501.glb",
+            shift_to_origin=pad_c_obj.matrix_world.copy(),
+        )
+        manifest["visual_glb"]["air_bearing_s102501"]["local_origin"] = "carbon face center Z=0, ball center Z=13.51 mm"
+    manifest["collision_stl"]["air_bearing_s102501"] = make_collision_box_stl(
+        "Col_S102501",
+        [
+            ((0.025, 0.025, 0.013), (0.0, 0.0, 0.0065)),
+            ((0.013, 0.013, 0.014), (0.0, 0.0, 0.0200)),
+        ],
+        COL_DIR / "air_bearing_s102501.stl",
+    )
+    dz = PLATE_DZ
     manifest["collision_stl"]["robot_sled"] = make_collision_box_stl(
         "Col_RobotSled",
         [
-            ((0.300, 0.220, 0.008), (0.0, 0.0, 0.022)),
-            ((0.040, 0.040, 0.008), (0.0, 0.125, 0.022)),
-            ((0.240, 0.160, 0.094), (0.0, 0.0, 0.073)),
-            ((0.025, 0.025, 0.018), (0.0, 0.125, 0.009)),
-            ((0.025, 0.025, 0.018), (-0.10825, -0.0625, 0.009)),
-            ((0.025, 0.025, 0.018), (0.10825, -0.0625, 0.009)),
+            ((0.300, 0.220, 0.008), (0.0, 0.0, 0.022 + dz)),
+            ((0.046, 0.046, 0.008), (0.0, 0.125, 0.022 + dz)),
+            ((0.240, 0.160, 0.094), (0.0, 0.0, 0.073 + dz)),
+            ((0.025, 0.025, 0.027), (0.0, 0.125, 0.0135)),
+            ((0.025, 0.025, 0.027), (-0.10825, -0.0625, 0.0135)),
+            ((0.025, 0.025, 0.027), (0.10825, -0.0625, 0.0135)),
         ],
         COL_DIR / "robot_sled.stl",
     )
     manifest["collision_stl"]["target_sled"] = make_collision_box_stl(
         "Col_TargetSled",
         [
-            ((0.340, 0.140, 0.050), (0.0, 0.0, 0.043)),
-            ((0.025, 0.025, 0.018), (0.0, 0.050, 0.009)),
-            ((0.025, 0.025, 0.018), (-0.130, -0.050, 0.009)),
-            ((0.025, 0.025, 0.018), (0.130, -0.050, 0.009)),
+            ((0.340, 0.140, 0.050), (0.0, 0.0, 0.043 + dz)),
+            ((0.025, 0.025, 0.027), (0.0, 0.050, 0.0135)),
+            ((0.025, 0.025, 0.027), (-0.130, -0.050, 0.0135)),
+            ((0.025, 0.025, 0.027), (0.130, -0.050, 0.0135)),
         ],
         COL_DIR / "target_sled.stl",
     )
@@ -1627,7 +1692,7 @@ def main() -> None:
         [o for o in rail_parts if o.name == "Assembly_Rail_340mm"],
         COL_DIR / "assembly_rail.stl",
         target_faces=120,
-        shift_to_origin=Matrix.Translation(TARGET_SLED_POS + Vector((0.0, -0.054, 0.068))),
+        shift_to_origin=Matrix.Translation(TARGET_SLED_POS + Vector((0.0, -0.054, 0.068 + dz))),
     )
     manifest["collision_stl"]["truss"] = make_collision_box_stl(
         "Col_Truss",

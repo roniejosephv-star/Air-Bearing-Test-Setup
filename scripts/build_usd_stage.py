@@ -23,34 +23,47 @@ from typing import Dict, List, Optional, Tuple
 
 import numpy as np
 import trimesh
+import yaml
 from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade, Vt
 from scipy.spatial.transform import Rotation as Rot
 
 ROOT = Path(__file__).resolve().parents[1]
+SSOT_PATH = ROOT / "spec" / "staride_ssot.yaml"
 URDF_PATH = ROOT / "hardware" / "upstream" / "SO-ARM100" / "Simulation" / "SO101" / "so101_new_calib.urdf"
 COL_DIR = ROOT / "assets" / "meshes" / "collision"
 MANIFEST_PATH = ROOT / "assets" / "meshes" / "mesh_manifest.json"
 OUT_USDA = ROOT / "usd" / "staride_so101_testbed.usda"
 
-# Exact layout constants (meters, Z-up)
-TABLE_W = 1.000
-TABLE_D = 0.800
-TABLE_T = 0.100
+# Loaded directly from Single Source of Truth (spec/staride_ssot.yaml)!
+_SSOT = yaml.safe_load(SSOT_PATH.read_text(encoding="utf-8"))
+_GT = _SSOT["environment"]["granite_table"]
+_RS = _SSOT["sleds"]["robot_base_sled"]
+_TS = _SSOT["sleds"]["target_sled"]
+_CASS = _SSOT["cassettes"]
+
+TABLE_W = float(_GT["size_half_m"][0]) * 2.0
+TABLE_D = float(_GT["size_half_m"][1]) * 2.0
+TABLE_T = float(_GT["size_half_m"][2]) * 2.0
+BUMPER_Z = float(_GT["bumper_center_z_world_m"])
 FLOOR_Z = -0.780
 
-ROBOT_SLED_POS = np.array([0.500, 0.325, 0.000], dtype=float)
-TARGET_SLED_POS = np.array([0.500, 0.640, 0.000], dtype=float)
-RAIL_LOCAL_POS = np.array([0.000, -0.054, 0.068], dtype=float)
+ROBOT_SLED_POS = np.array(list(_RS["home_xy_m"]) + [0.0], dtype=float)
+TARGET_SLED_POS = np.array(list(_TS["home_xy_m"]) + [0.0], dtype=float)
+RAIL_LOCAL_POS = np.array(_TS["rail_local_pos_m"], dtype=float)
 
-SO101_BASE_LOCAL_POS = np.array([0.0, -0.0388353, 0.1224], dtype=float)
+SO101_BASE_LOCAL_POS = np.array(_SSOT["upstream_arm"]["mount_pos_on_robot_sled_m"], dtype=float)
 SO101_BASE_LOCAL_RPY = np.array([0.0, 0.0, math.pi / 2.0], dtype=float)
 
+_STL_MAP = {
+    "truss_left": ("truss.stl", [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
+    "truss_right": ("truss.stl", [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
+    "solar_left": ("solar_panel.stl", [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
+    "solar_right": ("solar_panel.stl", [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
+    "cal_cube": ("cal_cube.stl", [0.0, 0.0, 0.032], [0.000240, 0.000240, 0.000240], "Mat_Alu_Red"),
+}
 SPECIMEN_DEFS = [
-    ("truss_left", "truss.stl", [0.240, 0.455, 0.000], [0.0, 0.0, 0.675442], 0.12, [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
-    ("truss_right", "truss.stl", [0.760, 0.455, 0.000], [0.0, 0.0, -0.675442], 0.12, [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
-    ("solar_left", "solar_panel.stl", [0.220, 0.295, 0.000], [0.0, 0.0, 1.525418], 0.14, [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
-    ("solar_right", "solar_panel.stl", [0.780, 0.295, 0.000], [0.0, 0.0, -1.525418], 0.14, [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
-    ("cal_cube", "cal_cube.stl", [0.215, 0.625, 0.000], [0.0, 0.0, 0.0], 0.40, [0.0, 0.0, 0.032], [0.000240, 0.000240, 0.000240], "Mat_Alu_Red"),
+    (sn, _STL_MAP[sn][0], list(sc["pos_world_m"]), [0.0, 0.0, float(sc["yaw_rad"])], float(sc["mass_kg"]), _STL_MAP[sn][1], _STL_MAP[sn][2], _STL_MAP[sn][3])
+    for sn, sc in _SSOT["specimens"].items()
 ]
 
 SO101_ORDER = [
@@ -315,7 +328,7 @@ def main() -> None:
     # 1. Granite Table (1.000 x 0.800 x 0.100 m, top surface strictly at Z = 0.0) + EPDM bumpers + stand legs
     tbl = UsdGeom.Xform.Define(stage, "/World/GraniteTable")
     add_box_prim(stage, "/World/GraniteTable/Plate", (TABLE_W, TABLE_D, TABLE_T), (0.500, 0.400, -0.050), mats["Mat_Granite"], collider=True)
-    bw, bh, bz = 0.020, 0.025, 0.003
+    bw, bh, bz = 0.020, 0.025, BUMPER_Z
     add_box_prim(stage, "/World/GraniteTable/BumperFront", (TABLE_W + 2 * bw, bw, bh), (0.500, -bw * 0.5, bz), mats["Mat_EPDM"], collider=True)
     add_box_prim(stage, "/World/GraniteTable/BumperRear", (TABLE_W + 2 * bw, bw, bh), (0.500, TABLE_D + bw * 0.5, bz), mats["Mat_EPDM"], collider=True)
     add_box_prim(stage, "/World/GraniteTable/BumperLeft", (bw, TABLE_D, bh), (-bw * 0.5, 0.400, bz), mats["Mat_EPDM"], collider=True)
@@ -328,14 +341,16 @@ def main() -> None:
     for tid, tx, ty in ((0, 0.042, 0.042), (1, 0.958, 0.042), (2, 0.958, 0.758), (3, 0.042, 0.758)):
         tag = UsdGeom.Xform.Define(stage, f"/World/GraniteTable/AprilTag_{tid:02d}")
         set_xform(tag.GetPrim(), np.array([tx, ty, 0.0004]))
-    # Low-profile edge-cradle cassettes for upright solar wings
-    for cname, cpos, cyaw in (("solar_left", (0.220, 0.295, 0.0), 1.525418), ("solar_right", (0.780, 0.295, 0.0), -1.525418)):
-        cxf = UsdGeom.Xform.Define(stage, f"/World/GraniteTable/Cassette_{cname}")
-        set_xform(cxf.GetPrim(), np.array(cpos, dtype=float), rpy_to_quat_gf(np.array([0.0, 0.0, cyaw])))
+    # Low-profile edge-cradle cassettes for upright solar wings (42 mm inner gap / 5.0 mm/side clearance!)
+    for cname, ccfg in _CASS["placements"].items():
+        wx, wy = ccfg["world_xy_m"]
+        cyaw = float(ccfg["yaw_rad"])
+        cxf = UsdGeom.Xform.Define(stage, f"/World/GraniteTable/{cname}")
+        set_xform(cxf.GetPrim(), np.array([wx, wy, 0.0], dtype=float), rpy_to_quat_gf(np.array([0.0, 0.0, cyaw])))
         for sx, lbl in ((-1, "L"), (1, "R")):
-            add_box_prim(stage, f"/World/GraniteTable/Cassette_{cname}/Wall_{lbl}", (0.006, 0.096, 0.026), (sx * 0.0175, 0.0, 0.013), mats["Mat_Alu_Blue"], collider=True)
+            add_box_prim(stage, f"/World/GraniteTable/{cname}/Wall_{lbl}", (float(_CASS["wall_half_t_m"]) * 2, float(_CASS["wall_half_len_m"]) * 2, float(_CASS["wall_half_h_m"]) * 2), (sx * float(_CASS["wall_x_m"]), 0.0, float(_CASS["wall_half_h_m"])), mats["Mat_Alu_Blue"], collider=True)
         for sy, lbl in ((-1, "F"), (1, "B")):
-            add_box_prim(stage, f"/World/GraniteTable/Cassette_{cname}/Stop_{lbl}", (0.036, 0.006, 0.016), (0.0, sy * 0.067, 0.008), mats["Mat_PLACF_Charcoal"], collider=True)
+            add_box_prim(stage, f"/World/GraniteTable/{cname}/Stop_{lbl}", (0.036, 0.006, 0.014), (0.0, sy * float(_CASS["stop_y_m"]), 0.007), mats["Mat_PLACF_Charcoal"], collider=True)
 
     # 2. Decoupled 40x40L Metrology Gantry + FLIR Camera + LED bars + NUC13 + E-Stop
     gantry = UsdGeom.Xform.Define(stage, "/World/GantryVision")
@@ -365,13 +380,21 @@ def main() -> None:
     rsled = UsdGeom.Xform.Define(stage, "/World/RobotBaseSled")
     set_xform(rsled.GetPrim(), ROBOT_SLED_POS)
     UsdPhysics.RigidBodyAPI.Apply(rsled.GetPrim())
-    apply_mass_api(rsled.GetPrim(), 4.00, (0.0, 0.0, 0.052), Gf.Vec3f(0.01908, 0.03295, 0.04613), Gf.Quatf(1.0, 0.0, 0.0, 0.0))
+    apply_mass_api(rsled.GetPrim(), float(_RS["mass_kg"]), tuple(_RS["com_local_m"]), Gf.Vec3f(*_RS["diaginertia_kgm2"]), Gf.Quatf(1.0, 0.0, 0.0, 0.0))
     _, nv, nf = add_stl_mesh_prim(stage, "/World/RobotBaseSled/CollisionMesh", COL_DIR / "robot_sled.stl", mats["Mat_Alu_6061"], collider=True)
     embedded_stats.append(("robot_sled", nv, nf))
-    # Air bearing pad reference Xforms
-    for pname, px, py in (("PadA", 0.0, 0.125), ("PadB", -0.10825, -0.0625), ("PadC", 0.10825, -0.0625)):
-        pxf = UsdGeom.Xform.Define(stage, f"/World/RobotBaseSled/{pname}")
-        set_xform(pxf.GetPrim(), np.array([px, py, 0.004]))
+    # Real COTS New Way S102501 + S8013B06 + S8013H03 air-bearing prims (embedded STL + metadata!)
+    ab_stl = COL_DIR / "air_bearing_s102501.stl"
+    for pname, (px, py) in _RS["pads_local_xy_m"].items():
+        pxf = UsdGeom.Xform.Define(stage, f"/World/RobotBaseSled/Pad{pname}_S102501")
+        set_xform(pxf.GetPrim(), np.array([float(px), float(py), 0.0]))
+        pxf.GetPrim().CreateAttribute("staride:bearingSku", Sdf.ValueTypeNames.String).Set("New Way S102501")
+        pxf.GetPrim().CreateAttribute("staride:ballScrewSku", Sdf.ValueTypeNames.String).Set("New Way S8013B06")
+        pxf.GetPrim().CreateAttribute("staride:nutHousingSku", Sdf.ValueTypeNames.String).Set("New Way S8013H03")
+        pxf.GetPrim().CreateAttribute("staride:elbowFittingSku", Sdf.ValueTypeNames.String).Set("SMC KQ2L04-M3G")
+        pxf.GetPrim().CreateAttribute("staride:stiffnessNPerUm", Sdf.ValueTypeNames.Float).Set(18.0)
+        if ab_stl.exists():
+            add_stl_mesh_prim(stage, f"/World/RobotBaseSled/Pad{pname}_S102501/Mesh", ab_stl, mats["Mat_Alu_Dark"], collider=False)
 
     # Carrier bodies for strict body0->body1 planar 3-DOF chain (X -> Y -> Yaw)
     UsdGeom.Scope.Define(stage, "/World/PlanarCarriers")
@@ -481,12 +504,19 @@ def main() -> None:
     tsled = UsdGeom.Xform.Define(stage, "/World/TargetSled")
     set_xform(tsled.GetPrim(), TARGET_SLED_POS)
     UsdPhysics.RigidBodyAPI.Apply(tsled.GetPrim())
-    apply_mass_api(tsled.GetPrim(), 2.50, (0.0, 0.0, 0.036), Gf.Vec3f(0.004604, 0.024604, 0.028167), Gf.Quatf(1.0, 0.0, 0.0, 0.0))
+    apply_mass_api(tsled.GetPrim(), float(_TS["mass_kg"]), tuple(_TS["com_local_m"]), Gf.Vec3f(*_TS["diaginertia_kgm2"]), Gf.Quatf(1.0, 0.0, 0.0, 0.0))
     _, nv, nf = add_stl_mesh_prim(stage, "/World/TargetSled/CollisionMesh", COL_DIR / "target_sled.stl", mats["Mat_Alu_Blue"], collider=True)
     embedded_stats.append(("target_sled", nv, nf))
-    for pname, px, py in (("PadA", 0.0, 0.050), ("PadB", -0.130, -0.050), ("PadC", 0.130, -0.050)):
-        pxf = UsdGeom.Xform.Define(stage, f"/World/TargetSled/{pname}")
-        set_xform(pxf.GetPrim(), np.array([px, py, 0.004]))
+    for pname, (px, py) in _TS["pads_local_xy_m"].items():
+        pxf = UsdGeom.Xform.Define(stage, f"/World/TargetSled/Pad{pname}_S102501")
+        set_xform(pxf.GetPrim(), np.array([float(px), float(py), 0.0]))
+        pxf.GetPrim().CreateAttribute("staride:bearingSku", Sdf.ValueTypeNames.String).Set("New Way S102501")
+        pxf.GetPrim().CreateAttribute("staride:ballScrewSku", Sdf.ValueTypeNames.String).Set("New Way S8013B06")
+        pxf.GetPrim().CreateAttribute("staride:nutHousingSku", Sdf.ValueTypeNames.String).Set("New Way S8013H03")
+        pxf.GetPrim().CreateAttribute("staride:elbowFittingSku", Sdf.ValueTypeNames.String).Set("SMC KQ2L04-M3G")
+        pxf.GetPrim().CreateAttribute("staride:stiffnessNPerUm", Sdf.ValueTypeNames.Float).Set(18.0)
+        if ab_stl.exists():
+            add_stl_mesh_prim(stage, f"/World/TargetSled/Pad{pname}_S102501/Mesh", ab_stl, mats["Mat_Alu_Dark"], collider=False)
 
     rail_xf = UsdGeom.Xform.Define(stage, "/World/TargetSled/AssemblyRail")
     set_xform(rail_xf.GetPrim(), RAIL_LOCAL_POS)

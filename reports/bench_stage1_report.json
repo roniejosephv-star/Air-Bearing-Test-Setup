@@ -13,76 +13,71 @@
   "within_10kgcm_rms": true,
   "max_sled_recoil_mm": 0.0,
   "max_sled_yaw_deg": 0.01,
-  "max_target_recoil_mm": 0.0,
-  "min_pad_fz_n": 10.63,
+  "max_target_recoil_mm": 0.01,
+  "min_pad_fz_n": 10.65,
   "max_knock_mm": 0.0,
   "max_knock_detail": "cal_cube during all_docked:settle",
-  "worst_penetration_mm": 0.61,
-  "worst_penetration_pair": "col_solar_left_stem<->pad_moving_jaw",
-  "worst_penetration_phase": "solar_left:jaw_pinch",
+  "worst_penetration_mm": 0.6,
+  "worst_penetration_pair": "col_solar_right_stem<->pad_moving_jaw",
+  "worst_penetration_phase": "solar_right:jaw_pinch",
   "top_penetration_pairs_mm": {
-    "col_solar_left_stem<->pad_moving_jaw": 0.61,
     "col_solar_right_stem<->pad_moving_jaw": 0.6,
+    "col_solar_left_stem<->pad_moving_jaw": 0.6,
     "col_truss_right_stem<->pad_moving_jaw": 0.55,
     "col_truss_right_stem<->pad_fixed_jaw": 0.54,
-    "col_truss_left_stem<->pad_fixed_jaw": 0.54,
     "col_truss_left_stem<->pad_moving_jaw": 0.54,
-    "col_solar_right_stem<->pad_fixed_jaw": 0.43,
-    "col_solar_left_stem<->pad_fixed_jaw": 0.32
+    "col_truss_left_stem<->pad_fixed_jaw": 0.54,
+    "col_solar_right_stem<->pad_fixed_jaw": 0.52,
+    "col_solar_left_stem<->pad_fixed_jaw": 0.49
   },
   "modules": {
     "solar_left": {
       "picked_ok": true,
       "docked_ok": true,
-      "pinch_fixed_n": 18.17,
+      "pinch_fixed_n": 18.2,
       "pinch_moving_n": 18.0,
-      "lift_height_mm": 99.87,
-      "slot_xy_err_mm": 6.11,
+      "lift_height_mm": 100.58,
+      "slot_xy_err_mm": 7.93,
       "seat_z_err_mm": -0.01,
       "upright_tilt_deg": 0.0,
-      "final_yaw_deg": 4.9
+      "final_yaw_deg": -3.58
     },
     "solar_right": {
       "picked_ok": true,
       "docked_ok": true,
-      "pinch_fixed_n": 18.59,
-      "pinch_moving_n": 18.28,
-      "lift_height_mm": 99.9,
-      "slot_xy_err_mm": 3.74,
+      "pinch_fixed_n": 18.78,
+      "pinch_moving_n": 18.39,
+      "lift_height_mm": 100.64,
+      "slot_xy_err_mm": 5.58,
       "seat_z_err_mm": -0.01,
       "upright_tilt_deg": 0.0,
-      "final_yaw_deg": 2.6
+      "final_yaw_deg": 8.2
     },
     "truss_left": {
       "picked_ok": true,
       "docked_ok": true,
-      "pinch_fixed_n": 19.15,
-      "pinch_moving_n": 18.56,
-      "lift_height_mm": 86.46,
-      "slot_xy_err_mm": 1.98,
+      "pinch_fixed_n": 19.32,
+      "pinch_moving_n": 18.63,
+      "lift_height_mm": 86.53,
+      "slot_xy_err_mm": 3.35,
       "seat_z_err_mm": -0.01,
       "upright_tilt_deg": 0.0,
-      "final_yaw_deg": -0.64
+      "final_yaw_deg": -2.01
     },
     "truss_right": {
       "picked_ok": true,
       "docked_ok": true,
-      "pinch_fixed_n": 19.08,
+      "pinch_fixed_n": 19.42,
       "pinch_moving_n": 18.62,
-      "lift_height_mm": 86.86,
-      "slot_xy_err_mm": 0.66,
+      "lift_height_mm": 86.55,
+      "slot_xy_err_mm": 0.76,
       "seat_z_err_mm": -0.01,
       "upright_tilt_deg": 0.0,
-      "final_yaw_deg": 1.53
+      "final_yaw_deg": 1.78
     }
   },
   "trajectory_path": "reports/trajectories/staride_replay_v2_stage1.json",
-  "video_path": "reports/renders/bench_stage1_4mod.mp4",
-  "keyframes": {
-    "bench_stage1_02_solar_pick.png": "reports/renders/bench_stage1_02_solar_pick.png",
-    "bench_stage1_03_carry_high.png": "reports/renders/bench_stage1_03_carry_high.png",
-    "bench_stage1_01_truss_pick.png": "reports/renders/bench_stage1_01_truss_pick.png",
-    "bench_stage1_04_all_docked.png": "reports/renders/bench_stage1_04_all_docked.png"
-  },
-  "wall_time_s": 334.4
+  "video_path": null,
+  "keyframes": {},
+  "wall_time_s": 97.1
 }

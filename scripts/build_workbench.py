@@ -1022,7 +1022,7 @@ function setJointZ(g, angle) {{
   _qJointZ.setFromAxisAngle(_zAxis, angle);
   g.quaternion.copy(g.userData.baseQuat).multiply(_qJointZ);
 }}
-const b_base = makeMjcfFrame([0, -0.0388353, 0.1224], [0.7071067812, 0, 0, 0.7071067812]);
+const b_base = makeMjcfFrame([0, -0.0388353, 0.1314], [0.7071067812, 0, 0, 0.7071067812]);
 const b_shoulder = makeMjcfFrame([0.0388353, -8.97657e-9, 0.0624], [1.760363785e-12, 1.326794897e-6, -1, -1.326794897e-6]);
 const b_upper = makeMjcfFrame([-0.0303992, -0.0182778, -0.0542], [0.4999981634, -0.5, -0.5, -0.5000018366]);
 const b_lower = makeMjcfFrame([-0.11257, -0.028, 0], [0.7071054825, 0, 0, 0.7071080799]);
@@ -1237,7 +1237,7 @@ function slotWorldBlender(slotIdx) {{
   const sx = [-0.12, -0.04, 0.04, 0.12][slotIdx];
   const sy = -0.054;
   const c = Math.cos(sim.tyaw), s = Math.sin(sim.tyaw);
-  return {{ x: 0.5 + sim.tx + c*sx - s*sy, y: 0.640 + sim.ty + s*sx + c*sy, z: 0.098 }};
+  return {{ x: 0.5 + sim.tx + c*sx - s*sy, y: 0.640 + sim.ty + s*sx + c*sy, z: 0.107 }};
 }}
 
 function enqueuePickPlace(specId, slotIdx) {{
@@ -1365,13 +1365,13 @@ function updateSledTransforms() {{
   setJointZ(glbJointGroups.roll, sim.qRoll);
   setJointZ(glbJointGroups.jaw, sim.qJaw);
 
-  // Sync docked specimens cleanly UPRIGHT atop rail slots (matching MuJoCo z=0.098, tilt=0°)
+  // Sync docked specimens cleanly UPRIGHT atop rail slots (matching MuJoCo z=0.107, tilt=0°)
   Object.values(specimens).forEach(s => {{
     if (s.dockedSlot >= 0) {{
       const sx = [-0.12, -0.04, 0.04, 0.12][s.dockedSlot];
       const c = Math.cos(sim.tyaw), sn = Math.sin(sim.tyaw);
       const sy = -0.054;
-      s.mesh.position.set(0.5 + sim.tx + c*sx - sn*sy, 0.098, -(0.640 + sim.ty + sn*sx + c*sy));
+      s.mesh.position.set(0.5 + sim.tx + c*sx - sn*sy, 0.107, -(0.640 + sim.ty + sn*sx + c*sy));
       s.mesh.rotation.set(0, sim.tyaw, 0);
     }}
   }});
@@ -1429,7 +1429,7 @@ function applyMuJoCoFrame(f) {{
   let dockedCount = 0;
   slotMap.forEach(([id, si]) => {{
     const p = f.specimens[id];
-    const ok = p && Math.hypot(p[0] - slotX[si], p[1] - 0.586) < 0.015 && Math.abs(p[2] - 0.098) < 0.012;
+    const ok = p && Math.hypot(p[0] - slotX[si], p[1] - 0.586) < 0.015 && Math.abs(p[2] - 0.107) < 0.012;
     state.hallLatched[si] = !!ok;
     if (ok) dockedCount++;
   }});
@@ -1608,7 +1608,7 @@ function stepTwin(now) {{
       const pFrac = Math.min(1, a.t / a.dur);
       const sx = a.phase === 'lift_carry' ? (sp.homeX + (gB.x - sp.homeX) * pFrac) : gB.x;
       const sy = a.phase === 'lift_carry' ? (sp.homeY + (gB.y - sp.homeY) * pFrac) : gB.y;
-      const sz = a.phase === 'lift_carry' ? (0.04 + 0.14 * Math.sin(pFrac * Math.PI)) : 0.098;
+      const sz = a.phase === 'lift_carry' ? (0.04 + 0.14 * Math.sin(pFrac * Math.PI)) : 0.107;
       specimens[sim.holdingId].mesh.rotation.set(0, 0, 0);
       specimens[sim.holdingId].mesh.position.set(sx, sz, -sy);
     }}
