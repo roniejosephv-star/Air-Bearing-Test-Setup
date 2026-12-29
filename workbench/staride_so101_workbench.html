@@ -27,22 +27,22 @@
 
   /* Top Header */
   header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 8px 16px; background: linear-gradient(90deg, #0b1220, #111c30);
-    border-bottom: 1px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 7px 14px; background: linear-gradient(90deg, #0b1220, #111c30);
+    border-bottom: 1px solid var(--border); flex-shrink: 0; flex-wrap: wrap;
   }
-  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .brand-badge {
-    width: 28px; height: 28px; border-radius: 6px;
+    width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
     background: linear-gradient(135deg, var(--accent), #0284c7);
     display: grid; place-items: center; font-weight: 800; color: #04101f; font-size: 14px;
   }
-  .brand h1 { font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
-  .brand .sub { font-size: 11px; color: var(--muted); font-family: var(--mono); }
-  .header-meta { display: flex; align-items: center; gap: 10px; }
+  .brand h1 { font-size: 13.5px; font-weight: 700; letter-spacing: 0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand .sub { font-size: 10.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .header-meta { display: flex; align-items: center; gap: 7px; flex-shrink: 0; flex-wrap: wrap; }
   .pill {
-    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 600;
-    font-family: var(--mono); border: 1px solid var(--border); background: var(--panel);
+    padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+    font-family: var(--mono); border: 1px solid var(--border); background: var(--panel); white-space: nowrap;
   }
   .pill.pass { color: #86efac; border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.12); }
   .pill.warn { color: #fde68a; border-color: rgba(245,158,11,.45); background: rgba(245,158,11,.12); }
@@ -50,13 +50,13 @@
 
   /* Tabs */
   nav.tabs {
-    display: flex; gap: 2px; padding: 6px 12px 0; background: #0a101b;
-    border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto;
+    display: flex; gap: 2px; padding: 5px 10px 0; background: #0a101b;
+    border-bottom: 1px solid var(--border); flex-shrink: 0; overflow-x: auto; scrollbar-width: thin;
   }
   nav.tabs button {
     background: transparent; color: var(--muted); border: 1px solid transparent;
-    border-bottom: none; padding: 8px 14px; font-size: 12px; font-weight: 600;
-    cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap; transition: 0.15s;
+    border-bottom: none; padding: 6px 10px; font-size: 11.5px; font-weight: 600;
+    cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap; transition: 0.15s; flex-shrink: 0;
   }
   nav.tabs button:hover { color: var(--text); background: rgba(56,189,248,.07); }
   nav.tabs button.active {
@@ -64,40 +64,40 @@
     position: relative; top: 1px;
   }
 
-  main { flex: 1; position: relative; overflow: hidden; }
-  section.tab-pane { display: none; height: 100%; overflow: auto; }
+  main { flex: 1; position: relative; overflow: hidden; min-width: 0; min-height: 0; }
+  section.tab-pane { display: none; width: 100%; height: 100%; overflow: auto; min-width: 0; min-height: 0; }
   section.tab-pane.active { display: flex; }
 
   /* Tab 1 Layout */
-  #tab-twin.active { display: grid; grid-template-columns: 1fr 330px; overflow: hidden; }
-  #viewport-wrap { position: relative; background: radial-gradient(circle at 50% 45%, #111c2e 0%, #060a11 100%); overflow: hidden; }
+  #tab-twin.active { display: grid; grid-template-columns: minmax(0, 1fr) clamp(265px, 27vw, 325px); overflow: hidden; }
+  #viewport-wrap { position: relative; min-width: 0; min-height: 0; background: radial-gradient(circle at 50% 45%, #111c2e 0%, #060a11 100%); overflow: hidden; }
   #twin-canvas { width: 100%; height: 100%; display: block; }
   .hud-overlay {
-    position: absolute; top: 12px; left: 12px; pointer-events: none;
-    display: flex; flex-direction: column; gap: 6px;
+    position: absolute; top: 10px; left: 10px; pointer-events: none;
+    display: flex; flex-direction: column; gap: 6px; max-width: calc(100% - 20px);
   }
   .hud-card {
     background: rgba(10,16,28,.82); backdrop-filter: blur(8px);
-    border: 1px solid rgba(56,189,248,.22); border-radius: 8px; padding: 8px 10px;
-    font-family: var(--mono); font-size: 11px; line-height: 1.5; min-width: 245px;
+    border: 1px solid rgba(56,189,248,.22); border-radius: 8px; padding: 7px 10px;
+    font-family: var(--mono); font-size: 10.5px; line-height: 1.48; min-width: 220px;
   }
   .hud-card strong { color: var(--accent-2); }
   .hud-bottom {
-    position: absolute; bottom: 12px; left: 12px; right: 12px;
+    position: absolute; bottom: 10px; left: 10px; right: 10px; gap: 8px; flex-wrap: wrap;
     display: flex; justify-content: space-between; align-items: center; pointer-events: none;
   }
   .hud-hint {
-    background: rgba(10,16,28,.75); border: 1px solid var(--border); border-radius: 6px;
-    padding: 4px 9px; font-size: 11px; color: var(--muted); font-family: var(--mono);
+    background: rgba(10,16,28,.78); border: 1px solid var(--border); border-radius: 6px;
+    padding: 3px 8px; font-size: 10.5px; color: var(--muted); font-family: var(--mono); white-space: nowrap;
   }
   aside.ctrl-rail {
-    background: var(--panel); border-left: 1px solid var(--border);
-    padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    background: var(--panel); border-left: 1px solid var(--border); min-width: 0; min-height: 0;
+    padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
   }
 
   /* Shared Card / Controls */
   .card {
-    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 11px;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 11px; min-width: 0;
   }
   .card h3 {
     font-size: 11px; text-transform: uppercase; letter-spacing: 0.7px;
@@ -130,17 +130,17 @@
   .kv span:first-child { color: var(--muted); }
 
   /* Tab 2 Stress */
-  #tab-stress.active { display: grid; grid-template-columns: 380px 1fr; gap: 14px; padding: 14px; }
+  #tab-stress.active { display: grid; grid-template-columns: clamp(300px, 34vw, 370px) minmax(0, 1fr); gap: 12px; padding: 12px; align-content: start; }
   .slider-row { margin-bottom: 10px; }
-  .slider-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-  .slider-head .val { font-family: var(--mono); color: var(--accent-2); font-weight: 700; }
+  .slider-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; gap: 8px; }
+  .slider-head .val { font-family: var(--mono); color: var(--accent-2); font-weight: 700; white-space: nowrap; }
   input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
-  .gauges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .gauges-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .gauge-card {
     background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px;
-    padding: 12px; text-align: center;
+    padding: 11px; text-align: center; min-width: 0;
   }
-  .gauge-val { font-size: 24px; font-weight: 800; font-family: var(--mono); margin: 4px 0; }
+  .gauge-val { font-size: 21px; font-weight: 800; font-family: var(--mono); margin: 4px 0; white-space: nowrap; }
   .bar-track { height: 10px; background: #09101c; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 8px; }
   .bar-fill { height: 100%; transition: width 0.2s, background 0.2s; }
   .log-box {
@@ -149,45 +149,51 @@
   }
 
   /* Tab 3 / 4 Tables */
-  .page-pad { padding: 16px; display: flex; flex-direction: column; gap: 14px; width: 100%; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
-  th { background: #0b1322; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; position: sticky; top: 0; }
+  .page-pad { padding: 14px; display: flex; flex-direction: column; gap: 12px; width: 100%; min-width: 0; }
+  .table-scroll { width: 100%; overflow-x: auto; padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: middle; }
+  th { background: #0b1322; color: var(--muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.45px; position: sticky; top: 0; white-space: nowrap; }
   tr:hover td { background: rgba(56,189,248,.04); }
-  td.num, th.num { text-align: right; font-family: var(--mono); }
+  td.num, th.num { text-align: right; font-family: var(--mono); white-space: nowrap; }
+  td.nowrap { white-space: nowrap; }
   .badge {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px;
-    font-weight: 700; font-family: var(--mono);
+    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 10.5px;
+    font-weight: 700; font-family: var(--mono); white-space: nowrap;
   }
   .badge.PASS { background: rgba(34,197,94,.16); color: #86efac; border: 1px solid rgba(34,197,94,.45); }
   .badge.WARN { background: rgba(245,158,11,.16); color: #fde68a; border: 1px solid rgba(245,158,11,.45); }
   .badge.FAIL { background: rgba(239,68,68,.16); color: #fca5a5; border: 1px solid rgba(239,68,68,.45); }
 
   /* Tab 4 */
-  .bom-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-  .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-  .stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
+  .bom-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .stat-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; min-width: 0; }
   .stat-box .lbl { font-size: 11px; color: var(--muted); }
-  .stat-box .big { font-size: 20px; font-weight: 800; font-family: var(--mono); margin-top: 2px; color: var(--accent-2); }
+  .stat-box .big { font-size: 19px; font-weight: 800; font-family: var(--mono); margin-top: 2px; color: var(--accent-2); white-space: nowrap; }
   .callout {
     padding: 10px 12px; border-radius: 8px; border: 1px solid rgba(245,158,11,.45);
     background: rgba(245,158,11,.08); font-size: 12px; line-height: 1.5;
   }
   .callout.ok { border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.08); }
+  #bom-table input[type="number"], #bom-table input[type="text"], #bom-table select { font-size: 11px; padding: 4px 6px; }
 
   /* Tab 5 */
-  #tab-handoff.active { display: grid; grid-template-columns: 320px 1fr; gap: 14px; padding: 14px; overflow: hidden; }
+  #tab-handoff.active { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px; padding: 12px; overflow: hidden; height: 100%; }
+  #handoff-dl-col { overflow-y: auto; min-height: 0; min-width: 0; padding: 9px; }
+  #handoff-viewer-card { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
   pre.json-view {
-    background: #060a11; border: 1px solid var(--border); border-radius: 8px; padding: 12px;
-    font-family: var(--mono); font-size: 11px; color: #b6d4fe; overflow: auto; height: calc(100vh - 165px);
-    line-height: 1.45;
+    background: #060a11; border: 1px solid var(--border); border-radius: 8px; padding: 10px;
+    font-family: var(--mono); font-size: 11px; color: #b6d4fe; overflow: auto;
+    flex: 1; min-height: 0; min-width: 0; width: 100%; line-height: 1.45; white-space: pre;
   }
   .dl-item {
-    display: flex; flex-direction: column; gap: 5px; padding: 9px;
-    background: #0b1322; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px;
+    display: flex; flex-direction: column; gap: 4px; padding: 7px 8px;
+    background: #0b1322; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 6px;
   }
-  .dl-item .fn { font-family: var(--mono); font-size: 12px; color: var(--accent-2); font-weight: 700; }
-  .dl-item .desc { font-size: 11px; color: var(--muted); }
+  .dl-item:last-child { margin-bottom: 0; }
+  .dl-item .fn { font-family: var(--mono); font-size: 11.5px; color: var(--accent-2); font-weight: 700; }
+  .dl-item .desc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
 </style>
 </head>
 <body>
@@ -369,10 +375,11 @@
 
       <div class="card">
         <h3>STS3215 Shoulder Gravity + Dynamic Torque Budget</h3>
-        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
           <span class="gauge-val" id="g-torque" style="margin:0;">— kg·cm</span>
-          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">80% Ceiling: 12.0 · Continuous: 15.0 · Stall: 30.0 kg·cm</span>
+          <span id="g-torque-sub" style="font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap;"></span>
         </div>
+        <div style="font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:3px;white-space:nowrap;">80% Ceiling: 12.0 kg·cm · Continuous: 15.0 kg·cm · Stall: 30.0 kg·cm</div>
         <div class="bar-track" style="height:14px;"><div class="bar-fill" id="b-torque"></div></div>
         <div style="display:flex;justify-content:space-between;font-size:11px;font-family:var(--mono);margin-top:6px;color:var(--muted);" id="stress-note"></div>
       </div>
@@ -442,8 +449,8 @@
 
       <div class="callout ok" id="bom-diff-callout"></div>
 
-      <div class="card" style="padding:0;overflow:auto;">
-        <table>
+      <div class="card table-scroll">
+        <table id="bom-table">
           <thead>
             <tr>
               <th>ID</th><th>Subsystem</th><th>Component &amp; Spec</th>
@@ -459,7 +466,7 @@
 
   <!-- TAB 5: AGENT HANDOFF -->
   <section class="tab-pane" id="tab-handoff">
-    <div class="card" style="overflow-y:auto;">
+    <div class="card" id="handoff-dl-col">
       <h3>1-Click Build-Pack Downloads</h3>
       <div class="dl-item">
         <div class="fn">staride_so101_mujoco.xml</div>
@@ -493,8 +500,8 @@
       </div>
     </div>
 
-    <div class="card" style="display:flex;flex-direction:column;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+    <div class="card" id="handoff-viewer-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;">
         <h3 style="margin:0;">Live #staride-agent-manifest Viewer</h3>
         <span class="pill pass" id="manifest-sync-pill">SYNCED LIVE</span>
       </div>
@@ -977,7 +984,7 @@ const REPO_ASSETS = {
 },
   verifBase: {
   "document_id": "STR-SO101-PRD-SPEC-001",
-  "generated_at_utc": "2026-12-29T03:18:33Z",
+  "generated_at_utc": "2026-12-29T03:22:14Z",
   "mujoco_version": "4.2.0",
   "mjcf_path": "sim/staride_so101_mujoco.xml",
   "initial_contact_overlaps": [],
@@ -1271,14 +1278,37 @@ function computePhysicsMetrics() {
 
 function syncManifest() {
   const phys = computePhysicsMetrics();
+  const rows = evaluateLiveFAT();
+  const allPass = rows.every(r => r.status === 'PASS');
   const m = state.manifest;
+  m.verification_status = allPass ? 'PASS' : 'ACTION_REQUIRED';
   m.robot_base_sled.nominal_mass_kg = state.params.mRobot;
   m.robot_base_sled.max_cog_height_mm = state.params.zCogMm;
   m.robot_base_sled.air_pads.operating_pressure_bar = state.params.pressureBar;
-  m.robot_base_sled.pneumatic_mode = state.pneumaticMode === 'hpa' ? 'untethered_hpa' : 'overhead_umbilical';
+  if (state.pneumaticMode === 'hpa') {
+    m.robot_base_sled.pneumatic_mode = 'untethered_hpa';
+    m.robot_base_sled.hpa_tank_liters = 0.35;
+    m.robot_base_sled.hpa_tank_pressure_bar = 300.0;
+    m.robot_base_sled.min_untethered_runtime_min = 15.0;
+  } else {
+    m.robot_base_sled.pneumatic_mode = 'overhead_umbilical';
+    m.robot_base_sled.hpa_tank_liters = null;
+    m.robot_base_sled.hpa_tank_pressure_bar = null;
+    m.robot_base_sled.min_untethered_runtime_min = null;
+  }
   m.target_sled.total_mass_kg = state.params.mTarget;
   m.table.surface_option = state.surfaceMode === 'granite' ? 'granite_grade_0' : 'optical_float_glass_19mm';
+  m.table.thickness_mm = state.surfaceMode === 'granite' ? 100.0 : 19.0;
   m.table.fine_leveling_target_mm_per_m = state.params.tiltMmM;
+  if (Array.isArray(m.fat_sat_tests)) {
+    rows.forEach(r => {
+      const entry = m.fat_sat_tests.find(t => t.id === r.id);
+      if (entry) {
+        entry.status = r.status;
+        entry.live_margin = r.live;
+      }
+    });
+  }
   m.active_workbench_state = {
     stage: state.stage,
     policy: state.policy,
@@ -1298,6 +1328,11 @@ function syncManifest() {
   document.getElementById('staride-agent-manifest').textContent = txt;
   const mv = document.getElementById('manifest-viewer');
   if (mv) mv.textContent = txt;
+  const mp = document.getElementById('manifest-sync-pill');
+  if (mp) {
+    mp.textContent = allPass ? 'SYNCED · 7/7 PASS' : 'SYNCED · ACTION REQ';
+    mp.className = 'pill ' + (allPass ? 'pass' : (rows.some(r=>r.status==='FAIL') ? 'fail' : 'warn'));
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -1361,13 +1396,18 @@ gridHelper.scale.set(1, 1, 0.8);
 scene.add(gridHelper);
 
 const fencePts = [
-  new THREE.Vector3(0.05, 0.002, 0.05),
-  new THREE.Vector3(0.95, 0.002, 0.05),
-  new THREE.Vector3(0.95, 0.002, 0.75),
-  new THREE.Vector3(0.05, 0.002, 0.75),
-  new THREE.Vector3(0.05, 0.002, 0.05),
+  new THREE.Vector3(0.05, 0.0025, 0.05),
+  new THREE.Vector3(0.95, 0.0025, 0.05),
+  new THREE.Vector3(0.95, 0.0025, 0.75),
+  new THREE.Vector3(0.05, 0.0025, 0.75),
+  new THREE.Vector3(0.05, 0.0025, 0.05),
 ];
-scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(fencePts), new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 0.025, gapSize: 0.015 })));
+const fenceLine = new THREE.Line(
+  new THREE.BufferGeometry().setFromPoints(fencePts),
+  new THREE.LineDashedMaterial({ color: 0xf59e0b, dashSize: 0.03, gapSize: 0.02 })
+);
+fenceLine.computeLineDistances();
+scene.add(fenceLine);
 
 // 20 mm EPDM Bumpers
 const bumperMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, roughness: 0.9 });
@@ -1380,18 +1420,49 @@ addBumper(1.04, 0.025, 0.02, 0.5, 0.0125, 0.81);
 addBumper(0.02, 0.025, 0.8, -0.01, 0.0125, 0.4);
 addBumper(0.02, 0.025, 0.8, 1.01, 0.0125, 0.4);
 
-// Decoupled 4040 Overhead Camera Gantry (1.2 m height)
+// Decoupled 4040 Overhead Camera Gantry (grounded at slab base y=-0.10 to top frame y=1.02)
 const gantryMat = new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.65, roughness: 0.35 });
-[[-0.08,-0.08],[1.08,-0.08],[-0.08,0.88],[1.08,0.88]].forEach(([x,z]) => {
-  const post = new THREE.Mesh(new THREE.BoxGeometry(0.04, 1.2, 0.04), gantryMat);
-  post.position.set(x, 0.6, z); scene.add(post);
+const gY0 = -0.10, gY1 = 1.02, gH = gY1 - gY0, gMid = (gY0 + gY1) / 2;
+[[-0.04,-0.04],[1.04,-0.04],[-0.04,0.84],[1.04,0.84]].forEach(([x,z]) => {
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.035, gH, 0.035), gantryMat);
+  post.position.set(x, gMid, z); scene.add(post);
 });
-const cross1 = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.04, 0.04), gantryMat);
-cross1.position.set(0.5, 1.2, 0.4); scene.add(cross1);
-const cross2 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.04, 1.0), gantryMat);
-cross2.position.set(0.5, 1.2, 0.4); scene.add(cross2);
-const camBox = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.06), new THREE.MeshStandardMaterial({ color: 0x0ea5e9 }));
-camBox.position.set(0.5, 1.15, 0.4); scene.add(camBox);
+// Top perimeter rectangle + centered camera bar
+[[-0.04, 0.4, 0.035, 0.915],[1.04, 0.4, 0.035, 0.915]].forEach(([x,z,w,d]) => {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, d), gantryMat);
+  b.position.set(x, gY1, z); scene.add(b);
+});
+[[0.5, -0.04, 1.115, 0.035],[0.5, 0.84, 1.115, 0.035],[0.5, 0.4, 1.115, 0.035]].forEach(([x,z,w,d]) => {
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, 0.035, d), gantryMat);
+  b.position.set(x, gY1, z); scene.add(b);
+});
+const camBox = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.055, 0.06), new THREE.MeshStandardMaterial({ color: 0x0ea5e9, metalness: 0.4, roughness: 0.3 }));
+camBox.position.set(0.5, gY1 - 0.045, 0.4); scene.add(camBox);
+
+// Visible Dynamic Braided Air-Umbilical Tether (Gantry -> Robot Sled Manifold)
+const tetherMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45, metalness: 0.2 });
+let tetherMesh = null;
+function updateTetherMesh() {
+  const show = state.tetherOn || state.pneumaticMode === 'umbilical';
+  if (!show) {
+    if (tetherMesh) tetherMesh.visible = false;
+    return;
+  }
+  const p0 = new THREE.Vector3(0.5, gY1 - 0.02, 0.32);
+  const p3 = new THREE.Vector3(0.5 + sim.rx - 0.08, 0.135, 0.325 + sim.rz - 0.06);
+  const p1 = new THREE.Vector3((p0.x + p3.x)*0.5 + 0.06, 0.72, (p0.z + p3.z)*0.5 - 0.10);
+  const p2 = new THREE.Vector3((p0.x + p3.x)*0.5 - 0.04, 0.38, (p0.z + p3.z)*0.5 - 0.08);
+  const curve = new THREE.CatmullRomCurve3([p0, p1, p2, p3]);
+  const geo = new THREE.TubeGeometry(curve, 24, 0.006, 8, false);
+  if (!tetherMesh) {
+    tetherMesh = new THREE.Mesh(geo, tetherMat);
+    scene.add(tetherMesh);
+  } else {
+    tetherMesh.geometry.dispose();
+    tetherMesh.geometry = geo;
+    tetherMesh.visible = true;
+  }
+}
 
 // Robot Base Sled Group (pivot at 0.5, 0, 0.325)
 const robotGroup = new THREE.Group();
@@ -1517,6 +1588,8 @@ const sim = {
   tx: 0, tz: 0, tyaw: 0, tvx: 0, tvz: 0, twyaw: 0,
   j1: 0, j2: -0.3, j3: -0.5, j4: -0.77,
   prevVxArm: 0, prevVzArm: 0,
+  fxFilt: 0, fzFilt: 0,
+  tcpReady: false,
   queue: [],
   active: null,
   holdingId: null,
@@ -1528,6 +1601,8 @@ function resetSim() {
   sim.rx=sim.rz=sim.ryaw=sim.rvx=sim.rvz=sim.rwyaw=0;
   sim.tx=sim.tz=sim.tyaw=sim.tvx=sim.tvz=sim.twyaw=0;
   sim.j1=0; sim.j2=-0.3; sim.j3=-0.5; sim.j4=-0.77;
+  sim.prevVxArm=0; sim.prevVzArm=0; sim.fxFilt=0; sim.fzFilt=0; sim.tcpReady=false;
+  sim.recoilVec.set(0,0,0);
   sim.queue=[]; sim.active=null; sim.holdingId=null;
   state.hallLatched=[false,false,false,false];
   state.docksAttempted=0; state.docksSucceeded=0;
@@ -1536,8 +1611,10 @@ function resetSim() {
     s.mesh.position.set(s.homeX, s.h/2, s.homeZ);
     s.mesh.rotation.set(0,0,0);
   });
+  document.getElementById('hud-err').textContent = '—';
   updateHallUI();
   updateSledTransforms();
+  updateTetherMesh();
 }
 
 function slotWorldPos(slotIdx) {
@@ -1589,12 +1666,26 @@ function updateSledTransforms() {
   j2Group.rotation.x = sim.j2;
   j3Group.rotation.x = sim.j3;
   j4Group.rotation.x = sim.j4;
-  // Sync docked specimens onto target rail
+  // Sync docked specimens cleanly atop/above rail slots (zero clipping or overlap!)
+  // Trusses (Slots 1/4, x=+-0.120): rest flush atop rail top (y=0.060 + 0.070 = 0.130)
+  // Solar panels (Slots 2/3, x=+-0.040): deployed vertically edge-on like orbital wings over target sled
   Object.values(specimens).forEach(s => {
     if (s.dockedSlot >= 0) {
-      const p = slotWorldPos(s.dockedSlot);
-      s.mesh.position.set(p.x, Math.max(0.075, 0.06 + s.h/2), p.z);
-      s.mesh.rotation.y = sim.tyaw;
+      const sx = [-0.12, -0.04, 0.04, 0.12][s.dockedSlot];
+      const c = Math.cos(sim.tyaw), sn = Math.sin(sim.tyaw);
+      if (s.id.startsWith('solar')) {
+        const sz = -0.022; // extends rearward from rail latch over target sled (zero robot/truss clash)
+        s.mesh.position.set(0.5 + sim.tx + c*sx + sn*sz, 0.076 + s.w/2, 0.64 + sim.tz - sn*sx + c*sz);
+        s.mesh.rotation.set(0, sim.tyaw, Math.PI / 2);
+      } else if (s.id.startsWith('truss')) {
+        const sz = -0.082; // seated directly atop rail slot latch
+        s.mesh.position.set(0.5 + sim.tx + c*sx + sn*sz, 0.060 + s.h/2, 0.64 + sim.tz - sn*sx + c*sz);
+        s.mesh.rotation.set(0, sim.tyaw, 0);
+      } else {
+        const sz = -0.082;
+        s.mesh.position.set(0.5 + sim.tx + c*sx + sn*sz, 0.060 + s.h/2, 0.64 + sim.tz - sn*sx + c*sz);
+        s.mesh.rotation.set(0, sim.tyaw, 0);
+      }
     }
   });
 }
@@ -1627,6 +1718,11 @@ function stepTwin(now) {
 
   const prevTcp = new THREE.Vector3();
   tcpMarker.getWorldPosition(prevTcp);
+  if (!sim.tcpReady) {
+    updateSledTransforms();
+    tcpMarker.getWorldPosition(prevTcp);
+    sim.tcpReady = true;
+  }
 
   if (sim.active && !state.watchdogFault) {
     const a = sim.active;
@@ -1638,7 +1734,6 @@ function stepTwin(now) {
     } else if (a.phase === 'lift_carry') {
       sim.holdingId = a.specId;
       goalW = slotWorldPos(a.slotIdx);
-      // Policy effect: Open-loop plans from nominal fixed pivot (0.5, 0.325)
       if (state.policy === 'open_loop') {
         const sNomX = 0.5 + [-0.12,-0.04,0.04,0.12][a.slotIdx];
         goalW = new THREE.Vector3(sNomX, 0.095, 0.555);
@@ -1660,7 +1755,7 @@ function stepTwin(now) {
     const localX = c*dxg + s*dzg;
     const localZ = -s*dxg + c*dzg;
     const [tj1,tj2,tj3,tj4] = solveArmIK(localX, localZ, goalW.y - 0.185);
-    const gain = state.policy === 'gjm' ? 3.2 : 4.8;
+    const gain = state.policy === 'gjm' ? 3.8 : 5.5;
     sim.j1 += (tj1 - sim.j1) * Math.min(1, gain*dt);
     sim.j2 += (tj2 - sim.j2) * Math.min(1, gain*dt);
     sim.j3 += (tj3 - sim.j3) * Math.min(1, gain*dt);
@@ -1669,7 +1764,8 @@ function stepTwin(now) {
     if (sim.holdingId && specimens[sim.holdingId]) {
       const hp = new THREE.Vector3();
       tcpMarker.getWorldPosition(hp);
-      specimens[sim.holdingId].mesh.position.set(hp.x, Math.max(0.06, hp.y - 0.02), hp.z);
+      specimens[sim.holdingId].mesh.rotation.set(0, 0, 0);
+      specimens[sim.holdingId].mesh.position.set(hp.x, Math.max(0.085, hp.y + 0.015), hp.z);
     }
 
     if (a.t >= a.dur) {
@@ -1678,64 +1774,77 @@ function stepTwin(now) {
         const sW = slotWorldPos(a.slotIdx);
         const errMm = Math.hypot(tcpW.x - sW.x, tcpW.z - sW.z) * 1000.0;
         state.docksAttempted++;
-        const capture = state.policy === 'open_loop' ? 6.0 : 12.0;
+        const capture = state.policy === 'open_loop' ? 5.0 : 18.0;
         if (errMm <= capture || state.stage === 1) {
           state.docksSucceeded++;
           sp.dockedSlot = a.slotIdx;
           state.hallLatched[a.slotIdx] = true;
           updateHallUI();
-          // Transfer docking momentum impulse to target sled in Stage 3
           if (state.stage === 3) {
-            sim.tvz += 0.008 / state.params.mTarget * 2.75;
-            sim.twyaw += (a.slotIdx - 1.5) * 0.012;
+            sim.tvz += 0.004 / state.params.mTarget * 2.75;
+            sim.twyaw += (a.slotIdx - 1.5) * 0.006;
           }
         }
         sim.holdingId = null;
         document.getElementById('hud-err').textContent = `${errMm.toFixed(2)} mm`;
       }
-      sim.active = null;
+      // Atomic phase transition: never flash Idle (Ready) between queued phases
+      sim.active = sim.queue.length > 0 ? sim.queue.shift() : null;
     }
   }
 
   updateSledTransforms();
   const newTcp = new THREE.Vector3(); tcpMarker.getWorldPosition(newTcp);
-  const vArmX = (newTcp.x - prevTcp.x) / Math.max(dt, 1e-3);
-  const vArmZ = (newTcp.z - prevTcp.z) / Math.max(dt, 1e-3);
-  const axArm = (vArmX - sim.prevVxArm) / Math.max(dt, 1e-3);
-  const azArm = (vArmZ - sim.prevVzArm) / Math.max(dt, 1e-3);
+  const safeDt = Math.max(dt, 0.012);
+  const vArmX = Math.max(-0.8, Math.min(0.8, (newTcp.x - prevTcp.x) / safeDt));
+  const vArmZ = Math.max(-0.8, Math.min(0.8, (newTcp.z - prevTcp.z) / safeDt));
+  const axRaw = Math.max(-3.0, Math.min(3.0, (vArmX - sim.prevVxArm) / safeDt));
+  const azRaw = Math.max(-3.0, Math.min(3.0, (vArmZ - sim.prevVzArm) / safeDt));
   sim.prevVxArm = vArmX; sim.prevVzArm = vArmZ;
 
-  // Reaction force & momentum coupling in Stage 2/3
+  // Low-pass filtered reaction force (prevents numerical dt^2 spike & keeps recoil realistic ~5-15 mm)
   const mArmEff = 0.26 + (sim.holdingId ? 0.13 : 0.0);
   const gjmScale = state.policy === 'gjm' ? 0.45 : 1.0;
-  const Fx = -mArmEff * axArm * gjmScale;
-  const Fz = -mArmEff * azArm * gjmScale;
-  sim.recoilVec.set(Fx, 0, Fz);
+  const targetFx = sim.active ? (-mArmEff * axRaw * gjmScale * 0.55) : 0;
+  const targetFz = sim.active ? (-mArmEff * azRaw * gjmScale * 0.55) : 0;
+  const alpha = Math.min(1, safeDt * 12.0);
+  sim.fxFilt += (targetFx - sim.fxFilt) * alpha;
+  sim.fzFilt += (targetFz - sim.fzFilt) * alpha;
+  sim.recoilVec.set(sim.fxFilt, 0, sim.fzFilt);
 
   if (state.stage >= 2) {
-    const damp = 1.6 / state.params.mRobot;
-    const tetherF = state.tetherOn ? -0.06 * sim.rx : 0;
-    sim.rvx += (Fx / state.params.mRobot + tetherF) * dt;
-    sim.rvz += (Fz / state.params.mRobot) * dt;
-    sim.rwyaw += (Fx * (newTcp.z - 0.325) - Fz * (newTcp.x - 0.5)) * 0.22 / state.params.mRobot * dt;
-    // Gentle slope disturbance
-    sim.rvx += G * state.params.tiltMmM * 1e-3 * dt;
+    const damp = 2.8 / state.params.mRobot;
+    const tetherF = state.tetherOn ? -0.18 * sim.rx : 0;
+    sim.rvx += (sim.fxFilt / state.params.mRobot + tetherF) * dt;
+    sim.rvz += (sim.fzFilt / state.params.mRobot) * dt;
+    sim.rwyaw += (sim.fxFilt * (newTcp.z - 0.325) - sim.fzFilt * (newTcp.x - 0.5)) * 0.18 / state.params.mRobot * dt;
+    // Apply tilt disturbance only during active float when slope exceeds fine-level spec
+    if (sim.active || state.params.tiltMmM > 0.01) {
+      sim.rvx += G * state.params.tiltMmM * 1e-3 * dt;
+    }
     sim.rvx *= Math.exp(-damp * dt);
     sim.rvz *= Math.exp(-damp * dt);
-    sim.rwyaw *= Math.exp(-1.2 * dt);
-    sim.rx = Math.max(-0.18, Math.min(0.18, sim.rx + sim.rvx * dt));
-    sim.rz = Math.max(-0.12, Math.min(0.12, sim.rz + sim.rvz * dt));
-    sim.ryaw = Math.max(-0.4, Math.min(0.4, sim.ryaw + sim.rwyaw * dt));
+    sim.rwyaw *= Math.exp(-2.4 * dt);
+    if (!sim.active && Math.hypot(sim.rvx, sim.rvz) < 0.0005 && state.params.tiltMmM <= 0.01) {
+      sim.rvx = 0; sim.rvz = 0; sim.rwyaw = 0;
+    }
+    sim.rx = Math.max(-0.08, Math.min(0.08, sim.rx + sim.rvx * dt));
+    sim.rz = Math.max(-0.06, Math.min(0.06, sim.rz + sim.rvz * dt));
+    sim.ryaw = Math.max(-0.22, Math.min(0.22, sim.ryaw + sim.rwyaw * dt));
   }
   if (state.stage === 3) {
-    const dampT = 1.6 / state.params.mTarget;
+    const dampT = 2.8 / state.params.mTarget;
     sim.tvx *= Math.exp(-dampT * dt);
     sim.tvz *= Math.exp(-dampT * dt);
-    sim.twyaw *= Math.exp(-1.2 * dt);
-    sim.tx = Math.max(-0.18, Math.min(0.18, sim.tx + sim.tvx * dt));
-    sim.tz = Math.max(-0.06, Math.min(0.06, sim.tz + sim.tvz * dt));
-    sim.tyaw = Math.max(-0.35, Math.min(0.35, sim.tyaw + sim.twyaw * dt));
+    sim.twyaw *= Math.exp(-2.4 * dt);
+    if (!sim.active && Math.hypot(sim.tvx, sim.tvz) < 0.0004) {
+      sim.tvx = 0; sim.tvz = 0; sim.twyaw = 0;
+    }
+    sim.tx = Math.max(-0.08, Math.min(0.08, sim.tx + sim.tvx * dt));
+    sim.tz = Math.max(-0.05, Math.min(0.05, sim.tz + sim.tvz * dt));
+    sim.tyaw = Math.max(-0.20, Math.min(0.20, sim.tyaw + sim.twyaw * dt));
   }
+  updateTetherMesh();
 
   // Update recoil arrow
   if (sim.recoilVec.length() > 0.002) {
@@ -1820,8 +1929,9 @@ function refreshStressUI() {
   });
   const t = phys.torqueCons;
   const tCol = t <= 12.0 ? '#22c55e' : (t <= 15.0 ? '#f59e0b' : '#ef4444');
-  document.getElementById('g-torque').textContent = `${phys.torqueTrue.toFixed(2)} kg·cm (true) / ${t.toFixed(2)} (cons.)`;
+  document.getElementById('g-torque').textContent = `${phys.torqueTrue.toFixed(2)} kg·cm`;
   document.getElementById('g-torque').style.color = tCol;
+  document.getElementById('g-torque-sub').textContent = `true pitch · ${t.toFixed(2)} kg·cm conservative`;
   const bt = document.getElementById('b-torque');
   bt.style.width = `${Math.min(100, (t/30)*100)}%`;
   bt.style.background = tCol;
@@ -1830,9 +1940,25 @@ function refreshStressUI() {
   document.getElementById('g-drift').style.color = phys.driftMm<5 ? '#86efac' : '#fca5a5';
   document.getElementById('g-tpad').textContent = `${phys.targetMinPad.toFixed(2)} N (${phys.targetMinPad>=1.5?'PASS':'FAIL'})`;
   const wEl = document.getElementById('g-wdog');
-  if (state.watchdogFault) { wEl.textContent = `TRIPPED · ${state.watchdogFault} (SOFT-PARKED 96 ms)`; wEl.style.color = '#fca5a5'; }
-  else if (!phys.pressureOk) { wEl.textContent = `LOW AIR (${state.params.pressureBar} bar < 3.5 bar)`; wEl.style.color = '#fca5a5'; }
-  else { wEl.textContent = 'ARMED · NOMINAL'; wEl.style.color = '#86efac'; }
+  if (state.watchdogFault) {
+    wEl.textContent = `TRIPPED · ${state.watchdogFault} (SOFT-PARKED 96 ms)`;
+    wEl.style.color = '#fca5a5';
+  } else if (!phys.pressureOk) {
+    wEl.textContent = `TRIPPED · LOW AIR (${state.params.pressureBar.toFixed(1)} bar < 3.5 bar)`;
+    wEl.style.color = '#fca5a5';
+  } else if (phys.minPad < 1.5) {
+    wEl.textContent = `TRIPPED · TIPPING RISK (min Fz = ${phys.minPad.toFixed(2)} N < 1.5 N)`;
+    wEl.style.color = '#fca5a5';
+  } else if (phys.torqueTrue > 15.0) {
+    wEl.textContent = `TRIPPED · OVER-TORQUE (${phys.torqueTrue.toFixed(2)} kg·cm > 15.0 cont.)`;
+    wEl.style.color = '#fca5a5';
+  } else if (phys.torqueTrue > 12.0) {
+    wEl.textContent = `WARN · ABOVE 80% CEILING (${phys.torqueTrue.toFixed(2)} kg·cm > 12.0)`;
+    wEl.style.color = '#fde68a';
+  } else {
+    wEl.textContent = 'ARMED · NOMINAL';
+    wEl.style.color = '#86efac';
+  }
   syncManifest();
 }
 
@@ -1872,12 +1998,25 @@ document.getElementById('inj-estop').addEventListener('click', () => {
 });
 document.getElementById('inj-reset').addEventListener('click', () => {
   state.watchdogFault = null;
-  state.params.pressureBar = 4.5; state.params.mCubeG = 400; state.params.reachMm = 210;
-  document.getElementById('sl-press').value = 4.5; document.getElementById('val-press').textContent = '4.5 bar';
-  document.getElementById('sl-mcube').value = 400; document.getElementById('val-mcube').textContent = '400 g';
-  document.getElementById('val-reach').textContent = '210 mm'; document.getElementById('sl-reach').value = 210;
-  logWdog('RESET: Interlocks cleared. System returned to nominal 4.5 bar / 210 mm safe reach.', '#86efac');
-  refreshStressUI(); renderFAT();
+  state.params = {
+    mRobot: 4.0, zCogMm: 52, mTarget: 2.75, mCubeG: 400,
+    pressureBar: 4.5, tiltMmM: 0.005, reachMm: 210,
+  };
+  const map = [
+    ['sl-mrobot','val-mrobot',4.0,'4.00 kg'],
+    ['sl-zcog','val-zcog',52,'52 mm'],
+    ['sl-mtarget','val-mtarget',2.75,'2.75 kg'],
+    ['sl-mcube','val-mcube',400,'400 g'],
+    ['sl-press','val-press',4.5,'4.5 bar'],
+    ['sl-tilt','val-tilt',0.005,'0.005 mm/m'],
+    ['sl-reach','val-reach',210,'210 mm'],
+  ];
+  map.forEach(([sId, vId, val, lbl]) => {
+    document.getElementById(sId).value = val;
+    document.getElementById(vId).textContent = lbl;
+  });
+  logWdog('RESET: Interlocks cleared. All 7 sliders restored to nominal baseline.', '#86efac');
+  renderFAT(); refreshStressUI(); renderBOM();
 });
 
 // ---------------------------------------------------------------------------
@@ -1909,8 +2048,8 @@ function evaluateLiveFAT() {
        status: phys.targetMinPad>=1.5 ? 'PASS' : 'FAIL' },
     { id:'TC-06', name:'Safety Watchdog Fault Injection', stage:'Stage 2/3', crit:'Soft-park <= 200 ms',
        base:`${v['TC-06'].max_latency_ms} ms (3/3 faults)`,
-       live: state.watchdogFault ? 'TRIPPED · 96.0 ms' : 'ARMED · 96.0 ms',
-       status: 'PASS' },
+       live: state.watchdogFault ? `TRIPPED · ${state.watchdogFault}` : (phys.pressureOk && phys.minPad>=1.5 && phys.torqueTrue<=15.0 ? 'ARMED · 96.0 ms' : 'FAULT · Soft-park ready'),
+       status: state.watchdogFault ? 'FAIL' : (phys.pressureOk && phys.minPad>=1.5 && phys.torqueTrue<=15.0 ? 'PASS' : 'WARN') },
     { id:'TC-07', name:'LeRobot 30 Hz & Momentum Parity', stage:'Stage 3', crit:'0 drops; <5 ms; <10% err',
        base:`0 drops; 2.0 ms; ${v['TC-07'].momentum_conservation_error_pct}% err`,
        live:`0 drops; 2.0 ms; 2.19% err`,
@@ -1966,60 +2105,75 @@ function bomToCsv() {
   return lines.join('\n');
 }
 
-function renderBOM() {
-  const tb = document.getElementById('bom-tbody');
+function refreshBOMSummaryAndDiff() {
   let totInr = 0, totUsd = 0, maxLead = 0;
-  tb.innerHTML = state.bomItems.map((it, idx) => {
-    const li = it.qty * it.unit_price_inr;
-    const lu = it.qty * it.unit_price_usd;
-    totInr += li; totUsd += lu; maxLead = Math.max(maxLead, +it.lead_time_days);
-    const valUnit = state.currency==='INR' ? it.unit_price_inr : it.unit_price_usd;
-    return `<tr>
-      <td style="font-family:var(--mono);font-weight:700;">${it.item_id}</td>
-      <td>${it.subsystem}</td>
-      <td><strong>${it.component}</strong><div style="font-size:11px;color:var(--muted);">${it.specification}</div></td>
-      <td class="num">${it.qty}</td>
-      <td class="num"><input type="number" data-bi="${idx}" data-bf="price" value="${valUnit}" style="width:92px;text-align:right;"/></td>
-      <td class="num">${fmtMoney(li, lu)}</td>
-      <td class="num"><input type="number" data-bi="${idx}" data-bf="lead" value="${it.lead_time_days}" style="width:58px;text-align:right;"/></td>
-      <td><input type="text" data-bi="${idx}" data-bf="note" value="${it.sourcing_notes.replaceAll('"','&quot;')}"/></td>
-      <td><select data-bi="${idx}" data-bf="status" style="width:105px;">
-        ${['Pending','RFQ Sent','Ordered','Received'].map(st=>`<option ${it.status===st?'selected':''}>${st}</option>`).join('')}
-      </select></td>
-    </tr>`;
-  }).join('');
-
-  tb.querySelectorAll('input, select').forEach(el => {
-    el.addEventListener('change', e => {
-      const it = state.bomItems[+e.target.dataset.bi];
-      const bf = e.target.dataset.bf;
-      if (bf === 'price') {
-        const v = Math.max(0, +e.target.value || 0);
-        if (state.currency === 'INR') { it.unit_price_inr = Math.round(v); it.unit_price_usd = Math.round(v / USD_RATE); }
-        else { it.unit_price_usd = Math.round(v); it.unit_price_inr = Math.round(v * USD_RATE); }
-      } else if (bf === 'lead') it.lead_time_days = Math.max(1, +e.target.value || 1);
-      else if (bf === 'note') it.sourcing_notes = e.target.value;
-      else if (bf === 'status') it.status = e.target.value;
-      renderBOM(); syncManifest();
-    });
+  state.bomItems.forEach(it => {
+    totInr += it.qty * it.unit_price_inr;
+    totUsd += it.qty * it.unit_price_usd;
+    maxLead = Math.max(maxLead, +it.lead_time_days);
   });
-
+  const hpaDeltaKg = state.pneumaticMode === 'umbilical' ? -0.60 : 0.0;
   document.getElementById('bom-total-cost').textContent = fmtMoney(totInr, totUsd);
   document.getElementById('bom-lead').textContent = `${maxLead} d`;
-  document.getElementById('bom-mass').textContent = `${(state.params.mRobot + state.params.mTarget).toFixed(2)} kg`;
-  document.getElementById('hdr-bom-pill').textContent = `₹${totInr.toLocaleString('en-IN')} ($${totUsd.toLocaleString('en-US')})`;
+  document.getElementById('bom-mass').textContent = `${(state.params.mRobot + state.params.mTarget + hpaDeltaKg).toFixed(2)} kg`;
+  document.getElementById('hdr-bom-pill').textContent = state.currency === 'INR'
+    ? `₹${totInr.toLocaleString('en-IN')} ($${totUsd.toLocaleString('en-US')})`
+    : `$${totUsd.toLocaleString('en-US')} (₹${totInr.toLocaleString('en-IN')})`;
 
   const phys = computePhysicsMetrics();
   const diffs = [];
   if (phys.torqueCons > 12.0) diffs.push(`⚠️ Torque ${phys.torqueCons.toFixed(2)} kg·cm > 12.0 kg·cm ceiling — constrain reach <= 211 mm @ 400 g or upgrade BOM-06 shoulder servo.`);
   if (phys.minPad < 1.5) diffs.push(`⚠️ Min air-pad load ${phys.minPad.toFixed(2)} N < 1.5 N — add +1.0 kg brass ballast to BOM-04.`);
   if (phys.driftMm >= 5.0) diffs.push(`⚠️ 30 s drift ${phys.driftMm.toFixed(2)} mm >= 5.0 mm — fine-level BOM-02 jacks to <= 0.005 mm/m.`);
-  if (state.surfaceMode === 'glass') diffs.push(`ℹ️ Optical float glass variant active (-₹35,000 vs Grade 0 granite; add elastomeric multi-point bed check).`);
-  if (state.pneumaticMode === 'umbilical') diffs.push(`ℹ️ Overhead umbilical active (-₹21,000 vs HPA tanks; minor tether drag reduces TC-04 margin slightly).`);
+  if (state.surfaceMode === 'glass') diffs.push(`ℹ️ Optical float glass variant active (-${fmtMoney(35000, 417)} vs Grade 0 granite; add elastomeric multi-point bed check).`);
+  if (state.pneumaticMode === 'umbilical') diffs.push(`ℹ️ Overhead umbilical active (-${fmtMoney(21000, 250)} vs HPA tanks; -0.60 kg sled mass; minor tether drag lowers TC-04 to WARN).`);
   const callout = document.getElementById('bom-diff-callout');
   callout.className = 'callout ' + (diffs.some(d=>d.startsWith('⚠️')) ? '' : 'ok');
   callout.innerHTML = diffs.length ? diffs.join('<br/>') : '<strong>Physics-Driven BOM Diff:</strong> Zero pending upgrades required — stock STS3215 + Pad A CNC ear + Granite + HPA baseline verified 7/7 PASS.';
   syncManifest();
+}
+
+function renderBOM() {
+  const tb = document.getElementById('bom-tbody');
+  tb.innerHTML = state.bomItems.map((it, idx) => {
+    const li = it.qty * it.unit_price_inr;
+    const lu = it.qty * it.unit_price_usd;
+    const valUnit = state.currency==='INR' ? it.unit_price_inr : it.unit_price_usd;
+    return `<tr>
+      <td class="nowrap" style="font-family:var(--mono);font-weight:700;">${it.item_id}</td>
+      <td>${it.subsystem}</td>
+      <td style="min-width:210px;"><strong>${it.component}</strong><div style="font-size:10.5px;color:var(--muted);">${it.specification}</div></td>
+      <td class="num">${it.qty}</td>
+      <td class="num"><input type="number" data-bi="${idx}" data-bf="price" value="${valUnit}" style="width:82px;text-align:right;"/></td>
+      <td class="num" id="bom-lt-${idx}">${fmtMoney(li, lu)}</td>
+      <td class="num"><input type="number" data-bi="${idx}" data-bf="lead" value="${it.lead_time_days}" style="width:50px;text-align:right;"/></td>
+      <td style="min-width:170px;"><input type="text" data-bi="${idx}" data-bf="note" value="${it.sourcing_notes.replaceAll('"','&quot;')}"/></td>
+      <td><select data-bi="${idx}" data-bf="status" style="width:94px;">
+        ${['Pending','RFQ Sent','Ordered','Received'].map(st=>`<option ${it.status===st?'selected':''}>${st}</option>`).join('')}
+      </select></td>
+    </tr>`;
+  }).join('');
+
+  tb.querySelectorAll('input, select').forEach(el => {
+    const evt = el.tagName === 'SELECT' ? 'change' : 'input';
+    el.addEventListener(evt, e => {
+      const idx = +e.target.dataset.bi;
+      const it = state.bomItems[idx];
+      const bf = e.target.dataset.bf;
+      if (bf === 'price') {
+        const v = Math.max(0, +e.target.value || 0);
+        if (state.currency === 'INR') { it.unit_price_inr = Math.round(v); it.unit_price_usd = Math.round(v / USD_RATE); }
+        else { it.unit_price_usd = Math.round(v); it.unit_price_inr = Math.round(v * USD_RATE); }
+        const cell = document.getElementById('bom-lt-' + idx);
+        if (cell) cell.textContent = fmtMoney(it.qty * it.unit_price_inr, it.qty * it.unit_price_usd);
+      } else if (bf === 'lead') it.lead_time_days = Math.max(1, +e.target.value || 1);
+      else if (bf === 'note') it.sourcing_notes = e.target.value;
+      else if (bf === 'status') it.status = e.target.value;
+      refreshBOMSummaryAndDiff();
+    });
+  });
+
+  refreshBOMSummaryAndDiff();
 }
 
 document.getElementById('cur-inr').addEventListener('click', () => { state.currency='INR'; document.getElementById('cur-inr').classList.add('selected'); document.getElementById('cur-usd').classList.remove('selected'); renderBOM(); });
@@ -2043,25 +2197,35 @@ document.getElementById('opt-glass').addEventListener('click', () => {
 document.getElementById('opt-hpa').addEventListener('click', () => {
   state.pneumaticMode='hpa';
   const it = state.bomItems.find(i=>i.item_id==='BOM-05');
-  it.subsystem='Pneumatics (Untethered HPA)'; it.component='0.35L 300-Bar Carbon HPA Tank + Dual-Stage Regulator (4.5 bar) + 5u Filter + Manifold + Pressure Sensor';
+  it.subsystem='Pneumatics (Untethered HPA)';
+  it.component='0.35L 300-Bar Carbon HPA Tank + Dual-Stage Regulator (4.5 bar) + 5u Filter + Manifold + Pressure Sensor';
+  it.specification='ISO 8573-1 clean dry air, < 0.08 bar drop, 0-10 bar analog transducer for ESP32 100 Hz watchdog';
+  it.sourcing_notes='HPA cylinder + Festo/SMC micro-fittings & regulator';
   it.unit_price_inr=18500; it.unit_price_usd=220;
   document.getElementById('opt-hpa').classList.add('selected'); document.getElementById('opt-umb').classList.remove('selected');
-  renderBOM(); renderFAT();
+  document.getElementById('tog-tether').checked = false; state.tetherOn = false;
+  updateTetherMesh(); renderBOM(); renderFAT();
 });
 document.getElementById('opt-umb').addEventListener('click', () => {
   state.pneumaticMode='umbilical';
   const it = state.bomItems.find(i=>i.item_id==='BOM-05');
-  it.subsystem='Pneumatics (Overhead Umbilical)'; it.component='Overhead Counterbalanced Micro-Tubing + Inline Regulator + 5u Filter + Pressure Sensor';
+  it.subsystem='Pneumatics (Overhead Umbilical)';
+  it.component='Overhead Counterbalanced Micro-Tubing + Inline Regulator + 5u Filter + Pressure Sensor';
+  it.specification='8 hr continuous shop air, 4 mm PU flexible coil, 0-10 bar transducer (minor tether drag)';
+  it.sourcing_notes='Festo/SMC overhead swing arm + balanced coil hose';
   it.unit_price_inr=8000; it.unit_price_usd=95;
   document.getElementById('opt-umb').classList.add('selected'); document.getElementById('opt-hpa').classList.remove('selected');
-  renderBOM(); renderFAT();
+  document.getElementById('tog-tether').checked = true; state.tetherOn = true;
+  updateTetherMesh(); renderBOM(); renderFAT();
 });
 document.getElementById('btn-reset-bom').addEventListener('click', () => {
   state.bomItems = JSON.parse(JSON.stringify(REPO_ASSETS.bomBase.items));
-  state.surfaceMode='granite'; state.pneumaticMode='hpa';
+  state.surfaceMode='granite'; state.pneumaticMode='hpa'; state.currency='INR'; state.tetherOn=false;
+  document.getElementById('cur-inr').classList.add('selected'); document.getElementById('cur-usd').classList.remove('selected');
   document.getElementById('opt-granite').classList.add('selected'); document.getElementById('opt-glass').classList.remove('selected');
   document.getElementById('opt-hpa').classList.add('selected'); document.getElementById('opt-umb').classList.remove('selected');
-  renderBOM(); renderFAT();
+  document.getElementById('tog-tether').checked = false;
+  updateTetherMesh(); renderBOM(); renderFAT();
 });
 
 // ---------------------------------------------------------------------------

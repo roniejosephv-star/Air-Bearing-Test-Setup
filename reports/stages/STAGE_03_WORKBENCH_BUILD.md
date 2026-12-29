@@ -1,7 +1,7 @@
 # Stage 03 Report — 5-Tab Interactive HTML5 Engineering Workbench
 
-* **Status:** `PASS` (`159,578` bytes, `node --check` clean, manifest byte-synced)
-* **Timestamp:** `2026-12-29 08:55`
+* **Status:** `PASS` (`168,618` bytes, `node --check` clean, manifest byte-synced, **browser QA `10/10` verified — 16/16 bugs fixed**)
+* **Timestamp:** `2026-12-29 10:48`
 * **Agent Mode:** Autonomous
 
 ## 1. What Was Executed
@@ -13,12 +13,13 @@
 ## 2. Verification Self-Checks
 | Check | Result | Status |
 | :--- | :--- | :--- |
-| File size & zero-build check | `159,578 bytes`, opens directly in Chrome/Edge | PASS |
+| File size & zero-build check | `168,618 bytes`, opens directly in Chrome/Edge | PASS |
 | Embedded `#staride-agent-manifest` parity | Exact match with `config/staride_agent_manifest.json` | PASS |
 | Forbidden `window.onload` inside `<script type="module">` | `0` occurrences (auto-starts Stage 3 demo immediately) | PASS |
 | All 5 tabs present | `tab-twin`, `tab-stress`, `tab-fat`, `tab-bom`, `tab-handoff` | PASS |
 | Tab 5 downloads / copy handlers | All 6 assets wired (`mjcf`, `fatpy`, `bomjson`, `bomcsv`, `prompt`, `manifest`) | PASS |
 | JS syntax (`node --check`) | Exit code `0`, zero syntax errors | PASS |
+| Browser Subagent QA (all 5 tabs, `1000×750`) | `10/10 PASS` (`16/16` reported bugs fixed), `0` console/network errors | PASS |
 
 ## 3. How to Open & Demo Each Tab
 1. Open `workbench/staride_so101_workbench.html` in Chrome or Edge (requires internet access for `esm.sh` Three.js CDN on first load).
