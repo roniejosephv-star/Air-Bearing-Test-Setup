@@ -27,37 +27,54 @@
     "specimens": {
       "truss_left": [
         0.23999999463558197,
-        0.41999998688697815,
+        0.45500001311302185,
         0.0
       ],
       "truss_right": [
         0.7599999904632568,
-        0.41999998688697815,
+        0.45500001311302185,
         0.0
       ],
       "solar_left": [
-        0.19499999284744263,
-        0.25,
+        0.2199999988079071,
+        0.29499998688697815,
         0.0
       ],
       "solar_right": [
-        0.8050000071525574,
-        0.25,
+        0.7799999713897705,
+        0.29499998688697815,
         0.0
       ],
       "cal_cube": [
-        0.4099999964237213,
-        0.13500000536441803,
+        0.2150000035762787,
+        0.625,
         0.0
       ]
-    }
+    },
+    "specimen_yaw_deg": {
+      "truss_left": 38.7,
+      "truss_right": -38.7,
+      "solar_left": 87.4,
+      "solar_right": -87.4,
+      "cal_cube": 0.0
+    },
+    "thandle_stem_sz_m": [
+      0.016,
+      0.016,
+      0.036
+    ],
+    "thandle_flange_sz_m": [
+      0.034,
+      0.034,
+      0.006
+    ]
   },
   "visual_glb": {
     "granite_table": {
       "path": "assets/meshes/visual/granite_table.glb",
-      "size_bytes": 2761576,
-      "verts": 1804,
-      "faces": 1423,
+      "size_bytes": 2808876,
+      "verts": 2188,
+      "faces": 1783,
       "bbox_min_zup_m": [
         -0.02,
         -0.02,
@@ -66,7 +83,7 @@
       "bbox_max_zup_m": [
         1.02,
         0.82,
-        0.0155
+        0.026
       ],
       "local_origin": "world (0,0,0), usable granite top Z=0"
     },
@@ -123,9 +140,9 @@
     },
     "truss": {
       "path": "assets/meshes/visual/truss.glb",
-      "size_bytes": 109268,
-      "verts": 708,
-      "faces": 731,
+      "size_bytes": 126420,
+      "verts": 840,
+      "faces": 852,
       "bbox_min_zup_m": [
         -0.06,
         -0.06,
@@ -134,32 +151,32 @@
       "bbox_max_zup_m": [
         0.06,
         0.06,
-        0.1404
+        0.1876
       ],
-      "local_origin": "specimen XY center, bottom foot Z=0"
+      "local_origin": "specimen XY center, bottom foot Z=0, yaw=0"
     },
     "solar_panel": {
       "path": "assets/meshes/visual/solar_panel.glb",
-      "size_bytes": 38704,
-      "verts": 176,
-      "faces": 158,
+      "size_bytes": 59448,
+      "verts": 340,
+      "faces": 309,
       "bbox_min_zup_m": [
-        -0.125,
+        -0.017,
         -0.06,
         0.0
       ],
       "bbox_max_zup_m": [
-        0.125,
-        0.067,
-        0.0084
+        0.017,
+        0.06,
+        0.2976
       ],
-      "local_origin": "specimen XY center, bottom frame Z=0"
+      "local_origin": "upright wing XY center, bottom foot Z=0, yaw=0"
     },
     "cal_cube": {
       "path": "assets/meshes/visual/cal_cube.glb",
-      "size_bytes": 23376,
-      "verts": 172,
-      "faces": 123,
+      "size_bytes": 39620,
+      "verts": 300,
+      "faces": 243,
       "bbox_min_zup_m": [
         -0.0305,
         -0.0305,
@@ -168,9 +185,9 @@
       "bbox_max_zup_m": [
         0.0305,
         0.0305,
-        0.0615
+        0.1076
       ],
-      "local_origin": "cube XY center, bottom face Z=0"
+      "local_origin": "cube XY center, bottom face Z=0, yaw=0"
     },
     "so101_base_link": {
       "path": "assets/meshes/visual/so101_base_link.glb",
@@ -293,9 +310,9 @@
     },
     "staride_full_assembly": {
       "path": "assets/meshes/visual/staride_full_assembly.glb",
-      "size_bytes": 30321556,
-      "verts": 218538,
-      "faces": 416161,
+      "size_bytes": 30454440,
+      "verts": 219642,
+      "faces": 417185,
       "bbox_min_zup_m": [
         -0.088,
         -0.088,
@@ -360,9 +377,9 @@
     },
     "truss": {
       "path": "assets/meshes/collision/truss.stl",
-      "size_bytes": 684,
-      "verts": 8,
-      "faces": 12,
+      "size_bytes": 2484,
+      "verts": 32,
+      "faces": 48,
       "bbox_min_zup_m": [
         -0.06,
         -0.06,
@@ -371,30 +388,30 @@
       "bbox_max_zup_m": [
         0.06,
         0.06,
-        0.14
+        0.186
       ]
     },
     "solar_panel": {
       "path": "assets/meshes/collision/solar_panel.stl",
-      "size_bytes": 684,
-      "verts": 8,
-      "faces": 12,
+      "size_bytes": 3084,
+      "verts": 40,
+      "faces": 60,
       "bbox_min_zup_m": [
-        -0.125,
+        -0.017,
         -0.06,
         0.0
       ],
       "bbox_max_zup_m": [
-        0.125,
+        0.017,
         0.06,
-        0.008
+        0.296
       ]
     },
     "cal_cube": {
       "path": "assets/meshes/collision/cal_cube.stl",
-      "size_bytes": 684,
-      "verts": 8,
-      "faces": 12,
+      "size_bytes": 2484,
+      "verts": 32,
+      "faces": 48,
       "bbox_min_zup_m": [
         -0.03,
         -0.03,
@@ -403,7 +420,7 @@
       "bbox_max_zup_m": [
         0.03,
         0.03,
-        0.06
+        0.106
       ]
     },
     "so101_base_link": {
@@ -424,9 +441,9 @@
     },
     "so101_shoulder_link": {
       "path": "assets/meshes/collision/so101_shoulder_link.stl",
-      "size_bytes": 7684,
-      "verts": 78,
-      "faces": 152,
+      "size_bytes": 80034,
+      "verts": 710,
+      "faces": 1599,
       "bbox_min_zup_m": [
         -0.05064,
         -0.02638,

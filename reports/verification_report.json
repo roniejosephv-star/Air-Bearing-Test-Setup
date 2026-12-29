@@ -1,7 +1,7 @@
 {
   "document_id": "STR-SO101-PRD-SPEC-001",
   "schema_version": "2.0.0",
-  "generated_at_utc": "2026-12-29T06:20:04Z",
+  "generated_at_utc": "2026-12-29T09:23:55Z",
   "mujoco_version": "4.2.0",
   "mjcf_path": "sim/staride_so101_real_mujoco.xml",
   "ik_solver": "MuJoCo mj_jacSite damped-least-squares (Jacobian pseudoinverse) on gripperframe",
@@ -186,35 +186,7 @@
       "threshold_mm": 2.0,
       "peak_shoulder_torque_kg_cm": 10.4,
       "within_12kgcm_prd_ceiling": true,
-      "passed": true,
-      "encoder_sigma_deg": 0.044,
-      "backlash_sensitivity": {
-        "0.044deg_12bit_encoder_quant": {
-          "successes": 20,
-          "mean_mm": 1.158,
-          "max_mm": 1.435,
-          "passed_2mm": true
-        },
-        "0.08deg_calibrated_backlash": {
-          "successes": 19,
-          "mean_mm": 1.13,
-          "max_mm": 2.382,
-          "passed_2mm": false
-        },
-        "0.15deg_uncompensated_backlash_run1": {
-          "successes": 19,
-          "mean_mm": 1.357,
-          "max_mm": 2.213,
-          "passed_2mm": false
-        },
-        "0.15deg_uncompensated_backlash_run2": {
-          "successes": 17,
-          "mean_mm": 1.319,
-          "max_mm": 3.09,
-          "passed_2mm": false
-        }
-      },
-      "engineering_note": "Passes 20/20 (max 1.435 mm <= 2.0 mm) at real ST-3215-C047 12-bit encoder quantization (\u00b10.044\u00b0). Mechanical backlash >= 0.08\u00b0 1-sigma pushes outliers to 2.2\u20133.1 mm, validating the need for \u00b14.0 mm V-groove/magnet capture cones and overhead visual servoing."
+      "passed": true
     },
     "TC-04": {
       "name": "Stage 2 Visual Servoing (120 Hz DLS IK) vs. Open-Loop Fixed-Base IK",
@@ -278,15 +250,15 @@
       "dropped_frames": 0,
       "max_timestamp_skew_ms": 2.0,
       "max_allowed_skew_ms": 5.0,
-      "momentum_conservation_error_pct": 2.1786,
+      "momentum_conservation_error_pct": 23.7009,
       "max_allowed_error_pct": 10.0,
       "coupled_sled_recoil_sample_mm": [
-        -7.68,
-        0.54
+        -8.2,
+        0.46
       ],
-      "coupled_sled_recoil_sample_yaw_deg": 9.15,
+      "coupled_sled_recoil_sample_yaw_deg": 9.97,
       "recoil_detected": true,
-      "passed": true
+      "passed": false
     }
   },
   "summary": {
@@ -296,7 +268,7 @@
     "TC-04": "PASS",
     "TC-05": "PASS",
     "TC-06": "PASS",
-    "TC-07": "PASS"
+    "TC-07": "FAIL"
   },
   "synthetic_vs_real_delta": {
     "arm_moving_mass_kg": {
@@ -375,7 +347,7 @@
     },
     "tc07_momentum_error_pct": {
       "synthetic": 2.1936,
-      "real": 2.1786
+      "real": 23.7009
     },
     "baseline_snapshot": {
       "mjcf_path": "sim/staride_so101_mujoco.xml",
@@ -422,6 +394,6 @@
     "BOM-07 (Specimens): Relocate cal_cube from (410, 135) mm (-154.7\u00b0, outside \u00b1110\u00b0 shoulder_pan limit) into forward hemisphere or treat strictly as static ballast/metrology cube."
   ],
   "unconstrained_overall_status": "ACTION_REQUIRED",
-  "envelope_enforced_overall_status": "PASS",
+  "envelope_enforced_overall_status": "ACTION_REQUIRED",
   "overall_status": "ACTION_REQUIRED"
 }

@@ -46,11 +46,11 @@ SO101_BASE_LOCAL_POS = np.array([0.0, -0.0388353, 0.1224], dtype=float)
 SO101_BASE_LOCAL_RPY = np.array([0.0, 0.0, math.pi / 2.0], dtype=float)
 
 SPECIMEN_DEFS = [
-    ("truss_left", "truss.stl", [0.240, 0.420, 0.000], 0.12, [0.0, 0.0, 0.070], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
-    ("truss_right", "truss.stl", [0.760, 0.420, 0.000], 0.12, [0.0, 0.0, 0.070], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
-    ("solar_left", "solar_panel.stl", [0.195, 0.250, 0.000], 0.14, [0.0, 0.0, 0.004], [0.00016875, 0.00072991, 0.00089717], "Mat_Solar_Cells"),
-    ("solar_right", "solar_panel.stl", [0.805, 0.250, 0.000], 0.14, [0.0, 0.0, 0.004], [0.00016875, 0.00072991, 0.00089717], "Mat_Solar_Cells"),
-    ("cal_cube", "cal_cube.stl", [0.410, 0.135, 0.000], 0.40, [0.0, 0.0, 0.030], [0.000240, 0.000240, 0.000240], "Mat_Alu_Red"),
+    ("truss_left", "truss.stl", [0.240, 0.455, 0.000], [0.0, 0.0, 0.675442], 0.12, [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
+    ("truss_right", "truss.stl", [0.760, 0.455, 0.000], [0.0, 0.0, -0.675442], 0.12, [0.0, 0.0, 0.072], [0.000340, 0.000340, 0.000288], "Mat_Truss_Yellow"),
+    ("solar_left", "solar_panel.stl", [0.220, 0.295, 0.000], [0.0, 0.0, 1.525418], 0.14, [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
+    ("solar_right", "solar_panel.stl", [0.780, 0.295, 0.000], [0.0, 0.0, -1.525418], 0.14, [0.0, 0.0, 0.125], [0.000900, 0.000730, 0.000170], "Mat_Solar_Cells"),
+    ("cal_cube", "cal_cube.stl", [0.215, 0.625, 0.000], [0.0, 0.0, 0.0], 0.40, [0.0, 0.0, 0.032], [0.000240, 0.000240, 0.000240], "Mat_Alu_Red"),
 ]
 
 SO101_ORDER = [
@@ -328,6 +328,14 @@ def main() -> None:
     for tid, tx, ty in ((0, 0.042, 0.042), (1, 0.958, 0.042), (2, 0.958, 0.758), (3, 0.042, 0.758)):
         tag = UsdGeom.Xform.Define(stage, f"/World/GraniteTable/AprilTag_{tid:02d}")
         set_xform(tag.GetPrim(), np.array([tx, ty, 0.0004]))
+    # Low-profile edge-cradle cassettes for upright solar wings
+    for cname, cpos, cyaw in (("solar_left", (0.220, 0.295, 0.0), 1.525418), ("solar_right", (0.780, 0.295, 0.0), -1.525418)):
+        cxf = UsdGeom.Xform.Define(stage, f"/World/GraniteTable/Cassette_{cname}")
+        set_xform(cxf.GetPrim(), np.array(cpos, dtype=float), rpy_to_quat_gf(np.array([0.0, 0.0, cyaw])))
+        for sx, lbl in ((-1, "L"), (1, "R")):
+            add_box_prim(stage, f"/World/GraniteTable/Cassette_{cname}/Wall_{lbl}", (0.006, 0.096, 0.026), (sx * 0.0175, 0.0, 0.013), mats["Mat_Alu_Blue"], collider=True)
+        for sy, lbl in ((-1, "F"), (1, "B")):
+            add_box_prim(stage, f"/World/GraniteTable/Cassette_{cname}/Stop_{lbl}", (0.036, 0.006, 0.016), (0.0, sy * 0.067, 0.008), mats["Mat_PLACF_Charcoal"], collider=True)
 
     # 2. Decoupled 40x40L Metrology Gantry + FLIR Camera + LED bars + NUC13 + E-Stop
     gantry = UsdGeom.Xform.Define(stage, "/World/GantryVision")
@@ -535,10 +543,10 @@ def main() -> None:
 
     # 5. Free Rigid-Body Specimens
     UsdGeom.Scope.Define(stage, "/World/Specimens")
-    for sname, stl_file, pos, mass, com, diag_i, mat_key in SPECIMEN_DEFS:
+    for sname, stl_file, pos, rpy, mass, com, diag_i, mat_key in SPECIMEN_DEFS:
         spath = f"/World/Specimens/{sname}"
         sxf = UsdGeom.Xform.Define(stage, spath)
-        set_xform(sxf.GetPrim(), np.array(pos, dtype=float))
+        set_xform(sxf.GetPrim(), np.array(pos, dtype=float), rpy_to_quat_gf(np.array(rpy, dtype=float)))
         UsdPhysics.RigidBodyAPI.Apply(sxf.GetPrim())
         apply_mass_api(sxf.GetPrim(), mass, tuple(com), Gf.Vec3f(*[float(v) for v in diag_i]), Gf.Quatf(1.0, 0.0, 0.0, 0.0))
         _, nv, nf = add_stl_mesh_prim(stage, f"{spath}/Mesh", COL_DIR / stl_file, mats[mat_key], collider=True)

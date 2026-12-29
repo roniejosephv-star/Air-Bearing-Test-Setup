@@ -55,12 +55,27 @@ ROBOT_SLED_POS = Vector((0.500, 0.325, 0.000))
 TARGET_SLED_POS = Vector((0.500, 0.640, 0.000))
 
 SPECIMEN_POS = {
-    "truss_left": Vector((0.240, 0.420, 0.000)),
-    "truss_right": Vector((0.760, 0.420, 0.000)),
-    "solar_left": Vector((0.195, 0.250, 0.000)),
-    "solar_right": Vector((0.805, 0.250, 0.000)),
-    "cal_cube": Vector((0.410, 0.135, 0.000)),
+    "truss_left": Vector((0.240, 0.455, 0.000)),
+    "truss_right": Vector((0.760, 0.455, 0.000)),
+    "solar_left": Vector((0.220, 0.295, 0.000)),
+    "solar_right": Vector((0.780, 0.295, 0.000)),
+    "cal_cube": Vector((0.215, 0.625, 0.000)),
 }
+
+# Pre-rotated radial pick orientations (degrees around world +Z) so sweeping
+# shoulder_pan from staging bay -> rail_slot_1..4 lands each module at 0.0 deg!
+SPECIMEN_YAW_DEG = {
+    "truss_left": 38.7,
+    "truss_right": -38.7,
+    "solar_left": 87.4,
+    "solar_right": -87.4,
+    "cal_cube": 0.0,
+}
+
+# Micro-grapple T-handle dimensions (meters) — universal across all specimens
+# Note: solar_panel is exported UPRIGHT (8 mm X thick x 120 mm Y deep x 250 mm Z tall)
+THANDLE_STEM_SZ = (0.016, 0.016, 0.036)     # 16 mm pinch neck (omnidirectional square/chamfered)
+THANDLE_FLANGE_SZ = (0.034, 0.034, 0.006)   # 34 x 34 x 6 mm top form-closure catch flange
 
 # Heroic ready pose (verified collision-free & poised over the 340 mm rail)
 SO101_HERO_POSE = {
@@ -653,6 +668,27 @@ def build_table_and_stand(col: bpy.types.Collection, mats: Dict[str, bpy.types.M
     for sx, lbl in ((0.095, "RL"), (0.905, "RR")):
         add_box(f"Stand_CornerCap_{lbl}", (0.062, 0.062, 0.012), (sx, 0.690, -0.106), col, mats["rubber_pad"], bevel=0.002)
 
+    # 5. Low-profile 3D-printed edge-cradle cassettes for upright solar wings
+    for cname in ("solar_left", "solar_right"):
+        pos = SPECIMEN_POS[cname]
+        yaw = math.radians(SPECIMEN_YAW_DEG[cname])
+        cr = bpy.data.objects.new(f"Cassette_{cname}", None)
+        cr.location = (pos.x, pos.y, 0.0)
+        cr.rotation_euler = (0.0, 0.0, yaw)
+        col.objects.link(cr)
+        # Base mounting flange (outside panel foot footprint, bottom at Z=0)
+        for sx, lbl in ((-1, "L"), (1, "R")):
+            # Low side cheek + flared foot (inner face at x = +-0.0145 -> 2.5 mm clearance around 24 mm foot)
+            fl = add_box(f"Cassette_{cname}_Foot_{lbl}", (0.012, 0.118, 0.004), (sx * 0.0205, 0.0, 0.002), col, mats["pla_charcoal"], bevel=0.0008)
+            fl.parent = cr
+            # Inner guide wall rising to Z=0.026 m with subtle top chamfer lip
+            w = add_box(f"Cassette_{cname}_Wall_{lbl}", (0.006, 0.096, 0.026), (sx * 0.0175, 0.0, 0.013), col, mats["alu_blue"], bevel=0.0012)
+            w.parent = cr
+        # Front/rear end stops (keep 4 mm clearance around 120 mm panel Y extent)
+        for sy, lbl in ((-1, "F"), (1, "B")):
+            es = add_box(f"Cassette_{cname}_Stop_{lbl}", (0.036, 0.006, 0.016), (0.0, sy * 0.067, 0.008), col, mats["pla_charcoal"], bevel=0.0008)
+            es.parent = cr
+
 
 def build_gantry_vision_edge(col: bpy.types.Collection, mats: Dict[str, bpy.types.Material]) -> None:
     # Floor-standing decoupled 4040 aluminum gantry (x in [-0.04, 1.04], y in [-0.04, 0.84], z = -0.78 to 1.20)
@@ -913,10 +949,37 @@ def build_target_sled_and_rail(col: bpy.types.Collection, mats: Dict[str, bpy.ty
     return root, rail_parts
 
 
-def build_truss(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[str, bpy.types.Material], origin: Vector) -> bpy.types.Object:
-    """Real open structural lattice truss (120 x 120 x 140 mm, bottom at local Z=0)."""
+def add_micro_grapple_thandle(
+    name: str,
+    base_z: float,
+    col: bpy.types.Collection,
+    mats: Dict[str, bpy.types.Material],
+    attach,
+    tag_id: Optional[int] = None,
+) -> None:
+    """Universal micro-grapple T-handle mounted centered on specimen roof (local Z=base_z).
+    - Base collar: 30 x 30 x 4 mm anodized flange
+    - Neck/stem: 16 x 16 x 36 mm high-friction rubberized grip surface
+    - Top catch flange: 34 x 34 x 6 mm machined steel/orange catch cap (form closure!)
+    """
+    sx, sy, sh = THANDLE_STEM_SZ
+    fx, fy, fh = THANDLE_FLANGE_SZ
+    collar_h = 0.004
+    attach(add_box(f"{name}_THandle_Collar", (0.032, 0.032, collar_h), (0.0, 0.0, base_z + collar_h * 0.5), col, mats["alu_silver"], bevel=0.0008))
+    attach(add_box(f"{name}_THandle_Stem", (sx, sy, sh), (0.0, 0.0, base_z + collar_h + sh * 0.5), col, mats["rubber_pad"], bevel=0.0018, segments=2))
+    flange_z = base_z + collar_h + sh + fh * 0.5
+    attach(add_box(f"{name}_THandle_Flange", (fx, fy, fh), (0.0, 0.0, flange_z), col, mats["pla_orange"], bevel=0.0014, segments=2))
+    # Bright cyan/silver anodized chamfer rim on top flange for crisp CV visibility
+    attach(add_box(f"{name}_THandle_CapRing", (fx - 0.004, fy - 0.004, 0.0014), (0.0, 0.0, base_z + collar_h + sh + fh + 0.0007), col, mats["alu_silver"], bevel=0.0004))
+    if tag_id is not None:
+        attach(add_apriltag(f"AprilTag_{name}_Top_{tag_id:02d}", tag_id, 0.026, (0.0, 0.0, base_z + collar_h + sh + fh + 0.0016), col))
+
+
+def build_truss(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[str, bpy.types.Material], origin: Vector, yaw_deg: float = 0.0) -> bpy.types.Object:
+    """Real open structural lattice truss (120 x 120 x 140 mm, bottom at local Z=0) + top T-handle."""
     root = bpy.data.objects.new(name, None)
     root.location = origin
+    root.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
     col.objects.link(root)
 
     def attach(obj: bpy.types.Object) -> bpy.types.Object:
@@ -929,7 +992,7 @@ def build_truss(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[st
     # Bottom latch foot plate + steel magnetic strike plate
     attach(add_box(f"{name}_BaseFoot", (w, w, 0.010), (0.0, 0.0, 0.005), col, mats["pla_charcoal"], bevel=0.0015))
     attach(add_box(f"{name}_StrikePlate", (0.050, 0.050, 0.003), (0.0, 0.0, 0.0015), col, mats["steel"], bevel=0.0005))
-    # Top collar frame + inset recessed center pad for AprilTag
+    # Top collar frame + inset recessed center pad
     attach(add_box(f"{name}_TopPlate", (w, w, 0.009), (0.0, 0.0, h - 0.0045), col, mats["pla_charcoal"], bevel=0.0015))
 
     # 4 corner vertical uprights (yellow PLA-CF!)
@@ -943,45 +1006,58 @@ def build_truss(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[st
         x0, y0 = corners_xy[i]
         x1, y1 = corners_xy[(i + 1) % 4]
         attach(add_strut(f"{name}_MidBar_{i}", Vector((x0, y0, mid_z)), Vector((x1, y1, mid_z)), 0.0085, col, mats["pla_charcoal"]))
-        # Diagonal X cross-bracing on lower bay (Z=0.012..0.070) & upper bay (Z=0.070..0.128)
         for bay, zb0, zb1 in (("Lo", 0.012, mid_z), ("Hi", mid_z, 0.128)):
             attach(add_strut(f"{name}_DiagA_{bay}_{i}", Vector((x0, y0, zb0)), Vector((x1, y1, zb1)), 0.0065, col, mats["pla_yellow"]))
             attach(add_strut(f"{name}_DiagB_{bay}_{i}", Vector((x1, y1, zb0)), Vector((x0, y0, zb1)), 0.0065, col, mats["pla_yellow"]))
 
-    # Top matte AprilTag (54 x 54 mm)
-    attach(add_apriltag(f"AprilTag_{name}_{tag_id:02d}", tag_id, 0.056, (0.0, 0.0, h + 0.0004), col))
+    # Universal top micro-grapple T-handle (centered at Z = 0.140..0.186 m) + AprilTag on top flange
+    add_micro_grapple_thandle(name, h, col, mats, attach, tag_id=tag_id)
+    # Offset corner AprilTag on truss deck for redundant top-down vision
+    attach(add_apriltag(f"AprilTag_{name}_Deck_{tag_id:02d}", tag_id, 0.036, (0.036, -0.036, h + 0.0004), col))
     return root
 
 
-def build_solar_panel(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[str, bpy.types.Material], origin: Vector) -> bpy.types.Object:
-    """Detailed photovoltaic solar panel (250 x 120 x 8 mm, bottom at local Z=0)."""
+def build_solar_panel(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[str, bpy.types.Material], origin: Vector, yaw_deg: float = 0.0) -> bpy.types.Object:
+    """Upright photovoltaic solar wing (8 mm X thick x 120 mm Y deep x 250 mm Z tall, bottom at local Z=0)
+    with chamfered 24 x 64 x 8 mm rail docking foot and top micro-grapple T-handle.
+    """
     root = bpy.data.objects.new(name, None)
     root.location = origin
+    root.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
     col.objects.link(root)
 
     def attach(obj: bpy.types.Object) -> bpy.types.Object:
         obj.parent = root
         return obj
 
-    L, W, H, rim = 0.250, 0.120, 0.008, 0.0065
-    # Aluminum perimeter frame
-    attach(add_box(f"{name}_Frame_F", (L, rim, H), (0.0, -W * 0.5 + rim * 0.5, H * 0.5), col, mats["alu_silver"], bevel=0.0008))
-    attach(add_box(f"{name}_Frame_B", (L, rim, H), (0.0, W * 0.5 - rim * 0.5, H * 0.5), col, mats["alu_silver"], bevel=0.0008))
-    attach(add_box(f"{name}_Frame_L", (rim, W - 2 * rim, H), (-L * 0.5 + rim * 0.5, 0.0, H * 0.5), col, mats["alu_silver"], bevel=0.0008))
-    attach(add_box(f"{name}_Frame_R", (rim, W - 2 * rim, H), (L * 0.5 - rim * 0.5, 0.0, H * 0.5), col, mats["alu_silver"], bevel=0.0008))
-    # Backing substrate
-    attach(add_box(f"{name}_Backing", (L - 2 * rim, W - 2 * rim, 0.0052), (0.0, 0.0, 0.0026), col, mats["pla_charcoal"]))
-    # Textured monocrystalline silicon cell array top face
-    attach(add_uv_plane(f"{name}_Cells", L - 2 * rim, W - 2 * rim, (0.0, 0.0, 0.0068), col, mats["solar_cells"]))
-    # Steel docking lug tab along +Y rear edge
-    attach(add_box(f"{name}_DockLug", (0.036, 0.008, 0.006), (0.0, W * 0.5 + 0.003, 0.004), col, mats["steel"], bevel=0.0008))
-    # Matte AprilTag (46 x 46 mm) neatly mounted at center-right
-    attach(add_apriltag(f"AprilTag_{name}_{tag_id:02d}", tag_id, 0.046, (0.088, 0.0, H + 0.0004), col))
+    T, D, H, rim = 0.008, 0.120, 0.250, 0.0065
+    foot_h = 0.008
+    panel_z0 = foot_h
+    panel_h = H - foot_h  # 0.242 m above foot (total Z = 0..0.250 m)
+    panel_zc = panel_z0 + panel_h * 0.5
+
+    # Chamfered docking shoe foot (24 mm wide in X x 64 mm deep in Y x 8 mm tall) + magnetic strike plate
+    attach(add_box(f"{name}_DockFoot", (0.024, 0.064, foot_h), (0.0, 0.0, foot_h * 0.5), col, mats["pla_charcoal"], bevel=0.0014))
+    attach(add_box(f"{name}_StrikePlate", (0.020, 0.044, 0.002), (0.0, 0.0, 0.001), col, mats["steel"], bevel=0.0004))
+
+    # Aluminum perimeter frame in YZ plane (8 mm thin in X!)
+    attach(add_box(f"{name}_Frame_Bot", (T, D, rim), (0.0, 0.0, panel_z0 + rim * 0.5), col, mats["alu_silver"], bevel=0.0008))
+    attach(add_box(f"{name}_Frame_Top", (T, D, rim), (0.0, 0.0, H - rim * 0.5), col, mats["alu_silver"], bevel=0.0008))
+    attach(add_box(f"{name}_Frame_Front", (T, rim, panel_h - 2 * rim), (0.0, -D * 0.5 + rim * 0.5, panel_zc), col, mats["alu_silver"], bevel=0.0008))
+    attach(add_box(f"{name}_Frame_Rear", (T, rim, panel_h - 2 * rim), (0.0, D * 0.5 - rim * 0.5, panel_zc), col, mats["alu_silver"], bevel=0.0008))
+    # Core substrate
+    attach(add_box(f"{name}_Backing", (0.0052, D - 2 * rim, panel_h - 2 * rim), (0.0, 0.0, panel_zc), col, mats["pla_charcoal"]))
+    # Textured monocrystalline silicon cell arrays on BOTH faces (+X and -X)
+    attach(add_uv_plane(f"{name}_Cells_PosX", panel_h - 2 * rim, D - 2 * rim, (0.0034, 0.0, panel_zc), col, mats["solar_cells"], rot=(0.0, math.pi / 2, 0.0)))
+    attach(add_uv_plane(f"{name}_Cells_NegX", panel_h - 2 * rim, D - 2 * rim, (-0.0034, 0.0, panel_zc), col, mats["solar_cells"], rot=(0.0, -math.pi / 2, 0.0)))
+
+    # Universal top micro-grapple T-handle (centered at Z = 0.250..0.296 m)
+    add_micro_grapple_thandle(name, H, col, mats, attach, tag_id=tag_id)
     return root
 
 
 def build_cal_cube(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict[str, bpy.types.Material], origin: Vector) -> bpy.types.Object:
-    """Machined brushed-steel & red-anodized 60x60x60 mm calibration cube."""
+    """Machined brushed-steel & red-anodized 60x60x60 mm calibration cube + top T-handle."""
     root = bpy.data.objects.new(name, None)
     root.location = origin
     col.objects.link(root)
@@ -991,16 +1067,13 @@ def build_cal_cube(name: str, tag_id: int, col: bpy.types.Collection, mats: Dict
         return obj
 
     s = 0.060
-    # Red anodized outer body
     attach(add_box(f"{name}_Body", (s, s, s), (0.0, 0.0, s * 0.5), col, mats["alu_red"], bevel=0.0032, segments=2))
-    # Brushed steel machined grip bands & recessed bottom strike plate
     attach(add_box(f"{name}_SteelBand", (s + 0.001, s + 0.001, 0.012), (0.0, 0.0, s * 0.5), col, mats["steel"], bevel=0.001))
-    # Recessed top cylindrical steel slug cap ring + 4 corner hex socket bolts
     attach(add_cylinder(f"{name}_SlugCap", 0.026, 0.002, (0.0, 0.0, s - 0.0004), col, mats["steel"], verts=28))
     for bx, by in ((-0.023, -0.023), (0.023, -0.023), (0.023, 0.023), (-0.023, 0.023)):
         attach(add_cylinder(f"{name}_Bolt_{bx:+.3f}_{by:+.3f}", 0.0022, 0.002, (bx, by, s + 0.0005), col, mats["alu_dark"], verts=6))
-    # Matte AprilTag (38 x 38 mm)
-    attach(add_apriltag(f"AprilTag_{name}_{tag_id:02d}", tag_id, 0.038, (0.0, 0.0, s + 0.0009), col))
+    # Top micro-grapple T-handle matching all specimens
+    add_micro_grapple_thandle(name, s, col, mats, attach, tag_id=tag_id)
     return root
 
 
@@ -1443,11 +1516,11 @@ def main() -> None:
     print("[5/6] Building Target Sled + 340 mm 45-deg V-groove rail + magnets + Hall sensors...")
     target_sled_root, rail_parts = build_target_sled_and_rail(col_target_sled, mats, TARGET_SLED_POS)
 
-    print("[6/6] Building lattice trusses, solar panels & calibration cube...")
-    truss_l = build_truss("Truss_Left", 30, col_specimens, mats, SPECIMEN_POS["truss_left"])
-    truss_r = build_truss("Truss_Right", 31, col_specimens, mats, SPECIMEN_POS["truss_right"])
-    solar_l = build_solar_panel("Solar_Left", 32, col_specimens, mats, SPECIMEN_POS["solar_left"])
-    solar_r = build_solar_panel("Solar_Right", 33, col_specimens, mats, SPECIMEN_POS["solar_right"])
+    print("[6/6] Building lattice trusses, upright solar wings + T-handles & calibration cube...")
+    truss_l = build_truss("Truss_Left", 30, col_specimens, mats, SPECIMEN_POS["truss_left"], yaw_deg=SPECIMEN_YAW_DEG["truss_left"])
+    truss_r = build_truss("Truss_Right", 31, col_specimens, mats, SPECIMEN_POS["truss_right"], yaw_deg=SPECIMEN_YAW_DEG["truss_right"])
+    solar_l = build_solar_panel("Solar_Left", 32, col_specimens, mats, SPECIMEN_POS["solar_left"], yaw_deg=SPECIMEN_YAW_DEG["solar_left"])
+    solar_r = build_solar_panel("Solar_Right", 33, col_specimens, mats, SPECIMEN_POS["solar_right"], yaw_deg=SPECIMEN_YAW_DEG["solar_right"])
     cal_cube = build_cal_cube("Cal_Cube", 34, col_specimens, mats, SPECIMEN_POS["cal_cube"])
 
     cams = setup_studio(col_studio, mats)
@@ -1474,6 +1547,9 @@ def main() -> None:
             "so101_base_link": [ROBOT_SLED_POS.x, round(ROBOT_SLED_POS.y - SO101_PAN_OFFSET_X, 6), round(SO101_BASE_DECK_Z + SO101_BASE_Z_OFFSET, 6)],
             "so101_base_yaw_rad": round(math.pi / 2, 6),
             "specimens": {k: list(v) for k, v in SPECIMEN_POS.items()},
+            "specimen_yaw_deg": SPECIMEN_YAW_DEG,
+            "thandle_stem_sz_m": list(THANDLE_STEM_SZ),
+            "thandle_flange_sz_m": list(THANDLE_FLANGE_SZ),
         },
         "visual_glb": {},
         "collision_stl": {},
@@ -1496,14 +1572,14 @@ def main() -> None:
     manifest["visual_glb"]["target_sled"] = export_glb(gather_hierarchy(target_sled_root), VIS_DIR / "target_sled.glb", shift_to_origin=Matrix.Translation(TARGET_SLED_POS))
     manifest["visual_glb"]["target_sled"]["local_origin"] = "sled center (0,0,0), bottom of air bearings Z=0"
 
-    manifest["visual_glb"]["truss"] = export_glb(gather_hierarchy(truss_l), VIS_DIR / "truss.glb", shift_to_origin=Matrix.Translation(SPECIMEN_POS["truss_left"]))
-    manifest["visual_glb"]["truss"]["local_origin"] = "specimen XY center, bottom foot Z=0"
+    manifest["visual_glb"]["truss"] = export_glb(gather_hierarchy(truss_l), VIS_DIR / "truss.glb", shift_to_origin=truss_l.matrix_world.copy())
+    manifest["visual_glb"]["truss"]["local_origin"] = "specimen XY center, bottom foot Z=0, yaw=0"
 
-    manifest["visual_glb"]["solar_panel"] = export_glb(gather_hierarchy(solar_l), VIS_DIR / "solar_panel.glb", shift_to_origin=Matrix.Translation(SPECIMEN_POS["solar_left"]))
-    manifest["visual_glb"]["solar_panel"]["local_origin"] = "specimen XY center, bottom frame Z=0"
+    manifest["visual_glb"]["solar_panel"] = export_glb(gather_hierarchy(solar_l), VIS_DIR / "solar_panel.glb", shift_to_origin=solar_l.matrix_world.copy())
+    manifest["visual_glb"]["solar_panel"]["local_origin"] = "upright wing XY center, bottom foot Z=0, yaw=0"
 
-    manifest["visual_glb"]["cal_cube"] = export_glb(gather_hierarchy(cal_cube), VIS_DIR / "cal_cube.glb", shift_to_origin=Matrix.Translation(SPECIMEN_POS["cal_cube"]))
-    manifest["visual_glb"]["cal_cube"]["local_origin"] = "cube XY center, bottom face Z=0"
+    manifest["visual_glb"]["cal_cube"] = export_glb(gather_hierarchy(cal_cube), VIS_DIR / "cal_cube.glb", shift_to_origin=cal_cube.matrix_world.copy())
+    manifest["visual_glb"]["cal_cube"]["local_origin"] = "cube XY center, bottom face Z=0, yaw=0"
 
     # Export each real SO-101 link strictly in its local URDF link frame!
     for lname in so101_order:
@@ -1555,17 +1631,33 @@ def main() -> None:
     )
     manifest["collision_stl"]["truss"] = make_collision_box_stl(
         "Col_Truss",
-        [((0.120, 0.120, 0.140), (0.0, 0.0, 0.070))],
+        [
+            ((0.120, 0.120, 0.140), (0.0, 0.0, 0.070)),
+            ((0.032, 0.032, 0.004), (0.0, 0.0, 0.142)),
+            ((0.016, 0.016, 0.036), (0.0, 0.0, 0.162)),
+            ((0.034, 0.034, 0.006), (0.0, 0.0, 0.183)),
+        ],
         COL_DIR / "truss.stl",
     )
     manifest["collision_stl"]["solar_panel"] = make_collision_box_stl(
         "Col_SolarPanel",
-        [((0.250, 0.120, 0.008), (0.0, 0.0, 0.004))],
+        [
+            ((0.024, 0.064, 0.008), (0.0, 0.0, 0.004)),
+            ((0.008, 0.120, 0.242), (0.0, 0.0, 0.129)),
+            ((0.032, 0.032, 0.004), (0.0, 0.0, 0.252)),
+            ((0.016, 0.016, 0.036), (0.0, 0.0, 0.272)),
+            ((0.034, 0.034, 0.006), (0.0, 0.0, 0.293)),
+        ],
         COL_DIR / "solar_panel.stl",
     )
     manifest["collision_stl"]["cal_cube"] = make_collision_box_stl(
         "Col_CalCube",
-        [((0.060, 0.060, 0.060), (0.0, 0.0, 0.030))],
+        [
+            ((0.060, 0.060, 0.060), (0.0, 0.0, 0.030)),
+            ((0.032, 0.032, 0.004), (0.0, 0.0, 0.062)),
+            ((0.016, 0.016, 0.036), (0.0, 0.0, 0.082)),
+            ((0.034, 0.034, 0.006), (0.0, 0.0, 0.103)),
+        ],
         COL_DIR / "cal_cube.stl",
     )
 

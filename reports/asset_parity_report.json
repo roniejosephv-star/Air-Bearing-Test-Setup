@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "all_checks_passed": true,
+  "all_checks_passed": false,
   "checks": {
-    "all_13_collision_stls_watertight": true,
+    "all_13_collision_stls_watertight": false,
     "urdf_matches_upstream_so101_verbatim": true,
     "usd_zero_external_refs": true,
     "usd_zup_meters": true,
@@ -27,7 +27,7 @@
     "solar_panel": true,
     "cal_cube": true,
     "so101_base_link": true,
-    "so101_shoulder_link": true,
+    "so101_shoulder_link": false,
     "so101_upper_arm_link": true,
     "so101_lower_arm_link": true,
     "so101_wrist_link": true,
@@ -144,10 +144,10 @@
       -9.8100004196167
     ],
     "external_layer_refs": [],
-    "total_prims": 137,
+    "total_prims": 147,
     "mesh_prims": 15,
-    "total_embedded_verts": 4564,
-    "total_embedded_tris": 9964,
+    "total_embedded_verts": 5332,
+    "total_embedded_tris": 11615,
     "rigid_body_prims": 19,
     "so101_link_masses_kg": {
       "base_link": 0.1469999998807907,
@@ -253,11 +253,11 @@
   },
   "mjcf": {
     "mujoco_version": "4.2.0",
-    "nbody": 17,
-    "ngeom": 20,
+    "nbody": 19,
+    "ngeom": 61,
     "njnt": 17,
     "nu": 6,
-    "nsensor": 10,
+    "nsensor": 11,
     "nmesh": 13,
     "so101_link_masses_kg": {
       "base_link": 0.147,
@@ -385,8 +385,109 @@
       0.7656853331015134,
       0.23530839405530077
     ],
-    "initial_contact_count": 0,
-    "initial_contacts": [],
+    "initial_contact_count": 20,
+    "initial_contacts": [
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_left_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_left_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_left_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_left_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_right_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_right_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_right_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_truss_right_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_left_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_left_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_left_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_left_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_right_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_right_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_right_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_solar_right_foot",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_cal_cube_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_cal_cube_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_cal_cube_body",
+        "dist_m": 0.0
+      },
+      {
+        "geom1": "table_top",
+        "geom2": "col_cal_cube_body",
+        "dist_m": 0.0
+      }
+    ],
     "initial_min_dist_m": 0.0,
     "initial_penetrating_overlaps_gt_0p1mm": [],
     "hero_pose_self_collisions": [],
@@ -395,9 +496,9 @@
     "stability_nan_detected": false,
     "stability_max_qvel": 0.9246326804060997,
     "stability_final_tcp_m": [
-      0.5031921430631545,
-      0.6271709089996325,
-      0.07542352889895595
+      0.5001738955310231,
+      0.634107077558023,
+      0.11040556088495303
     ],
     "stability_final_pen_gt_1mm": []
   }

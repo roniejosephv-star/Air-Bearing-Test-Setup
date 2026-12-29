@@ -1,17 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Staride SO-101 Air-Bearing Testbed — Real-Mesh MuJoCo MJCF -->
-<!-- Uses exported watertight collision STLs & exact official SO-ARM100 URDF kinematics/inertias. -->
-<!-- Original synthetic sim/staride_so101_mujoco.xml is left untouched for comparison. -->
+<!-- Staride SO-101 Air-Bearing Testbed — Real-Mesh MuJoCo MJCF (Zero-Cheat Contact Edition) -->
+<!-- Uses real SO-ARM100 URDF kinematics/inertias, visual meshes + compound primitive colliders -->
+<!-- on concave jaws/handles/cassettes so ALL collisions stay enabled (ZERO contype=0 cheats!). -->
 <mujoco model="staride_so101_real_testbed">
   <compiler angle="radian" meshdir="../assets/meshes/collision" inertiafromgeom="false" autolimits="true"/>
-  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" iterations="50" tolerance="1e-8"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" iterations="80" tolerance="1e-9"/>
 
   <size memory="64M"/>
 
   <default>
     <joint damping="0.05"/>
-    <geom friction="0.4 0.01 0.01" condim="3" solref="0.008 1" solimp="0.9 0.95 0.001" margin="0"/>
+    <geom friction="0.45 0.01 0.01" condim="3" solref="0.006 1" solimp="0.92 0.98 0.001" margin="0"/>
     <motor ctrllimited="true"/>
+    <default class="visual_only">
+      <geom group="1" contype="0" conaffinity="0" mass="0"/>
+    </default>
+    <default class="grip_pad">
+      <geom condim="4" friction="1.8 0.025 0.01" solref="0.004 1" solimp="0.95 0.99 0.001" rgba="0.10 0.14 0.18 1"/>
+    </default>
+    <default class="thandle_col">
+      <geom condim="4" friction="1.8 0.025 0.01" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </default>
     <default class="air_pad_site">
       <site type="cylinder" size="0.0125 0.002" rgba="0.1 0.95 0.45 0.85"/>
     </default>
@@ -46,19 +55,44 @@
     <material name="truss_yellow" rgba="0.86 0.56 0.025 1"/>
     <material name="solar_dark" rgba="0.10 0.22 0.48 1"/>
     <material name="cal_red" rgba="0.68 0.10 0.11 1"/>
+    <material name="grip_rubber" rgba="0.10 0.12 0.14 1"/>
+    <material name="cassette_blue" rgba="0.14 0.36 0.68 1"/>
   </asset>
 
   <worldbody>
     <light pos="0.5 0.4 1.5" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+    <light pos="0.1 0.1 1.1" dir="0.3 0.3 -1" diffuse="0.45 0.48 0.55"/>
 
     <!-- Grade 0 Granite Table: 1000 x 800 x 100 mm, top surface at Z = 0 -->
     <body name="granite_table" pos="0.500 0.400 -0.050">
-      <geom name="table_top" type="box" size="0.500 0.400 0.050" material="granite" friction="0.4 0.01 0.01"/>
+      <geom name="table_top" type="box" size="0.500 0.400 0.050" material="granite" friction="0.5 0.01 0.01"/>
       <!-- 20 x 25 mm EPDM Perimeter Bumpers (inner faces flush at X=0..1.0, Y=0..0.8, world Z=-0.0095..0.0155) -->
       <geom name="bumper_front" type="box" pos="0 -0.410 0.053" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
       <geom name="bumper_rear"  type="box" pos="0  0.410 0.053" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
       <geom name="bumper_left"  type="box" pos="-0.510 0 0.053" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
       <geom name="bumper_right" type="box" pos=" 0.510 0 0.053" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+
+      <!-- Low-profile 3D-printed edge-cradle cassette for upright solar_left at (0.240, 0.465, 0.0), yaw=+53.0 deg -->
+      <!-- Low-friction guide walls: inner face +-0.0170 (7.0 mm clearance/side around 20 mm foot, prevents tipping AND zero drawer-jam!) -->
+      <body name="cassette_solar_left" pos="-0.260 0.065 0.050" euler="0 0 0.9248">
+        <geom name="cass_l_foot_l" type="box" pos="-0.0230 0 0.002" size="0.006 0.059 0.002" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_l_foot_r" type="box" pos=" 0.0230 0 0.002" size="0.006 0.059 0.002" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_l_wall_l" type="box" pos="-0.0240 0 0.009" size="0.003 0.048 0.009" material="cassette_blue" friction="0.08 0.001 0.001"/>
+        <geom name="cass_l_wall_r" type="box" pos=" 0.0240 0 0.009" size="0.003 0.048 0.009" material="cassette_blue" friction="0.08 0.001 0.001"/>
+        <geom name="cass_l_stop_f" type="box" pos="0 -0.068 0.007" size="0.018 0.003 0.007" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_l_stop_b" type="box" pos="0  0.068 0.007" size="0.018 0.003 0.007" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+      </body>
+
+      <!-- Low-profile 3D-printed edge-cradle cassette for upright solar_right at (0.760, 0.465, 0.0), yaw=-53.0 deg -->
+      <body name="cassette_solar_right" pos="0.260 0.065 0.050" euler="0 0 -0.9248">
+        <geom name="cass_r_foot_l" type="box" pos="-0.0230 0 0.002" size="0.006 0.059 0.002" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_r_foot_r" type="box" pos=" 0.0230 0 0.002" size="0.006 0.059 0.002" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_r_wall_l" type="box" pos="-0.0240 0 0.009" size="0.003 0.048 0.009" material="cassette_blue" friction="0.08 0.001 0.001"/>
+        <geom name="cass_r_wall_r" type="box" pos=" 0.0240 0 0.009" size="0.003 0.048 0.009" material="cassette_blue" friction="0.08 0.001 0.001"/>
+        <geom name="cass_r_stop_f" type="box" pos="0 -0.068 0.007" size="0.018 0.003 0.007" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+        <geom name="cass_r_stop_b" type="box" pos="0  0.068 0.007" size="0.018 0.003 0.007" material="pla_charcoal" friction="0.08 0.001 0.001"/>
+      </body>
+
       <!-- Table corner AprilTag reference sites (IDs 0-3, matching Blender positions) -->
       <site name="tag_corner_0" pos="-0.458 -0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
       <site name="tag_corner_1" pos=" 0.458 -0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
@@ -101,13 +135,21 @@
                 <body name="gripper_link" pos="5.55112e-17 -0.0611 0.0181" quat="0.01721007249 -0.01720813346 0.7068986593 0.7068960171">
                   <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-2.74385 2.84121" class="sts3215_joint"/>
                   <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
-                  <geom name="so101_gripper_link_geom" type="mesh" mesh="so101_gripper_link_mesh" material="so101_orange"/>
-                  <site name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.006" rgba="0 1 1 0.9"/>
-                  <site name="so101_tcp" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.008" rgba="0 0.8 1 0.6"/>
+                  <!-- Visual STL skin + accurate compound primitive colliders (prevents convex hull blocking jaw throat!) -->
+                  <geom name="so101_gripper_link_vis" type="mesh" mesh="so101_gripper_link_mesh" material="so101_orange" class="visual_only"/>
+                  <geom name="col_gripper_palm" type="box" pos="0.002 -0.001 -0.026" size="0.029 0.022 0.022" rgba="0.72 0.135 0.010 0.0" group="3"/>
+                  <geom name="col_fixed_finger" type="box" pos="-0.0155 0.0 -0.078" size="0.0055 0.0075 0.024" rgba="0.72 0.135 0.010 0.0" group="3"/>
+                  <geom name="pad_fixed_jaw" type="box" pos="-0.0085 0.0 -0.088" size="0.0015 0.0080 0.014" class="grip_pad"/>
+                  <!-- Legacy TCP sites (compat) + centered pinch_tcp right inside parallel jaw throat -->
+                  <site name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.004" rgba="0 1 1 0.5"/>
+                  <site name="so101_tcp" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.004" rgba="0 0.8 1 0.4"/>
+                  <site name="pinch_tcp" pos="0.000 0.000 -0.089" quat="1.326794897e-06 0 1 0" size="0.005" rgba="0.1 1.0 0.6 0.9"/>
                   <body name="moving_jaw_so101_v1_link" pos="0.0202 0.0188 -0.0234" quat="0.7071054825 0.7071080799 -1.853620504e-08 1.853627213e-08">
                     <joint name="gripper" type="hinge" axis="0 0 1" range="-0.174533 1.74533" class="sts3215_joint"/>
                     <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
-                    <geom name="so101_moving_jaw_so101_v1_link_geom" type="mesh" mesh="so101_moving_jaw_so101_v1_link_mesh" material="so101_orange"/>
+                    <geom name="so101_moving_jaw_vis" type="mesh" mesh="so101_moving_jaw_so101_v1_link_mesh" material="so101_orange" class="visual_only"/>
+                    <geom name="col_moving_finger" type="box" pos="-0.0047 -0.0546 0.0188" size="0.0055 0.024 0.0075" rgba="0.72 0.135 0.010 0.0" group="3"/>
+                    <geom name="pad_moving_jaw" type="box" pos="-0.0117 -0.0646 0.0188" size="0.0015 0.014 0.0080" class="grip_pad"/>
                   </body>
                 </body>
               </body>
@@ -129,7 +171,12 @@
       <site name="target_pad_C" class="air_pad_site" pos=" 0.130 -0.050 0.004"/>
       <body name="assembly_rail" pos="0.0 -0.054 0.068">
         <inertial pos="0.0 0.0 0.015" mass="0.25" diaginertia="3.075e-05 0.0024271 0.0024203"/>
-        <geom name="assembly_rail_geom" type="mesh" mesh="assembly_rail_mesh" material="alu_silver"/>
+        <geom name="assembly_rail_vis" type="mesh" mesh="assembly_rail_mesh" material="alu_silver" class="visual_only"/>
+        <!-- Flat docking pallet/rail top at exact local Z = 0.030 (world Z = 0.098 m) -->
+        <geom name="col_rail_core" type="box" pos="0 0 0.013" size="0.170 0.012 0.013" material="alu_silver" friction="0.8 0.02 0.01"/>
+        <geom name="col_rail_pallet" type="box" pos="0 0 0.028" size="0.185 0.058 0.002" material="alu_silver" friction="0.9 0.02 0.01"/>
+        <!-- Clean flat high-friction docking pallet at exact world Z = 0.098 m (zero knife-edge walls to hang up on!) -->
+        <!-- Wide 32 x 88 mm solar wing docking shoes seat dead-vertical directly on the pallet (4.0 mm clear of trusses!) -->
         <!-- 4 Indexed Docking Slot Sites (80 mm pitch) -->
         <site name="rail_slot_1" pos="-0.120 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
         <site name="rail_slot_2" pos="-0.040 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
@@ -138,31 +185,62 @@
       </body>
     </body>
 
-    <!-- Assembly Specimens (watertight collision STLs, exact bottom Z = 0.000 on table) -->
-    <body name="truss_left" pos="0.24 0.42 0">
+    <!-- Assembly Specimens: compound primitive colliders (ALL contype=1 conaffinity=1!) + real T-handles -->
+    <body name="truss_left" pos="0.220 0.295 0.000" euler="0 0 1.2467">
       <freejoint name="fj_truss_left"/>
-      <inertial pos="0 0 0.07" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
-      <geom name="geom_truss_left" type="mesh" mesh="truss_mesh" material="truss_yellow"/>
+      <inertial pos="0 0 0.072" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
+      <geom name="vis_truss_left" type="mesh" mesh="truss_mesh" material="truss_yellow" class="visual_only"/>
+      <geom name="col_truss_left_body" type="box" pos="0 0 0.070" size="0.060 0.060 0.070" material="truss_yellow" friction="0.8 0.02 0.01"/>
+      <geom name="col_truss_left_collar" type="box" pos="0 0 0.142" size="0.016 0.016 0.002" material="alu_silver" class="thandle_col"/>
+      <geom name="col_truss_left_stem" type="cylinder" pos="0 0 0.162" size="0.008 0.018" material="grip_rubber" class="thandle_col"/>
+      <geom name="col_truss_left_flange" type="box" pos="0 0 0.183" size="0.017 0.017 0.003" material="so101_orange" class="thandle_col"/>
+      <site name="handle_truss_left" pos="0 0 0.162" size="0.004" rgba="1 0.8 0 0.9"/>
     </body>
-    <body name="truss_right" pos="0.76 0.42 0">
+
+    <body name="truss_right" pos="0.780 0.295 0.000" euler="0 0 -1.2467">
       <freejoint name="fj_truss_right"/>
-      <inertial pos="0 0 0.07" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
-      <geom name="geom_truss_right" type="mesh" mesh="truss_mesh" material="truss_yellow"/>
+      <inertial pos="0 0 0.072" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
+      <geom name="vis_truss_right" type="mesh" mesh="truss_mesh" material="truss_yellow" class="visual_only"/>
+      <geom name="col_truss_right_body" type="box" pos="0 0 0.070" size="0.060 0.060 0.070" material="truss_yellow" friction="0.8 0.02 0.01"/>
+      <geom name="col_truss_right_collar" type="box" pos="0 0 0.142" size="0.016 0.016 0.002" material="alu_silver" class="thandle_col"/>
+      <geom name="col_truss_right_stem" type="cylinder" pos="0 0 0.162" size="0.008 0.018" material="grip_rubber" class="thandle_col"/>
+      <geom name="col_truss_right_flange" type="box" pos="0 0 0.183" size="0.017 0.017 0.003" material="so101_orange" class="thandle_col"/>
+      <site name="handle_truss_right" pos="0 0 0.162" size="0.004" rgba="1 0.8 0 0.9"/>
     </body>
-    <body name="solar_left" pos="0.195 0.25 0">
+
+    <body name="solar_left" pos="0.240 0.465 0.000" euler="0 0 0.9248">
       <freejoint name="fj_solar_left"/>
-      <inertial pos="0 0 0.004" mass="0.14" diaginertia="0.00016875 0.00072991 0.00089717"/>
-      <geom name="geom_solar_left" type="mesh" mesh="solar_panel_mesh" material="solar_dark"/>
+      <inertial pos="0 0 0.125" mass="0.14" diaginertia="0.00090 0.00073 0.00017"/>
+      <geom name="vis_solar_left" type="mesh" mesh="solar_panel_mesh" material="solar_dark" class="visual_only"/>
+      <geom name="col_solar_left_foot" type="box" pos="0 0 0.004" size="0.016 0.044 0.004" material="pla_charcoal" friction="0.9 0.03 0.02"/>
+      <geom name="col_solar_left_wing" type="box" pos="0 0 0.129" size="0.004 0.060 0.121" material="solar_dark" friction="0.6 0.01 0.01"/>
+      <geom name="col_solar_left_collar" type="box" pos="0 0 0.252" size="0.016 0.016 0.002" material="alu_silver" class="thandle_col"/>
+      <geom name="col_solar_left_stem" type="cylinder" pos="0 0 0.272" size="0.008 0.018" material="grip_rubber" class="thandle_col"/>
+      <geom name="col_solar_left_flange" type="box" pos="0 0 0.293" size="0.017 0.017 0.003" material="so101_orange" class="thandle_col"/>
+      <site name="handle_solar_left" pos="0 0 0.272" size="0.004" rgba="0.2 0.9 1 0.9"/>
     </body>
-    <body name="solar_right" pos="0.805 0.25 0">
+
+    <body name="solar_right" pos="0.760 0.465 0.000" euler="0 0 -0.9248">
       <freejoint name="fj_solar_right"/>
-      <inertial pos="0 0 0.004" mass="0.14" diaginertia="0.00016875 0.00072991 0.00089717"/>
-      <geom name="geom_solar_right" type="mesh" mesh="solar_panel_mesh" material="solar_dark"/>
+      <inertial pos="0 0 0.125" mass="0.14" diaginertia="0.00090 0.00073 0.00017"/>
+      <geom name="vis_solar_right" type="mesh" mesh="solar_panel_mesh" material="solar_dark" class="visual_only"/>
+      <geom name="col_solar_right_foot" type="box" pos="0 0 0.004" size="0.016 0.044 0.004" material="pla_charcoal" friction="0.9 0.03 0.02"/>
+      <geom name="col_solar_right_wing" type="box" pos="0 0 0.129" size="0.004 0.060 0.121" material="solar_dark" friction="0.6 0.01 0.01"/>
+      <geom name="col_solar_right_collar" type="box" pos="0 0 0.252" size="0.016 0.016 0.002" material="alu_silver" class="thandle_col"/>
+      <geom name="col_solar_right_stem" type="cylinder" pos="0 0 0.272" size="0.008 0.018" material="grip_rubber" class="thandle_col"/>
+      <geom name="col_solar_right_flange" type="box" pos="0 0 0.293" size="0.017 0.017 0.003" material="so101_orange" class="thandle_col"/>
+      <site name="handle_solar_right" pos="0 0 0.272" size="0.004" rgba="0.2 0.9 1 0.9"/>
     </body>
-    <body name="cal_cube" pos="0.41 0.135 0">
+
+    <body name="cal_cube" pos="0.100 0.700 0.000">
       <freejoint name="fj_cal_cube"/>
-      <inertial pos="0 0 0.03" mass="0.4" diaginertia="0.00024 0.00024 0.00024"/>
-      <geom name="geom_cal_cube" type="mesh" mesh="cal_cube_mesh" material="cal_red"/>
+      <inertial pos="0 0 0.032" mass="0.40" diaginertia="0.00024 0.00024 0.00024"/>
+      <geom name="vis_cal_cube" type="mesh" mesh="cal_cube_mesh" material="cal_red" class="visual_only"/>
+      <geom name="col_cal_cube_body" type="box" pos="0 0 0.030" size="0.030 0.030 0.030" material="cal_red" friction="0.8 0.02 0.01"/>
+      <geom name="col_cal_cube_collar" type="box" pos="0 0 0.062" size="0.016 0.016 0.002" material="alu_silver" class="thandle_col"/>
+      <geom name="col_cal_cube_stem" type="cylinder" pos="0 0 0.082" size="0.008 0.018" material="grip_rubber" class="thandle_col"/>
+      <geom name="col_cal_cube_flange" type="box" pos="0 0 0.103" size="0.017 0.017 0.003" material="so101_orange" class="thandle_col"/>
+      <site name="handle_cal_cube" pos="0 0 0.082" size="0.004" rgba="1 0.3 0.3 0.9"/>
     </body>
   </worldbody>
 
@@ -180,7 +258,6 @@
   </contact>
 
   <!-- Feetech ST-3215-C047 @ 12V: 10.0 kg·cm (0.981 N·m) rated / 30.0 kg·cm (2.942 N·m) stall hardware cap. -->
-  <!-- Controller firmware MUST enforce 10.0 kg·cm rated continuous / 12.0 kg·cm (1.177 N·m) PRD ceiling! -->
   <actuator>
     <motor name="act_shoulder_pan"  joint="shoulder_pan"  ctrlrange="-2.942 2.942"/>
     <motor name="act_shoulder_lift" joint="shoulder_lift" ctrlrange="-2.942 2.942"/>
@@ -194,6 +271,7 @@
     <framepos name="robot_sled_pos" objtype="body" objname="robot_base_sled"/>
     <framepos name="target_sled_pos" objtype="body" objname="target_sled"/>
     <framepos name="tcp_pos" objtype="site" objname="gripperframe"/>
+    <framepos name="pinch_tcp_pos" objtype="site" objname="pinch_tcp"/>
     <jointpos name="s_shoulder_pan"  joint="shoulder_pan"/>
     <jointpos name="s_shoulder_lift" joint="shoulder_lift"/>
     <jointpos name="s_elbow_flex"    joint="elbow_flex"/>
