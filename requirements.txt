@@ -1,0 +1,9 @@
+mujoco>=3.1.0
+numpy>=1.26.0
+scipy>=1.11.0
+pandas>=2.1.0
+opencv-python>=4.9.0
+# Optional for live hardware & LeRobot dataset recording:
+# pupil-apriltags>=1.0.4
+# pyserial>=3.5
+# lerobot

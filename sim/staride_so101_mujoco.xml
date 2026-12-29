@@ -1,0 +1,116 @@
+<mujoco model="staride_so101_air_bearing_testbed">
+  <compiler angle="radian" inertiafromgeom="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="RK4"/>
+
+  <default>
+    <joint damping="0.05"/>
+    <geom friction="0.00001 0.00001 0.00001" condim="3"/>
+    <motor ctrllimited="true"/>
+  </default>
+
+  <asset>
+    <material name="granite" rgba="0.16 0.18 0.21 1"/>
+    <material name="aluminum" rgba="0.72 0.76 0.80 1"/>
+    <material name="so101_body" rgba="0.92 0.45 0.12 1"/>
+    <material name="target_blue" rgba="0.18 0.52 0.85 1"/>
+    <material name="truss_yellow" rgba="0.95 0.78 0.18 1"/>
+    <material name="solar_dark" rgba="0.10 0.22 0.48 1"/>
+    <material name="cal_red" rgba="0.88 0.22 0.22 1"/>
+    <material name="bumper" rgba="0.08 0.08 0.09 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 0.4 1.5" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+
+    <!-- Planar Guide Surface: 1000 mm (X) x 800 mm (Y), top surface at Z = 0 -->
+    <body name="granite_table" pos="0.500 0.400 -0.050">
+      <geom name="table_top" type="box" size="0.500 0.400 0.050" material="granite"/>
+      <!-- 20 mm EPDM Perimeter Bumpers -->
+      <geom name="bumper_front" type="box" pos="0 -0.410 0.0625" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_rear"  type="box" pos="0  0.410 0.0625" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_left"  type="box" pos="-0.510 0 0.0625" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_right" type="box" pos=" 0.510 0 0.0625" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+    </body>
+
+    <!-- Floating Robot Base Sled: 300 x 220 x 120 mm, pivot at (0.500, 0.325) -->
+    <body name="robot_base_sled" pos="0.500 0.325 0.060">
+      <joint name="robot_sled_x" type="slide" axis="1 0 0" damping="0.002"/>
+      <joint name="robot_sled_y" type="slide" axis="0 1 0" damping="0.002"/>
+      <joint name="robot_sled_yaw" type="hinge" axis="0 0 1" damping="0.001"/>
+      <geom name="robot_sled_chassis" type="box" size="0.150 0.110 0.055" mass="4.0" material="aluminum"/>
+
+      <!-- Air-Bearing Pad Reference Sites (R_tripod = 125 mm) -->
+      <site name="robot_pad_A" pos="0.000 0.125 -0.058" size="0.0125" rgba="0 1 0 0.7"/>
+      <site name="robot_pad_B" pos="-0.10825 -0.0625 -0.058" size="0.0125" rgba="0 1 0 0.7"/>
+      <site name="robot_pad_C" pos="0.10825 -0.0625 -0.058" size="0.0125" rgba="0 1 0 0.7"/>
+
+      <!-- LeRobot SO-101 6-DOF Manipulator -->
+      <body name="so101_base" pos="0 0 0.060">
+        <joint name="j1_base_yaw" type="hinge" axis="0 0 1" range="-2.6 2.6" damping="0.2"/>
+        <geom name="so101_turret" type="cylinder" size="0.032 0.0325" pos="0 0 0.0325" mass="0.09" material="so101_body"/>
+
+        <body name="so101_upper_arm" pos="0 0 0.065">
+          <joint name="j2_shoulder_pitch" type="hinge" axis="1 0 0" range="-1.8 1.8" damping="0.25"/>
+          <geom name="link1_geom" type="capsule" fromto="0 0 0 0 0 0.145" size="0.018" mass="0.12" material="so101_body"/>
+
+          <body name="so101_forearm" pos="0 0 0.145">
+            <joint name="j3_elbow_pitch" type="hinge" axis="1 0 0" range="-2.2 2.2" damping="0.2"/>
+            <geom name="link2_geom" type="capsule" fromto="0 0 0 0 0 0.145" size="0.015" mass="0.09" material="so101_body"/>
+
+            <body name="so101_wrist" pos="0 0 0.145">
+              <joint name="j4_wrist_pitch" type="hinge" axis="1 0 0" range="-2.0 2.0" damping="0.15"/>
+              <joint name="j5_wrist_roll" type="hinge" axis="0 0 1" range="-3.14 3.14" damping="0.1"/>
+              <geom name="wrist_geom" type="capsule" fromto="0 0 0 0 0 0.080" size="0.012" mass="0.05" material="aluminum"/>
+              <site name="so101_tcp" pos="0 0 0.080" size="0.008" rgba="0 1 1 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Floating Target Sled: 340 x 140 mm + 340 mm Assembly Rail -->
+    <body name="target_sled" pos="0.500 0.640 0.040">
+      <joint name="target_sled_x" type="slide" axis="1 0 0" damping="0.002"/>
+      <joint name="target_sled_y" type="slide" axis="0 1 0" damping="0.002"/>
+      <joint name="target_sled_yaw" type="hinge" axis="0 0 1" damping="0.001"/>
+      <geom name="target_sled_chassis" type="box" size="0.170 0.070 0.035" mass="2.5" material="target_blue"/>
+      <geom name="assembly_rail" type="box" pos="0 -0.082 0.005" size="0.170 0.012 0.015" mass="0.25" material="aluminum"/>
+      <!-- 4 Indexed Docking Slot Sites (80 mm pitch) -->
+      <site name="rail_slot_1" pos="-0.120 -0.095 0.020" size="0.008" rgba="0 1 0.5 1"/>
+      <site name="rail_slot_2" pos="-0.040 -0.095 0.020" size="0.008" rgba="0 1 0.5 1"/>
+      <site name="rail_slot_3" pos=" 0.040 -0.095 0.020" size="0.008" rgba="0 1 0.5 1"/>
+      <site name="rail_slot_4" pos=" 0.120 -0.095 0.020" size="0.008" rgba="0 1 0.5 1"/>
+    </body>
+
+    <!-- Assembly Specimens -->
+    <body name="truss_left" pos="0.260 0.420 0.070">
+      <freejoint/>
+      <geom type="box" size="0.060 0.060 0.070" mass="0.12" material="truss_yellow" friction="0.4 0.01 0.01"/>
+    </body>
+    <body name="truss_right" pos="0.740 0.420 0.070">
+      <freejoint/>
+      <geom type="box" size="0.060 0.060 0.070" mass="0.12" material="truss_yellow" friction="0.4 0.01 0.01"/>
+    </body>
+    <body name="solar_left" pos="0.200 0.260 0.004">
+      <freejoint/>
+      <geom type="box" size="0.125 0.060 0.004" mass="0.14" material="solar_dark" friction="0.4 0.01 0.01"/>
+    </body>
+    <body name="solar_right" pos="0.800 0.260 0.004">
+      <freejoint/>
+      <geom type="box" size="0.125 0.060 0.004" mass="0.14" material="solar_dark" friction="0.4 0.01 0.01"/>
+    </body>
+    <body name="cal_cube" pos="0.320 0.200 0.030">
+      <freejoint/>
+      <geom type="box" size="0.030 0.030 0.030" mass="0.40" material="cal_red" friction="0.4 0.01 0.01"/>
+    </body>
+  </worldbody>
+
+  <!-- STS3215 Servo Torque Limits: 1.47 N·m continuous (~15 kg·cm), 2.94 N·m stall (~30 kg·cm) -->
+  <actuator>
+    <motor name="act_j1" joint="j1_base_yaw"       ctrlrange="-1.47 1.47"/>
+    <motor name="act_j2" joint="j2_shoulder_pitch" ctrlrange="-1.47 1.47"/>
+    <motor name="act_j3" joint="j3_elbow_pitch"    ctrlrange="-1.47 1.47"/>
+    <motor name="act_j4" joint="j4_wrist_pitch"    ctrlrange="-1.47 1.47"/>
+    <motor name="act_j5" joint="j5_wrist_roll"     ctrlrange="-1.47 1.47"/>
+  </actuator>
+</mujoco>

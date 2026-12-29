@@ -1,0 +1,24 @@
+{
+  "document_id": "STR-SO101-PRD-SPEC-001",
+  "tc02_tipping_stress_400g": {
+    "min_pad_normal_force_n": 3.89,
+    "threshold_n": 1.5,
+    "overturning_moment_nm": 2.182,
+    "passed": true
+  },
+  "sts3215_shoulder_torque_300g": {
+    "shoulder_torque_kg_cm": 16.39,
+    "continuous_limit_kg_cm": 15.0,
+    "firmware_ceiling_kg_cm": 12.0,
+    "passed_continuous": false,
+    "within_80pct_ceiling": false
+  },
+  "mujoco_recoil_check": {
+    "mujoco_installed": false,
+    "note": "Install `mujoco` via pip to run full 3D physics rollouts."
+  },
+  "bom_recommendations": [
+    "TORQUE FAIL: Reduce specimen mass in BOM-07 or upgrade shoulder actuator in BOM-06."
+  ],
+  "overall_status": "ACTION_REQUIRED"
+}

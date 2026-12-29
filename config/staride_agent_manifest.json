@@ -1,0 +1,268 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "STR-SO101-PRD-SPEC-001",
+  "project_name": "Staride Air-Bearing Assembly Test Jig (SO-101)",
+  "units": {
+    "length": "mm",
+    "mass": "kg",
+    "force": "N",
+    "torque": "kg_cm",
+    "pressure": "bar",
+    "angle": "deg",
+    "frequency": "Hz"
+  },
+  "table": {
+    "width_mm": 1000.0,
+    "depth_mm": 800.0,
+    "surface_option": "granite_grade_0",
+    "thickness_mm": 100.0,
+    "surface_finish_rq_um_max": 0.4,
+    "local_flatness_mm_per_100mm_max": 0.005,
+    "overall_flatness_mm_max": 0.015,
+    "leveling_precision_mm_per_m": 0.02,
+    "bumper_thickness_mm": 20.0,
+    "geofence_margin_mm": 50.0,
+    "air_bearing_friction_coeff": 1e-05
+  },
+  "robot_base_sled": {
+    "width_mm": 300.0,
+    "depth_mm": 220.0,
+    "height_mm": 120.0,
+    "plate_thickness_mm": 8.0,
+    "material": "6061-T6",
+    "nominal_mass_kg": 4.0,
+    "min_mass_kg": 3.0,
+    "max_cog_height_mm": 55.0,
+    "home_pivot_x_mm": 500.0,
+    "home_pivot_y_mm": 325.0,
+    "air_pads": {
+      "count": 3,
+      "diameter_mm": 25.0,
+      "tripod_radius_mm": 125.0,
+      "operating_pressure_bar": 4.5,
+      "min_safe_pressure_bar": 3.5,
+      "min_safe_normal_force_n": 1.5,
+      "type": "porous_carbon_flat"
+    },
+    "pneumatic_mode": "untethered_hpa",
+    "hpa_tank_liters": 0.35,
+    "hpa_tank_pressure_bar": 300.0,
+    "min_untethered_runtime_min": 15.0
+  },
+  "target_sled": {
+    "width_mm": 340.0,
+    "depth_mm": 140.0,
+    "nominal_mass_kg": 2.5,
+    "max_ballast_mass_kg": 5.0,
+    "home_center_x_mm": 500.0,
+    "home_center_y_mm": 640.0,
+    "air_pads": {
+      "count": 3,
+      "diameter_mm": 25.0,
+      "operating_pressure_bar": 4.5
+    },
+    "assembly_rail": {
+      "length_mm": 340.0,
+      "slot_count": 4,
+      "slot_pitch_mm": 80.0,
+      "v_groove_chamfer_deg": 45.0,
+      "magnet_capture_force_n": [
+        3.0,
+        5.0
+      ],
+      "hall_effect_sensors": 4
+    }
+  },
+  "so101_manipulator": {
+    "dof": 6,
+    "servo_model": "Feetech STS3215",
+    "voltage_v": 12.0,
+    "stall_torque_kg_cm": 30.0,
+    "continuous_torque_kg_cm": 15.0,
+    "firmware_torque_ceiling_kg_cm": 12.0,
+    "max_temp_c": 65.0,
+    "kinematics_mm": {
+      "base_to_shoulder": 65.0,
+      "L1_upper_arm": 145.0,
+      "L2_forearm": 145.0,
+      "wrist_to_tcp": 80.0,
+      "dexterous_reach_min": 180.0,
+      "dexterous_reach_max": 380.0
+    },
+    "arm_moving_mass_kg": 0.35
+  },
+  "specimens": [
+    {
+      "id": "truss_left",
+      "type": "truss",
+      "dims_mm": [
+        120,
+        120,
+        140
+      ],
+      "mass_kg": 0.12,
+      "apriltag_id": 30,
+      "nominal_xy_mm": [
+        260,
+        420
+      ]
+    },
+    {
+      "id": "truss_right",
+      "type": "truss",
+      "dims_mm": [
+        120,
+        120,
+        140
+      ],
+      "mass_kg": 0.12,
+      "apriltag_id": 31,
+      "nominal_xy_mm": [
+        740,
+        420
+      ]
+    },
+    {
+      "id": "solar_left",
+      "type": "solar_panel",
+      "dims_mm": [
+        250,
+        120,
+        8
+      ],
+      "mass_kg": 0.14,
+      "apriltag_id": 32,
+      "nominal_xy_mm": [
+        200,
+        260
+      ]
+    },
+    {
+      "id": "solar_right",
+      "type": "solar_panel",
+      "dims_mm": [
+        250,
+        120,
+        8
+      ],
+      "mass_kg": 0.14,
+      "apriltag_id": 33,
+      "nominal_xy_mm": [
+        800,
+        260
+      ]
+    },
+    {
+      "id": "cal_cube",
+      "type": "calibration_cube",
+      "dims_mm": [
+        60,
+        60,
+        60
+      ],
+      "mass_kg": 0.4,
+      "mass_range_kg": [
+        0.1,
+        0.4
+      ],
+      "apriltag_id": 34,
+      "nominal_xy_mm": [
+        320,
+        200
+      ]
+    }
+  ],
+  "metrology": {
+    "gantry_profile": "4040_aluminum_decoupled",
+    "camera_height_mm": 1200.0,
+    "fps_hz": 120,
+    "resolution_px": [
+      1280,
+      1024
+    ],
+    "lens_mm": 6.0,
+    "apriltag_family": "tag36h11",
+    "tag_ids": {
+      "table_corners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "robot_sled": [
+        10,
+        11,
+        12
+      ],
+      "target_sled": [
+        20,
+        21,
+        22
+      ],
+      "specimens": [
+        30,
+        31,
+        32,
+        33,
+        34
+      ]
+    },
+    "max_control_latency_ms": 15.0
+  },
+  "safety_watchdog": {
+    "loop_hz": 100,
+    "max_soft_park_ms": 200,
+    "min_pressure_bar": 3.5,
+    "min_pad_normal_force_n": 1.5,
+    "max_servo_torque_pct_continuous": 80.0,
+    "max_servo_temp_c": 65.0,
+    "geofence_edge_buffer_mm": 50.0
+  },
+  "fat_sat_tests": [
+    {
+      "id": "TC-01",
+      "name": "Surface Flatness & Zero-Drift",
+      "stage": "Stage 2/3",
+      "max_drift_mm_30s": 5.0
+    },
+    {
+      "id": "TC-02",
+      "name": "Air-Pad Tipping Stress (400g)",
+      "stage": "Stage 2",
+      "min_pad_force_n": 1.5,
+      "max_pressure_drop_bar": 0.2
+    },
+    {
+      "id": "TC-03",
+      "name": "Stage 1 Kinematic Reach & Repeatability",
+      "stage": "Stage 1",
+      "max_error_mm": 2.0,
+      "min_success_rate": 1.0
+    },
+    {
+      "id": "TC-04",
+      "name": "Stage 2 Visual Servoing vs Open-Loop",
+      "stage": "Stage 2",
+      "min_success_rate": 0.95
+    },
+    {
+      "id": "TC-05",
+      "name": "Stage 3 Dual-Floating Full Assembly",
+      "stage": "Stage 3",
+      "min_success_rate": 0.9
+    },
+    {
+      "id": "TC-06",
+      "name": "Safety Interlock & Fault Injection",
+      "stage": "Stage 2/3",
+      "max_response_ms": 200
+    },
+    {
+      "id": "TC-07",
+      "name": "LeRobot 30Hz Telemetry & MuJoCo Parity",
+      "stage": "Stage 3",
+      "max_skew_ms": 5.0,
+      "max_sim_real_error_pct": 10.0
+    }
+  ]
+}

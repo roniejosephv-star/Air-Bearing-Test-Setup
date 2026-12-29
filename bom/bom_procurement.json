@@ -1,0 +1,124 @@
+{
+  "currency_rates": {
+    "usd_to_inr": 84.0
+  },
+  "items": [
+    {
+      "item_id": "BOM-01",
+      "subsystem": "Guide Surface",
+      "component": "Grade 0 Lapped Black Granite Surface Plate (1000 x 800 x 100 mm)",
+      "specification": "Finish <= 0.4 um RMS (Rq), local flatness <= 0.005 mm, overall <= 0.015 mm + cert",
+      "qty": 1,
+      "unit_price_inr": 65000,
+      "unit_price_usd": 780,
+      "lead_time_days": 14,
+      "sourcing_notes": "Local precision metrology supplier (Bangalore/Pune) - request flatness map",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-02",
+      "subsystem": "Stand & Leveling",
+      "component": "Heavy-Duty 4590 Extrusion / Welded Stand + 3x M16 Kinematic Feet + 0.02 mm/m Level",
+      "specification": "Rated >= 500 kg load, fine-pitch M16x1.0 jacks, elastomeric pads, EPDM perimeter bumpers",
+      "qty": 1,
+      "unit_price_inr": 28000,
+      "unit_price_usd": 335,
+      "lead_time_days": 10,
+      "sourcing_notes": "Quote separately from granite supplier or fabricate locally",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-03",
+      "subsystem": "Air Bearings",
+      "component": "\u00d825 mm Porous Carbon Flat Air Bearings + Spherical Ball-Joint Mounting Studs",
+      "specification": "New Way S102501 or equivalent, 4.5 bar nominal, 3 per sled",
+      "qty": 6,
+      "unit_price_inr": 14500,
+      "unit_price_usd": 175,
+      "lead_time_days": 21,
+      "sourcing_notes": "New Way Air Bearings / specialty precision motion distributor",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-04",
+      "subsystem": "Sled Structures & Ballast",
+      "component": "CNC 6061-T6 Baseplates (300x220x8 mm & 340x140x8 mm) + Brass Ballast Slugs",
+      "specification": "M4/M5 tapped grid, tripod mounts, >= 3.0 kg robot sled ballast & tunable target ballast",
+      "qty": 2,
+      "unit_price_inr": 12000,
+      "unit_price_usd": 145,
+      "lead_time_days": 7,
+      "sourcing_notes": "Local CNC job shop (Peenya / Bommasandra)",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-05",
+      "subsystem": "Pneumatics (Untethered HPA)",
+      "component": "0.35L 300-Bar Carbon HPA Tank + Dual-Stage Regulator (4.5 bar) + 5u Filter + Manifold + Pressure Sensor",
+      "specification": "ISO 8573-1 clean dry air, 0-10 bar analog transducer for ESP32 watchdog",
+      "qty": 2,
+      "unit_price_inr": 18500,
+      "unit_price_usd": 220,
+      "lead_time_days": 10,
+      "sourcing_notes": "HPA cylinder + Festo/SMC micro-fittings & regulator",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-06",
+      "subsystem": "Manipulator",
+      "component": "LeRobot SO-101 6-DOF Arm Kit + 12V 5Ah LiFePO4 Battery Pack",
+      "specification": "6x Feetech STS3215 (30 kg\u00b7cm stall / 15 kg\u00b7cm cont.), USB/TTL serial bus, onboard battery",
+      "qty": 1,
+      "unit_price_inr": 26000,
+      "unit_price_usd": 310,
+      "lead_time_days": 10,
+      "sourcing_notes": "Hiwonder / Seeed Studio / local robotics supplier",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-07",
+      "subsystem": "Rail & Specimens",
+      "component": "340 mm 4-Slot Anodized Rail + 4x Hall Sensors + 2x Trusses + 2x Solar Panels + Cal Cube",
+      "specification": "45\u00b0 V-grooves, N42 magnets (3-5 N), PLA-CF 3D prints, 100-400 g steel slug kit",
+      "qty": 1,
+      "unit_price_inr": 11000,
+      "unit_price_usd": 130,
+      "lead_time_days": 5,
+      "sourcing_notes": "In-house 3D print + local anodizing + COTS Hall sensors & magnets",
+      "status": "Pending",
+      "physics_critical": false
+    },
+    {
+      "item_id": "BOM-08",
+      "subsystem": "Overhead Metrology",
+      "component": "Decoupled 4040 Extrusion Gantry + 120Hz Global-Shutter USB3 Camera + 6mm Lens + Polarized LEDs",
+      "specification": "1280x1024 @ 120fps (OV9281 / Basler / FLIR), 1200 mm height, matte tag36h11 AprilTags",
+      "qty": 1,
+      "unit_price_inr": 42000,
+      "unit_price_usd": 500,
+      "lead_time_days": 12,
+      "sourcing_notes": "Industrial vision vendor + local 4040 extrusion supplier",
+      "status": "Pending",
+      "physics_critical": true
+    },
+    {
+      "item_id": "BOM-09",
+      "subsystem": "Edge Compute & Safety",
+      "component": "Workstation/Mini-PC (Ubuntu/ROS2) + 2x ESP32-S3 Nodes + Physical E-Stop Relay Box",
+      "specification": "100% COTS, zero custom PCBs, <= 200 ms hard E-stop cutoff",
+      "qty": 1,
+      "unit_price_inr": 38000,
+      "unit_price_usd": 455,
+      "lead_time_days": 5,
+      "sourcing_notes": "Local electronics / Amazon India / Robu.in",
+      "status": "Pending",
+      "physics_critical": false
+    }
+  ]
+}
