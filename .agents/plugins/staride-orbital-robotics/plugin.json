@@ -1,0 +1,11 @@
+{
+  "name": "staride-orbital-robotics",
+  "displayName": "Staride Air-Bearing POC Testbed",
+  "version": "1.0.0",
+  "description": "First-principles Earth 1-G air-bearing POC test-bench skills for validating robotic orbital data-center service-layer deployment using upstream SO-101, ST-3215 SysID, Newton USD converters, Pinocchio/SMASHe planar GJM, AprilTag tracking, and Three.js urdf-loader replay.",
+  "suggestedPrompts": [
+    "Run scripts/check_gate.py to verify current G0-G7 POC bench gates",
+    "Audit URDF, OpenUSD, MJCF, and Three.js 6-DOF FK parity for SO-101",
+    "Run Stage 1, 2, or 3 air-bearing contact assembly and inspect the MP4"
+  ]
+}

@@ -10,12 +10,12 @@
   "nominal_placements_m": {
     "robot_sled": [
       0.5,
-      0.32499998807907104,
+      0.325,
       0.0
     ],
     "target_sled": [
       0.5,
-      0.6399999856948853,
+      0.64,
       0.0
     ],
     "so101_base_link": [
@@ -26,36 +26,36 @@
     "so101_base_yaw_rad": 1.570796,
     "specimens": {
       "truss_left": [
-        0.23999999463558197,
-        0.45500001311302185,
+        0.22,
+        0.295,
         0.0
       ],
       "truss_right": [
-        0.7599999904632568,
-        0.45500001311302185,
+        0.78,
+        0.295,
         0.0
       ],
       "solar_left": [
-        0.2199999988079071,
-        0.29499998688697815,
+        0.24,
+        0.465,
         0.0
       ],
       "solar_right": [
-        0.7799999713897705,
-        0.29499998688697815,
+        0.76,
+        0.465,
         0.0
       ],
       "cal_cube": [
-        0.2150000035762787,
-        0.625,
+        0.1,
+        0.7,
         0.0
       ]
     },
     "specimen_yaw_deg": {
-      "truss_left": 38.7,
-      "truss_right": -38.7,
-      "solar_left": 87.4,
-      "solar_right": -87.4,
+      "truss_left": 71.431,
+      "truss_right": -71.431,
+      "solar_left": 52.987,
+      "solar_right": -52.987,
       "cal_cube": 0.0
     },
     "thandle_stem_sz_m": [
@@ -341,7 +341,8 @@
         0.15,
         0.145,
         0.12
-      ]
+      ],
+      "watertight": true
     },
     "target_sled": {
       "path": "assets/meshes/collision/target_sled.stl",
@@ -357,7 +358,8 @@
         0.17,
         0.07,
         0.068
-      ]
+      ],
+      "watertight": true
     },
     "assembly_rail": {
       "path": "assets/meshes/collision/assembly_rail.stl",
@@ -373,7 +375,8 @@
         0.17,
         0.012,
         0.03
-      ]
+      ],
+      "watertight": true
     },
     "truss": {
       "path": "assets/meshes/collision/truss.stl",
@@ -389,7 +392,8 @@
         0.06,
         0.06,
         0.186
-      ]
+      ],
+      "watertight": true
     },
     "solar_panel": {
       "path": "assets/meshes/collision/solar_panel.stl",
@@ -405,7 +409,8 @@
         0.017,
         0.06,
         0.296
-      ]
+      ],
+      "watertight": true
     },
     "cal_cube": {
       "path": "assets/meshes/collision/cal_cube.stl",
@@ -421,7 +426,8 @@
         0.03,
         0.03,
         0.106
-      ]
+      ],
+      "watertight": true
     },
     "so101_base_link": {
       "path": "assets/meshes/collision/so101_base_link.stl",
@@ -437,13 +443,14 @@
         0.06463,
         0.05525,
         0.06961
-      ]
+      ],
+      "watertight": true
     },
     "so101_shoulder_link": {
       "path": "assets/meshes/collision/so101_shoulder_link.stl",
-      "size_bytes": 80034,
-      "verts": 710,
-      "faces": 1599,
+      "size_bytes": 7684,
+      "verts": 78,
+      "faces": 152,
       "bbox_min_zup_m": [
         -0.05064,
         -0.02638,
@@ -453,7 +460,8 @@
         0.01209,
         0.02888,
         0.04625
-      ]
+      ],
+      "watertight": true
     },
     "so101_upper_arm_link": {
       "path": "assets/meshes/collision/so101_upper_arm_link.stl",
@@ -469,7 +477,8 @@
         0.01188,
         0.01207,
         0.05363
-      ]
+      ],
+      "watertight": true
     },
     "so101_lower_arm_link": {
       "path": "assets/meshes/collision/so101_lower_arm_link.stl",
@@ -485,7 +494,8 @@
         0.01284,
         0.02196,
         0.05225
-      ]
+      ],
+      "watertight": true
     },
     "so101_wrist_link": {
       "path": "assets/meshes/collision/so101_wrist_link.stl",
@@ -501,7 +511,8 @@
         0.01566,
         0.01218,
         0.05331
-      ]
+      ],
+      "watertight": true
     },
     "so101_gripper_link": {
       "path": "assets/meshes/collision/so101_gripper_link.stl",
@@ -517,7 +528,8 @@
         0.03033,
         0.024,
         0.00108
-      ]
+      ],
+      "watertight": true
     },
     "so101_moving_jaw_so101_v1_link": {
       "path": "assets/meshes/collision/so101_moving_jaw_so101_v1_link.stl",
@@ -533,11 +545,13 @@
         0.01004,
         0.00993,
         0.0429
-      ]
+      ],
+      "watertight": true
     }
   },
   "stl_unit_notes": [
     "All 13 follower STLs referenced in so101_new_calib.urdf verified in meters (max extent 0.051..0.142 m).",
     "wrist_camera_mount_so101_v1.stl (optional accessory, not in base follower URDF) is exported in mm (66093x42593x35000) and auto-scaled x0.001 by importer."
-  ]
+  ],
+  "ssot_schema_version": "2.0.0"
 }

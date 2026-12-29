@@ -375,7 +375,7 @@
   <!-- Floating Assembly Specimens                                         -->
   <!-- =================================================================== -->
   <joint name="fj_truss_left" type="floating">
-    <origin xyz="0.240 0.455 0" rpy="0 0 0.675442"/>
+    <origin xyz="0.220000 0.295000 0.000000" rpy="0 0 1.246700"/>
     <parent link="world"/>
     <child link="truss_left"/>
   </joint>
@@ -396,7 +396,7 @@
     </collision>
   </link>
   <joint name="fj_truss_right" type="floating">
-    <origin xyz="0.760 0.455 0" rpy="0 0 -0.675442"/>
+    <origin xyz="0.780000 0.295000 0.000000" rpy="0 0 -1.246700"/>
     <parent link="world"/>
     <child link="truss_right"/>
   </joint>
@@ -417,7 +417,7 @@
     </collision>
   </link>
   <joint name="fj_solar_left" type="floating">
-    <origin xyz="0.220 0.295 0" rpy="0 0 1.525418"/>
+    <origin xyz="0.240000 0.465000 0.000000" rpy="0 0 0.924800"/>
     <parent link="world"/>
     <child link="solar_left"/>
   </joint>
@@ -438,7 +438,7 @@
     </collision>
   </link>
   <joint name="fj_solar_right" type="floating">
-    <origin xyz="0.780 0.295 0" rpy="0 0 -1.525418"/>
+    <origin xyz="0.760000 0.465000 0.000000" rpy="0 0 -0.924800"/>
     <parent link="world"/>
     <child link="solar_right"/>
   </joint>
@@ -459,7 +459,7 @@
     </collision>
   </link>
   <joint name="fj_cal_cube" type="floating">
-    <origin xyz="0.215 0.625 0" rpy="0 0 0"/>
+    <origin xyz="0.100000 0.700000 0.000000" rpy="0 0 0.000000"/>
     <parent link="world"/>
     <child link="cal_cube"/>
   </joint>

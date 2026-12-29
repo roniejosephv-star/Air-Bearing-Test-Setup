@@ -1,0 +1,402 @@
+{
+  "schema_version": "2.0.0",
+  "project": "staride-so101-airbearing-poc",
+  "description": "Single Source of Truth (SSOT) for the Earth 1-G Staride SO-101 Air-Bearing POC Test Bench. Drives MuJoCo MJCF, URDF, OpenUSD (.usda), mesh_manifest.json, and the Three.js HTML5 digital-twin scene descriptor.",
+  "coordinate_convention": {
+    "physics_up_axis": "+Z",
+    "handedness": "right",
+    "units": "meter",
+    "quat_order_physics": "wxyz",
+    "viewer_up_axis": "+Y",
+    "quat_order_viewer": "xyzw",
+    "mj_to_three_pos": "[x, z, -y]",
+    "mj_to_three_quat": "[x, z, -y, w]"
+  },
+  "upstream_arm": {
+    "repo": "TheRobotStudio/SO-ARM100",
+    "urdf_path": "assets/external/SO-ARM100/Simulation/SO101/so101_new_calib.urdf",
+    "mount_pos_on_robot_sled_m": [
+      0.0,
+      -0.0388353,
+      0.1224
+    ],
+    "mount_quat_wxyz": [
+      0.7071067812,
+      0.0,
+      0.0,
+      0.7071067812
+    ],
+    "gripperframe_pos_m": [
+      -0.0079,
+      -0.000218121,
+      -0.0981274
+    ],
+    "gripperframe_quat_wxyz": [
+      1.326794897e-06,
+      0.0,
+      1.0,
+      0.0
+    ],
+    "pinch_tcp_closed_local_m": [
+      0.0,
+      0.0,
+      -0.089
+    ],
+    "masses_kg": {
+      "total": 0.632006,
+      "moving": 0.485006,
+      "pitching": 0.385
+    }
+  },
+  "actuators": {
+    "st3215_c047": {
+      "voltage_nom_v": 12.0,
+      "gear_ratio": 345,
+      "stall_torque_kgcm": 30.0,
+      "stall_torque_nm": 2.942,
+      "rated_continuous_kgcm": 10.0,
+      "rated_continuous_nm": 0.980665,
+      "prd_firmware_cap_kgcm": 12.0,
+      "prd_firmware_cap_nm": 1.1768,
+      "no_load_speed_rad_s": 4.717,
+      "encoder_ticks_per_rev": 4096,
+      "deadband_ticks": 1,
+      "latency_s": 0.01,
+      "backlash_deg": 0.5,
+      "mjcf_mechanical_damping_nm_s_rad": 0.02,
+      "mjcf_frictionloss_nm": 0.052,
+      "mjcf_armature_kgm2": 0.028
+    }
+  },
+  "environment": {
+    "gravity_m_s2": [
+      0.0,
+      0.0,
+      -9.81
+    ],
+    "timestep_s": 0.002,
+    "air_fly_height_m": 5e-06,
+    "air_film_damping_ns_m": 0.8,
+    "air_film_yaw_damping_nms_rad": 0.08,
+    "micro_slope_deg_default": 0.0,
+    "granite_table": {
+      "center_m": [
+        0.5,
+        0.4,
+        -0.05
+      ],
+      "size_half_m": [
+        0.5,
+        0.4,
+        0.05
+      ],
+      "usable_top_z_m": 0.0,
+      "bumper_half_thickness_m": 0.01,
+      "bumper_half_height_m": 0.0125,
+      "bumper_center_z_world_m": 0.003,
+      "bumper_z_span_world_m": [
+        -0.0095,
+        0.0155
+      ]
+    },
+    "gantry_vision": {
+      "top_z_m": 1.2,
+      "camera_pos_world_m": [
+        0.5,
+        0.4,
+        1.157
+      ],
+      "camera_fovy_deg": 54.0,
+      "image_size_px": [
+        640,
+        480
+      ],
+      "tag_family": "DICT_APRILTAG_36h11",
+      "corner_tags": [
+        {
+          "id": 0,
+          "pos_world_m": [
+            0.042,
+            0.042,
+            0.0004
+          ]
+        },
+        {
+          "id": 1,
+          "pos_world_m": [
+            0.958,
+            0.042,
+            0.0004
+          ]
+        },
+        {
+          "id": 2,
+          "pos_world_m": [
+            0.958,
+            0.758,
+            0.0004
+          ]
+        },
+        {
+          "id": 3,
+          "pos_world_m": [
+            0.042,
+            0.758,
+            0.0004
+          ]
+        }
+      ],
+      "robot_sled_tag": {
+        "id": 10,
+        "local_pos_m": [
+          0.0,
+          0.0,
+          0.121
+        ],
+        "size_m": 0.048
+      },
+      "target_sled_tag": {
+        "id": 20,
+        "local_pos_m": [
+          0.0,
+          0.0,
+          0.069
+        ],
+        "size_m": 0.048
+      }
+    }
+  },
+  "sleds": {
+    "robot_base_sled": {
+      "home_xy_m": [
+        0.5,
+        0.325
+      ],
+      "mass_kg": 4.0,
+      "com_local_m": [
+        0.0,
+        0.0,
+        0.052
+      ],
+      "diaginertia_kgm2": [
+        0.01908,
+        0.03295,
+        0.04613
+      ],
+      "pads_local_xy_m": {
+        "A": [
+          0.0,
+          0.125
+        ],
+        "B": [
+          -0.10825,
+          -0.0625
+        ],
+        "C": [
+          0.10825,
+          -0.0625
+        ]
+      },
+      "pad_min_normal_n": 1.5,
+      "tag_id": 10
+    },
+    "target_sled": {
+      "home_xy_m": [
+        0.5,
+        0.64
+      ],
+      "mass_kg": 2.5,
+      "rail_mass_kg": 0.25,
+      "com_local_m": [
+        0.0,
+        0.0,
+        0.036
+      ],
+      "diaginertia_kgm2": [
+        0.004604,
+        0.024604,
+        0.028167
+      ],
+      "pads_local_xy_m": {
+        "A": [
+          0.0,
+          0.05
+        ],
+        "B": [
+          -0.13,
+          -0.05
+        ],
+        "C": [
+          0.13,
+          -0.05
+        ]
+      },
+      "rail_local_pos_m": [
+        0.0,
+        -0.054,
+        0.068
+      ],
+      "rail_top_local_z_m": 0.03,
+      "rail_top_world_z_m": 0.098,
+      "pallet_half_size_m": [
+        0.185,
+        0.058,
+        0.002
+      ],
+      "dock_slots_local_x_m": [
+        -0.12,
+        -0.04,
+        0.04,
+        0.12
+      ],
+      "dock_capture_xy_mm": 6.0,
+      "dock_latch_xy_mm": 2.0,
+      "tag_id": 20
+    }
+  },
+  "cassettes": {
+    "wall_x_m": 0.024,
+    "wall_half_t_m": 0.003,
+    "wall_half_len_m": 0.048,
+    "wall_half_h_m": 0.009,
+    "stop_y_m": 0.068,
+    "placements": {
+      "cassette_solar_left": {
+        "world_xy_m": [
+          0.24,
+          0.465
+        ],
+        "yaw_rad": 0.9248
+      },
+      "cassette_solar_right": {
+        "world_xy_m": [
+          0.76,
+          0.465
+        ],
+        "yaw_rad": -0.9248
+      }
+    }
+  },
+  "specimens": {
+    "truss_left": {
+      "role": "oru_truss_bay",
+      "mass_kg": 0.12,
+      "pos_world_m": [
+        0.22,
+        0.295,
+        0.0
+      ],
+      "yaw_rad": 1.2467,
+      "handle_z_local_m": 0.162,
+      "body_half_size_m": [
+        0.06,
+        0.06,
+        0.07
+      ],
+      "target_slot_idx": 0,
+      "tag_id": 30
+    },
+    "truss_right": {
+      "role": "oru_truss_bay",
+      "mass_kg": 0.12,
+      "pos_world_m": [
+        0.78,
+        0.295,
+        0.0
+      ],
+      "yaw_rad": -1.2467,
+      "handle_z_local_m": 0.162,
+      "body_half_size_m": [
+        0.06,
+        0.06,
+        0.07
+      ],
+      "target_slot_idx": 3,
+      "tag_id": 31
+    },
+    "solar_left": {
+      "role": "oru_solar_radiator_wing",
+      "mass_kg": 0.14,
+      "pos_world_m": [
+        0.24,
+        0.465,
+        0.0
+      ],
+      "yaw_rad": 0.9248,
+      "handle_z_local_m": 0.272,
+      "foot_half_size_m": [
+        0.016,
+        0.044,
+        0.004
+      ],
+      "wing_half_size_m": [
+        0.004,
+        0.06,
+        0.121
+      ],
+      "target_slot_idx": 1,
+      "tag_id": 32
+    },
+    "solar_right": {
+      "role": "oru_solar_radiator_wing",
+      "mass_kg": 0.14,
+      "pos_world_m": [
+        0.76,
+        0.465,
+        0.0
+      ],
+      "yaw_rad": -0.9248,
+      "handle_z_local_m": 0.272,
+      "foot_half_size_m": [
+        0.016,
+        0.044,
+        0.004
+      ],
+      "wing_half_size_m": [
+        0.004,
+        0.06,
+        0.121
+      ],
+      "target_slot_idx": 2,
+      "tag_id": 33
+    },
+    "cal_cube": {
+      "role": "oru_calibration_mass",
+      "mass_kg": 0.4,
+      "pos_world_m": [
+        0.1,
+        0.7,
+        0.0
+      ],
+      "yaw_rad": 0.0,
+      "handle_z_local_m": 0.082,
+      "body_half_size_m": [
+        0.03,
+        0.03,
+        0.03
+      ],
+      "target_slot_idx": -1,
+      "tag_id": 34
+    }
+  },
+  "thandle": {
+    "collar_half_m": [
+      0.016,
+      0.016,
+      0.002
+    ],
+    "stem_radius_m": 0.008,
+    "stem_half_h_m": 0.018,
+    "flange_half_m": [
+      0.017,
+      0.017,
+      0.003
+    ],
+    "friction": [
+      1.8,
+      0.025,
+      0.01
+    ],
+    "condim": 4
+  }
+}

@@ -230,6 +230,7 @@
           <div><strong>TARGET SLED:</strong> <span id="hud-target-pos">x=0.0 y=0.0 mm | yaw=0.0°</span></div>
           <div><strong>TCP / SLOT ERR:</strong> <span id="hud-err">—</span> · <strong>τ₂:</strong> <span id="hud-tau">0.00 kg·cm</span></div>
           <div><strong>CONTACT:</strong> <span id="hud-min-dist">min_dist: 0.00 mm</span> · <strong>ncon:</strong> <span id="hud-ncon">0</span> · <strong>JAW:</strong> <span id="hud-jaw">0.0 N</span></div>
+          <div><strong>BENCH:</strong> <span id="hud-padfz">PadFz: —</span> · <strong>GJM σₘᵢₙ:</strong> <span id="hud-gjm">—</span> · <strong>Tag:</strong> <span id="hud-tagerr">—</span></div>
         </div>
       </div>
       <div class="hud-topright">
@@ -289,9 +290,10 @@
         </div>
         <button class="btn primary" style="width:100%;" id="btn-run-assembly">Replay Verified 4/4 MuJoCo Run</button>
         <div id="replay-controls" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);">
-          <div class="btn-group" style="grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px;" id="replay-stage-btns">
-            <button class="btn selected" data-rstage="1" style="font-size:11px;padding:4px 4px;">Stage 1 · Clamped</button>
-            <button class="btn" data-rstage="2" style="font-size:11px;padding:4px 4px;">Stage 2 · Float+VS</button>
+          <div class="btn-group" style="grid-template-columns:1fr 1fr 1fr;gap:4px;margin-bottom:6px;" id="replay-stage-btns">
+            <button class="btn selected" data-rstage="1" style="font-size:10px;padding:4px 3px;">S1 · Clamped</button>
+            <button class="btn" data-rstage="2" style="font-size:10px;padding:4px 3px;">S2 · Robot Flt</button>
+            <button class="btn" data-rstage="3" style="font-size:10px;padding:4px 3px;">S3 · Dual Flt</button>
           </div>
           <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;">
             <span id="replay-label">Verified Trajectory</span>
@@ -1922,7 +1924,7 @@ armGlbRoot.visible = false;
 robotGroup.add(armGlbRoot);
 const glbJointGroups = {};
 const glbTcpMarker = new THREE.Object3D();
-glbTcpMarker.position.set(-0.0079, -0.000218121, -0.0981274);
+glbTcpMarker.position.set(0.0, 0.0, -0.089); // Exact pinch_tcp in gripper_link frame!
 const glbTcpDot = new THREE.Mesh(new THREE.SphereGeometry(0.007, 12, 12), new THREE.MeshBasicMaterial({ color: 0x22d3ee }));
 glbTcpMarker.add(glbTcpDot);
 
@@ -2127,7 +2129,7 @@ canvas.addEventListener('pointerdown', e => {
 const sim = {
   rx: 0, ry: 0, ryaw: 0, rvx: 0, rvy: 0, rwyaw: 0,
   tx: 0, ty: 0, tyaw: 0, tvx: 0, tvy: 0, twyaw: 0,
-  qPan: 0, qLift: -0.35, qElbow: 0.65, qWrist: 0.25, qJaw: 0.4,
+  qPan: 0, qLift: -0.35, qElbow: 0.65, qWrist: 0.25, qRoll: -Math.PI / 2, qJaw: 0.4,
   prevVxArm: 0, prevVyArm: 0, fxFilt: 0, fyFilt: 0,
   tcpReady: false, queue: [], active: null, holdingId: null,
   recoilVec: new THREE.Vector3(),
@@ -2137,7 +2139,7 @@ function resetSim() {
   sim.rx=sim.ry=sim.ryaw=sim.rvx=sim.rvy=sim.rwyaw=0;
   sim.tx=sim.ty=sim.tyaw=sim.tvx=sim.tvy=sim.twyaw=0;
   // Verified MuJoCo hero pose: tcp = [0.500, 0.553, 0.243] m facing +Y target rail
-  sim.qPan=0; sim.qLift=-0.55; sim.qElbow=0.45; sim.qWrist=0.95; sim.qJaw=0.4;
+  sim.qPan=0; sim.qLift=-0.55; sim.qElbow=0.45; sim.qWrist=0.95; sim.qRoll=-Math.PI / 2; sim.qJaw=0.4;
   sim.prevVxArm=0; sim.prevVyArm=0; sim.fxFilt=0; sim.fyFilt=0; sim.tcpReady=false;
   sim.recoilVec.set(0,0,0);
   sim.queue=[]; sim.active=null; sim.holdingId=null;
@@ -2210,11 +2212,10 @@ function solveAnimAngles(bx, by, bz, useRx, useRy, useYaw) {
   const savedPos = robotGroup.position.clone();
   const savedRotY = robotGroup.rotation.y;
 
-  // Seed pan toward target in sled frame so DLS always stays in forward elbow-up basin
+  // Fix sled_yaw sign bug: shoulder_link flips Z 180°, so local pan compensates with (+useYaw)!
   const dxw = bx - (0.5 + useRx), dyw = by - (0.325 + useRy);
-  const cc = Math.cos(-useYaw), ss = Math.sin(-useYaw);
-  const dxb = cc*dxw - ss*dyw, dyb = ss*dxw + cc*dyw;
-  const seedPan = Math.max(limits[0][0], Math.min(limits[0][1], Math.atan2(dxb, dyb)));
+  const panWorld = Math.atan2(dxw, dyw);
+  const seedPan = Math.max(limits[0][0], Math.min(limits[0][1], panWorld + useYaw));
   const q = [seedPan, sim.qLift, sim.qElbow, sim.qWrist];
   const eps = 1e-3, lam2 = 0.0025;
 
@@ -2277,27 +2278,22 @@ function updateSledTransforms() {
   j3Group.rotation.x = -(sim.qElbow * 0.8 - 0.4);
   j4Group.rotation.x = -(sim.qWrist * 0.7);
 
-  // Real GLB SO-101 joints (exact MJCF local Z axis multiplied onto preserved baseQuat!)
+  // Real GLB SO-101 joints (ALL 6 JOINTS including wrist_roll! Preserves baseQuat!)
   setJointZ(glbJointGroups.pan, sim.qPan);
   setJointZ(glbJointGroups.lift, sim.qLift);
   setJointZ(glbJointGroups.elbow, sim.qElbow);
   setJointZ(glbJointGroups.wrist, sim.qWrist);
+  setJointZ(glbJointGroups.roll, sim.qRoll);
   setJointZ(glbJointGroups.jaw, sim.qJaw);
 
-  // Sync docked specimens cleanly atop rail slots (zero clipping or overlap!)
+  // Sync docked specimens cleanly UPRIGHT atop rail slots (matching MuJoCo z=0.098, tilt=0°)
   Object.values(specimens).forEach(s => {
     if (s.dockedSlot >= 0) {
       const sx = [-0.12, -0.04, 0.04, 0.12][s.dockedSlot];
       const c = Math.cos(sim.tyaw), sn = Math.sin(sim.tyaw);
-      if (s.id.startsWith('solar')) {
-        const sy = 0.022; // wing-deployed edge-on over target sled rear edge
-        s.mesh.position.set(0.5 + sim.tx + c*sx - sn*sy, 0.076 + s.w/2, -(0.640 + sim.ty + sn*sx + c*sy));
-        s.mesh.rotation.set(0, sim.tyaw, Math.PI / 2);
-      } else {
-        const sy = -0.054;
-        s.mesh.position.set(0.5 + sim.tx + c*sx - sn*sy, 0.098, -(0.640 + sim.ty + sn*sx + c*sy));
-        s.mesh.rotation.set(0, sim.tyaw, 0);
-      }
+      const sy = -0.054;
+      s.mesh.position.set(0.5 + sim.tx + c*sx - sn*sy, 0.098, -(0.640 + sim.ty + sn*sx + c*sy));
+      s.mesh.rotation.set(0, sim.tyaw, 0);
     }
   });
 }
@@ -2373,7 +2369,15 @@ function applyMuJoCoFrame(f) {
   mdEl.textContent = `min_dist: ${(f.min_dist_mm||0)>=0?'+':''}${(f.min_dist_mm||0).toFixed(2)} mm`;
   mdEl.style.color = (f.min_dist_mm||0) < -2.0 ? '#f87171' : '#86efac';
   document.getElementById('hud-ncon').textContent = String(f.ncon||0);
-  document.getElementById('hud-jaw').textContent = `${(f.jaw_contact_n||0).toFixed(1)} N`;
+  const jFix = f.jaw_fixed_n !== undefined ? f.jaw_fixed_n : (f.jaw_contact_n||0)/2;
+  const jMov = f.jaw_moving_n !== undefined ? f.jaw_moving_n : (f.jaw_contact_n||0)/2;
+  document.getElementById('hud-jaw').textContent = `${(f.jaw_contact_n||0).toFixed(1)} N (${jFix.toFixed(1)}/${jMov.toFixed(1)})`;
+  if (f.pad_fz && f.pad_fz.length === 3) {
+    const minFz = Math.min(...f.pad_fz);
+    document.getElementById('hud-padfz').textContent = `${minFz.toFixed(1)} N [${f.pad_fz.map(v=>v.toFixed(1)).join(',')}]`;
+  }
+  if (f.gjm_sigma_min !== undefined) document.getElementById('hud-gjm').textContent = f.gjm_sigma_min.toFixed(3);
+  if (f.apriltag_err_mm !== undefined) document.getElementById('hud-tagerr').textContent = `${f.apriltag_err_mm.toFixed(2)} mm`;
   if (rBadge && replay.data) {
     rBadge.textContent = `REPLAY S${replay.stage}: ${replay.data.summary.picked}/4 PICK · ${replay.data.summary.docked}/4 DOCK`;
     rBadge.className = 'pill pass';
@@ -2387,9 +2391,12 @@ async function loadVerifiedTrajectory(stageNum = 1) {
     if (rBadge) { rBadge.textContent = 'REPLAY: SERVE OVER HTTP'; rBadge.className = 'pill warn'; }
     return;
   }
-  const trajFile = stageNum === 2 ? '../reports/assembly_trajectory_4mod_stage2.json' : '../reports/assembly_trajectory_4mod.json';
+  // Prefer staride_replay_v2 (full telemetry + Stage 1/2/3), fallback cleanly to legacy v1
+  const trajFile = `../reports/trajectories/staride_replay_v2_stage${stageNum}.json`;
+  const fallbackFile = stageNum === 2 ? '../reports/assembly_trajectory_4mod_stage2.json' : '../reports/assembly_trajectory_4mod.json';
   try {
-    const resp = await fetch(trajFile);
+    let resp = await fetch(trajFile);
+    if (!resp.ok) resp = await fetch(fallbackFile);
     if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const data = await resp.json();
     replay.data = data;
@@ -2530,7 +2537,8 @@ function stepTwin(now) {
     if (a.t >= a.dur) {
       if (a.phase === 'dock_release') {
         const sW = slotWorldBlender(a.slotIdx);
-        const recErrMm = state.policy === 'open_loop' ? Math.hypot(sim.rx, sim.ry)*1000.0 + 3.2 : (replay.data ? replay.data.summary.max_penetration_mm : 0.55);
+        const tcpNowW = new THREE.Vector3(); getActiveTcpWorld(tcpNowW);
+        const recErrMm = Math.hypot(tcpNowW.x - sW.x, -tcpNowW.z - sW.y) * 1000.0;
         state.docksAttempted++;
         const capture = state.policy === 'open_loop' ? 4.0 : 5.0;
         if (recErrMm <= capture || state.stage === 1) {

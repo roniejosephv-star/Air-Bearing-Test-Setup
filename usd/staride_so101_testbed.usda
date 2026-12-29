@@ -437,8 +437,8 @@ def Xform "World"
 
         def Xform "Cassette_solar_left"
         {
-            quatf xformOp:orient = (0.7229671, 0, 0, 0.6908825)
-            double3 xformOp:translate = (0.22, 0.295, 0)
+            quatf xformOp:orient = (0.8949844, 0, 0, 0.44609734)
+            double3 xformOp:translate = (0.24, 0.465, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Cube "Wall_L" (
@@ -449,7 +449,7 @@ def Xform "World"
                 rel material:binding = </World/Looks/Mat_Alu_Blue>
                 double size = 1
                 double3 xformOp:scale = (0.006, 0.096, 0.026)
-                double3 xformOp:translate = (-0.0175, 0, 0.013)
+                double3 xformOp:translate = (-0.024, 0, 0.013)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -461,7 +461,7 @@ def Xform "World"
                 rel material:binding = </World/Looks/Mat_Alu_Blue>
                 double size = 1
                 double3 xformOp:scale = (0.006, 0.096, 0.026)
-                double3 xformOp:translate = (0.0175, 0, 0.013)
+                double3 xformOp:translate = (0.024, 0, 0.013)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -492,8 +492,8 @@ def Xform "World"
 
         def Xform "Cassette_solar_right"
         {
-            quatf xformOp:orient = (0.7229671, 0, 0, -0.6908825)
-            double3 xformOp:translate = (0.78, 0.295, 0)
+            quatf xformOp:orient = (0.8949844, 0, 0, -0.44609734)
+            double3 xformOp:translate = (0.76, 0.465, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Cube "Wall_L" (
@@ -504,7 +504,7 @@ def Xform "World"
                 rel material:binding = </World/Looks/Mat_Alu_Blue>
                 double size = 1
                 double3 xformOp:scale = (0.006, 0.096, 0.026)
-                double3 xformOp:translate = (-0.0175, 0, 0.013)
+                double3 xformOp:translate = (-0.024, 0, 0.013)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -516,7 +516,7 @@ def Xform "World"
                 rel material:binding = </World/Looks/Mat_Alu_Blue>
                 double size = 1
                 double3 xformOp:scale = (0.006, 0.096, 0.026)
-                double3 xformOp:translate = (0.0175, 0, 0.013)
+                double3 xformOp:translate = (0.024, 0, 0.013)
                 uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
             }
 
@@ -1381,8 +1381,8 @@ def Xform "World"
             float3 physics:diagonalInertia = (0.00034, 0.00034, 0.000288)
             float physics:mass = 0.12
             quatf physics:principalAxes = (1, 0, 0, 0)
-            quatf xformOp:orient = (0.94351226, 0, 0, 0.3313377)
-            double3 xformOp:translate = (0.24, 0.455, 0)
+            quatf xformOp:orient = (0.81192744, 0, 0, 0.5837584)
+            double3 xformOp:translate = (0.22, 0.295, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "Mesh" (
@@ -1410,8 +1410,8 @@ def Xform "World"
             float3 physics:diagonalInertia = (0.00034, 0.00034, 0.000288)
             float physics:mass = 0.12
             quatf physics:principalAxes = (1, 0, 0, 0)
-            quatf xformOp:orient = (0.94351226, 0, 0, -0.3313377)
-            double3 xformOp:translate = (0.76, 0.455, 0)
+            quatf xformOp:orient = (0.81192744, 0, 0, -0.5837584)
+            double3 xformOp:translate = (0.78, 0.295, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "Mesh" (
@@ -1439,8 +1439,8 @@ def Xform "World"
             float3 physics:diagonalInertia = (0.0009, 0.00073, 0.00017)
             float physics:mass = 0.14
             quatf physics:principalAxes = (1, 0, 0, 0)
-            quatf xformOp:orient = (0.7229671, 0, 0, 0.6908825)
-            double3 xformOp:translate = (0.22, 0.295, 0)
+            quatf xformOp:orient = (0.8949844, 0, 0, 0.44609734)
+            double3 xformOp:translate = (0.24, 0.465, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "Mesh" (
@@ -1468,8 +1468,8 @@ def Xform "World"
             float3 physics:diagonalInertia = (0.0009, 0.00073, 0.00017)
             float physics:mass = 0.14
             quatf physics:principalAxes = (1, 0, 0, 0)
-            quatf xformOp:orient = (0.7229671, 0, 0, -0.6908825)
-            double3 xformOp:translate = (0.78, 0.295, 0)
+            quatf xformOp:orient = (0.8949844, 0, 0, -0.44609734)
+            double3 xformOp:translate = (0.76, 0.465, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "Mesh" (
@@ -1498,7 +1498,7 @@ def Xform "World"
             float physics:mass = 0.4
             quatf physics:principalAxes = (1, 0, 0, 0)
             quatf xformOp:orient = (1, 0, 0, 0)
-            double3 xformOp:translate = (0.215, 0.625, 0)
+            double3 xformOp:translate = (0.1, 0.7, 0)
             uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient"]
 
             def Mesh "Mesh" (
