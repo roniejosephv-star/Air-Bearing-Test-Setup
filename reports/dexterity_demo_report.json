@@ -1,0 +1,29 @@
+{
+  "mjcf_path": "sim/staride_so101_real_mujoco.xml",
+  "specimen": "truss_left (120 g)",
+  "target_slot": "rail_slot_1",
+  "slot_world_xyz_m": [
+    0.38,
+    0.586,
+    0.098
+  ],
+  "truss_final_xyz_m": [
+    0.38,
+    0.586,
+    0.098
+  ],
+  "grasp_tcp_error_mm": 1.436,
+  "dock_tcp_error_mm": 1.691,
+  "truss_to_slot_xy_error_mm": 0.035,
+  "peak_shoulder_torque_kg_cm": 12.0,
+  "within_10kgcm_rated": false,
+  "within_12kgcm_prd_ceiling": true,
+  "max_sled_recoil_mm": 5.71,
+  "max_sled_recoil_yaw_deg": 5.96,
+  "rendered_frames": {
+    "01_approach": "reports/renders/mujoco_dexterity_01_approach.png",
+    "02_descend_grasp": "reports/renders/mujoco_dexterity_02_grasp.png",
+    "03_lift_carry": "reports/renders/mujoco_dexterity_03_carry.png",
+    "05_dock_release": "reports/renders/mujoco_dexterity_04_dock.png"
+  }
+}

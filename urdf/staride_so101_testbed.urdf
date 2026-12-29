@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Staride SO-101 Air-Bearing Testbed — Unified Real-Scale URDF -->
+<!-- Ground truth SO-101 chain copied verbatim from SO-ARM100 so101_new_calib.urdf -->
+<!-- Relative mesh paths resolve cleanly with yourdfpy without ROS package:// URIs -->
+<robot name="staride_so101_testbed">
+
+  <!-- Materials -->
+  <material name="granite"><color rgba="0.14 0.16 0.20 1.0"/></material>
+  <material name="epdm"><color rgba="0.06 0.06 0.07 1.0"/></material>
+  <material name="alu_6061"><color rgba="0.72 0.75 0.79 1.0"/></material>
+  <material name="alu_silver"><color rgba="0.76 0.78 0.81 1.0"/></material>
+  <material name="alu_blue"><color rgba="0.18 0.52 0.85 1.0"/></material>
+  <material name="so101_orange"><color rgba="0.72 0.135 0.010 1.0"/></material>
+  <material name="pla_charcoal"><color rgba="0.08 0.09 0.10 1.0"/></material>
+  <material name="truss_yellow"><color rgba="0.86 0.56 0.025 1.0"/></material>
+  <material name="solar_dark"><color rgba="0.10 0.22 0.48 1.0"/></material>
+  <material name="cal_red"><color rgba="0.68 0.10 0.11 1.0"/></material>
+
+  <!-- World Root -->
+  <link name="world"/>
+
+  <!-- =================================================================== -->
+  <!-- Grade 0 Lapped Black Granite Table (1.000 x 0.800 x 0.100 m, Z=0)   -->
+  <!-- =================================================================== -->
+  <joint name="world_to_granite_table" type="fixed">
+    <origin xyz="0.500 0.400 -0.050" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="granite_table"/>
+  </joint>
+  <link name="granite_table">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="240.0"/>
+      <inertia ixx="13.0" ixy="0" ixz="0" iyy="20.2" iyz="0" izz="32.8"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.000 0.800 0.100"/></geometry>
+      <material name="granite"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><box size="1.000 0.800 0.100"/></geometry>
+    </collision>
+    <!-- 4x EPDM Perimeter Bumpers (20 x 25 mm, flush at X=0..1.0, Y=0..0.8, world Z=-0.0095..0.0155) -->
+    <visual><origin xyz="0 -0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0 -0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
+    <visual><origin xyz="0 0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0 0.410 0.053" rpy="0 0 0"/><geometry><box size="1.040 0.020 0.025"/></geometry></collision>
+    <visual><origin xyz="-0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="-0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
+    <visual><origin xyz="0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry><material name="epdm"/></visual>
+    <collision><origin xyz="0.510 0 0.053" rpy="0 0 0"/><geometry><box size="0.020 0.800 0.025"/></geometry></collision>
+  </link>
+
+  <!-- =================================================================== -->
+  <!-- Floating Robot Base Sled (4.00 kg, Pad A ear to y=+145 mm)          -->
+  <!-- Planar 3-DOF chain: robot_sled_x -> robot_sled_y -> robot_sled_yaw  -->
+  <!-- =================================================================== -->
+  <link name="robot_sled_x_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-6"/><inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/></inertial>
+  </link>
+  <link name="robot_sled_y_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-6"/><inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/></inertial>
+  </link>
+  <joint name="robot_sled_x" type="prismatic">
+    <origin xyz="0.500 0.325 0.000" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="robot_sled_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="50" velocity="2.0" lower="-0.35" upper="0.35"/>
+  </joint>
+  <joint name="robot_sled_y" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="robot_sled_x_link"/>
+    <child link="robot_sled_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="50" velocity="2.0" lower="-0.215" upper="0.335"/>
+  </joint>
+  <joint name="robot_sled_yaw" type="continuous">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="robot_sled_y_link"/>
+    <child link="robot_base_sled"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="robot_base_sled">
+    <inertial>
+      <origin xyz="0.0 0.0 0.052" rpy="0 0 0"/>
+      <mass value="4.00"/>
+      <inertia ixx="0.01908" ixy="0" ixz="0" iyy="0.03295" iyz="0" izz="0.04613"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/robot_sled.stl"/></geometry>
+      <material name="alu_6061"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/robot_sled.stl"/></geometry>
+    </collision>
+  </link>
+
+  <!-- =================================================================== -->
+  <!-- Official LeRobot SO-101 6-DOF Follower Chain (so101_new_calib.urdf) -->
+  <!-- Mount offset places shoulder_pan strictly at world (0.500, 0.325)   -->
+  <!-- =================================================================== -->
+  <joint name="so101_base_mount_joint" type="fixed">
+    <origin xyz="0 -0.0388353 0.1224" rpy="0 0 1.570796327"/>
+    <parent link="robot_base_sled"/>
+    <child link="base_link"/>
+  </joint>
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0.0137179 -5.19711e-05 0.0334843" rpy="0 0 0"/>
+      <mass value="0.147"/>
+      <inertia ixx="0.000114686" ixy="-4.59787e-07" ixz="4.97151e-06" iyy="0.000136117" iyz="9.75275e-08" izz="0.000130364"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_base_link.stl"/></geometry>
+      <material name="pla_charcoal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_base_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="shoulder_link">
+    <inertial>
+      <origin xyz="-0.0307604 -1.66727e-05 -0.0252713" rpy="0 0 0"/>
+      <mass value="0.100006"/>
+      <inertia ixx="8.3759e-05" ixy="7.55525e-08" ixz="-1.16342e-06" iyy="8.10403e-05" iyz="1.54663e-07" izz="2.39783e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_shoulder_link.stl"/></geometry>
+      <material name="pla_charcoal"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_shoulder_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="upper_arm_link">
+    <inertial>
+      <origin xyz="-0.0898471 -0.00838224 0.0184089" rpy="0 0 0"/>
+      <mass value="0.103"/>
+      <inertia ixx="4.08002e-05" ixy="-1.97819e-05" ixz="-4.03016e-08" iyy="0.000147318" iyz="8.97326e-09" izz="0.000142487"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_upper_arm_link.stl"/></geometry>
+      <material name="so101_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_upper_arm_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="lower_arm_link">
+    <inertial>
+      <origin xyz="-0.0980701 0.00324376 0.0182831" rpy="0 0 0"/>
+      <mass value="0.104"/>
+      <inertia ixx="2.87438e-05" ixy="7.41152e-06" ixz="1.26409e-06" iyy="0.000159844" iyz="-4.90188e-08" izz="0.00014529"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_lower_arm_link.stl"/></geometry>
+      <material name="so101_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_lower_arm_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="wrist_link">
+    <inertial>
+      <origin xyz="-0.000103312 -0.0386143 0.0281156" rpy="0 0 0"/>
+      <mass value="0.079"/>
+      <inertia ixx="3.68263e-05" ixy="1.7893e-08" ixz="-5.28128e-08" iyy="2.5391e-05" iyz="3.6412e-06" izz="2.1e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_wrist_link.stl"/></geometry>
+      <material name="so101_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_wrist_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="gripper_link">
+    <inertial>
+      <origin xyz="0.000213627 0.000245138 -0.025187" rpy="0 0 0"/>
+      <mass value="0.087"/>
+      <inertia ixx="2.75087e-05" ixy="-3.35241e-07" ixz="-5.7352e-06" iyy="4.33657e-05" iyz="-5.17847e-08" izz="3.45059e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_gripper_link.stl"/></geometry>
+      <material name="so101_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_gripper_link.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="moving_jaw_so101_v1_link">
+    <inertial>
+      <origin xyz="-0.00157495 -0.0300244 0.0192755" rpy="0 0 0"/>
+      <mass value="0.012"/>
+      <inertia ixx="6.61427e-06" ixy="-3.19807e-07" ixz="-5.90717e-09" iyy="1.89032e-06" iyz="-1.09945e-07" izz="5.28738e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_moving_jaw_so101_v1_link.stl"/></geometry>
+      <material name="so101_orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/so101_moving_jaw_so101_v1_link.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="shoulder_pan" type="revolute">
+    <origin xyz="0.0388353 -8.97657e-09 0.0624" rpy="3.14159 4.18253e-17 -3.14159"/>
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-1.91986" upper="1.91986"/>
+  </joint>
+  <joint name="shoulder_lift" type="revolute">
+    <origin xyz="-0.0303992 -0.0182778 -0.0542" rpy="-1.5708 -1.5708 0"/>
+    <parent link="shoulder_link"/>
+    <child link="upper_arm_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-1.74533" upper="1.74533"/>
+  </joint>
+  <joint name="elbow_flex" type="revolute">
+    <origin xyz="-0.11257 -0.028 1.73763e-16" rpy="-3.63608e-16 8.74301e-16 1.5708"/>
+    <parent link="upper_arm_link"/>
+    <child link="lower_arm_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-1.69" upper="1.69"/>
+  </joint>
+  <joint name="wrist_flex" type="revolute">
+    <origin xyz="-0.1349 0.0052 3.62355e-17" rpy="4.02456e-15 8.67362e-16 -1.5708"/>
+    <parent link="lower_arm_link"/>
+    <child link="wrist_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-1.65806" upper="1.65806"/>
+  </joint>
+  <joint name="wrist_roll" type="revolute">
+    <origin xyz="5.55112e-17 -0.0611 0.0181" rpy="1.5708 0.0486795 3.14159"/>
+    <parent link="wrist_link"/>
+    <child link="gripper_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-2.74385" upper="2.84121"/>
+  </joint>
+  <joint name="gripper" type="revolute">
+    <origin xyz="0.0202 0.0188 -0.0234" rpy="1.5708 -5.24284e-08 -1.41553e-15"/>
+    <parent link="gripper_link"/>
+    <child link="moving_jaw_so101_v1_link"/>
+    <axis xyz="0 0 1"/>
+    <limit effort="10" velocity="10" lower="-0.174533" upper="1.74533"/>
+  </joint>
+  <link name="gripper_frame_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-9"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+  </link>
+  <joint name="gripper_frame_joint" type="fixed">
+    <origin xyz="-0.0079 -0.000218121 -0.0981274" rpy="0 3.14159 0"/>
+    <parent link="gripper_link"/>
+    <child link="gripper_frame_link"/>
+  </joint>
+
+  <!-- =================================================================== -->
+  <!-- Floating Target Sled (2.50 kg) + Assembly Rail (0.25 kg) = 2.75 kg  -->
+  <!-- =================================================================== -->
+  <link name="target_sled_x_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-6"/><inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/></inertial>
+  </link>
+  <link name="target_sled_y_link">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-6"/><inertia ixx="1e-9" ixy="0" ixz="0" iyy="1e-9" iyz="0" izz="1e-9"/></inertial>
+  </link>
+  <joint name="target_sled_x" type="prismatic">
+    <origin xyz="0.500 0.640 0.000" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="target_sled_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit effort="50" velocity="2.0" lower="-0.33" upper="0.33"/>
+  </joint>
+  <joint name="target_sled_y" type="prismatic">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="target_sled_x_link"/>
+    <child link="target_sled_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="50" velocity="2.0" lower="-0.57" upper="0.09"/>
+  </joint>
+  <joint name="target_sled_yaw" type="continuous">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="target_sled_y_link"/>
+    <child link="target_sled"/>
+    <axis xyz="0 0 1"/>
+  </joint>
+  <link name="target_sled">
+    <inertial>
+      <origin xyz="0.0 0.0 0.036" rpy="0 0 0"/>
+      <mass value="2.50"/>
+      <inertia ixx="0.004604" ixy="0" ixz="0" iyy="0.024604" iyz="0" izz="0.028167"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/target_sled.stl"/></geometry>
+      <material name="alu_blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/target_sled.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="target_rail_fixed" type="fixed">
+    <origin xyz="0.0 -0.054 0.068" rpy="0 0 0"/>
+    <parent link="target_sled"/>
+    <child link="assembly_rail"/>
+  </joint>
+  <link name="assembly_rail">
+    <inertial>
+      <origin xyz="0.0 0.0 0.015" rpy="0 0 0"/>
+      <mass value="0.25"/>
+      <inertia ixx="3.075e-05" ixy="0" ixz="0" iyy="0.0024271" iyz="0" izz="0.0024203"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/assembly_rail.stl"/></geometry>
+      <material name="alu_silver"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/assembly_rail.stl"/></geometry>
+    </collision>
+  </link>
+  <link name="rail_slot_1">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-9"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+  </link>
+  <joint name="rail_slot_1_joint" type="fixed">
+    <origin xyz="-0.120 0.0 0.030" rpy="0 0 0"/>
+    <parent link="assembly_rail"/>
+    <child link="rail_slot_1"/>
+  </joint>
+  <link name="rail_slot_2">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-9"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+  </link>
+  <joint name="rail_slot_2_joint" type="fixed">
+    <origin xyz="-0.040 0.0 0.030" rpy="0 0 0"/>
+    <parent link="assembly_rail"/>
+    <child link="rail_slot_2"/>
+  </joint>
+  <link name="rail_slot_3">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-9"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+  </link>
+  <joint name="rail_slot_3_joint" type="fixed">
+    <origin xyz="0.040 0.0 0.030" rpy="0 0 0"/>
+    <parent link="assembly_rail"/>
+    <child link="rail_slot_3"/>
+  </joint>
+  <link name="rail_slot_4">
+    <inertial><origin xyz="0 0 0" rpy="0 0 0"/><mass value="1e-9"/><inertia ixx="0" ixy="0" ixz="0" iyy="0" iyz="0" izz="0"/></inertial>
+  </link>
+  <joint name="rail_slot_4_joint" type="fixed">
+    <origin xyz="0.120 0.0 0.030" rpy="0 0 0"/>
+    <parent link="assembly_rail"/>
+    <child link="rail_slot_4"/>
+  </joint>
+
+  <!-- =================================================================== -->
+  <!-- Floating Assembly Specimens                                         -->
+  <!-- =================================================================== -->
+  <joint name="fj_truss_left" type="floating">
+    <origin xyz="0.24 0.42 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="truss_left"/>
+  </joint>
+  <link name="truss_left">
+    <inertial>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00034" ixy="0" ixz="0" iyy="0.00034" iyz="0" izz="0.000288"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/truss.stl"/></geometry>
+      <material name="truss_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/truss.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="fj_truss_right" type="floating">
+    <origin xyz="0.76 0.42 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="truss_right"/>
+  </joint>
+  <link name="truss_right">
+    <inertial>
+      <origin xyz="0 0 0.07" rpy="0 0 0"/>
+      <mass value="0.12"/>
+      <inertia ixx="0.00034" ixy="0" ixz="0" iyy="0.00034" iyz="0" izz="0.000288"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/truss.stl"/></geometry>
+      <material name="truss_yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/truss.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="fj_solar_left" type="floating">
+    <origin xyz="0.195 0.25 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="solar_left"/>
+  </joint>
+  <link name="solar_left">
+    <inertial>
+      <origin xyz="0 0 0.004" rpy="0 0 0"/>
+      <mass value="0.14"/>
+      <inertia ixx="0.00016875" ixy="0" ixz="0" iyy="0.00072991" iyz="0" izz="0.00089717"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/solar_panel.stl"/></geometry>
+      <material name="solar_dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/solar_panel.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="fj_solar_right" type="floating">
+    <origin xyz="0.805 0.25 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="solar_right"/>
+  </joint>
+  <link name="solar_right">
+    <inertial>
+      <origin xyz="0 0 0.004" rpy="0 0 0"/>
+      <mass value="0.14"/>
+      <inertia ixx="0.00016875" ixy="0" ixz="0" iyy="0.00072991" iyz="0" izz="0.00089717"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/solar_panel.stl"/></geometry>
+      <material name="solar_dark"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/solar_panel.stl"/></geometry>
+    </collision>
+  </link>
+  <joint name="fj_cal_cube" type="floating">
+    <origin xyz="0.41 0.135 0" rpy="0 0 0"/>
+    <parent link="world"/>
+    <child link="cal_cube"/>
+  </joint>
+  <link name="cal_cube">
+    <inertial>
+      <origin xyz="0 0 0.03" rpy="0 0 0"/>
+      <mass value="0.4"/>
+      <inertia ixx="0.00024" ixy="0" ixz="0" iyy="0.00024" iyz="0" izz="0.00024"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/cal_cube.stl"/></geometry>
+      <material name="cal_red"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><mesh filename="../assets/meshes/collision/cal_cube.stl"/></geometry>
+    </collision>
+  </link>
+</robot>

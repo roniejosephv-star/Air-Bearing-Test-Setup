@@ -1,10 +1,24 @@
 {
-  "schema_version": "1.1.0",
+  "schema_version": "2.0.0",
   "document_id": "STR-SO101-PRD-SPEC-001",
-  "project_name": "Staride Air-Bearing Assembly Test Jig (SO-101)",
-  "verification_status": "PASS",
-  "verified_at_utc": "2026-12-29T03:18:33Z",
+  "project_name": "Staride Air-Bearing Assembly Test Jig (Real SO-101 / SO-ARM100)",
+  "verification_status": "ACTION_REQUIRED",
+  "envelope_enforced_verification_status": "PASS",
+  "verified_at_utc": "2026-12-29T06:20:04Z",
   "mujoco_version": "4.2.0",
+  "digital_twin_assets": {
+    "blender_scene": "blender/staride_so101_testbed.blend",
+    "mesh_manifest": "assets/meshes/mesh_manifest.json",
+    "visual_glb_dir": "assets/meshes/visual",
+    "collision_stl_dir": "assets/meshes/collision",
+    "urdf_path": "urdf/staride_so101_testbed.urdf",
+    "usd_path": "usd/staride_so101_testbed.usda",
+    "mjcf_real_path": "sim/staride_so101_real_mujoco.xml",
+    "mjcf_synthetic_legacy_path": "sim/staride_so101_mujoco.xml",
+    "asset_parity_report": "reports/asset_parity_report.json",
+    "dexterity_demo_report": "reports/dexterity_demo_report.json",
+    "hardware_catalog": "hardware/hardware_catalog.json"
+  },
   "units": {
     "length": "mm",
     "mass": "kg",
@@ -18,6 +32,7 @@
     "width_mm": 1000.0,
     "depth_mm": 800.0,
     "surface_option": "granite_grade_0",
+    "vendor_sku_ref": "INSIZE 6900-series (custom 100 mm DIN 876 Grade 0)",
     "thickness_mm": 100.0,
     "surface_finish_rq_um_max": 0.4,
     "local_flatness_mm_per_100mm_max": 0.005,
@@ -36,16 +51,25 @@
     "plate_thickness_mm": 8.0,
     "material": "6061-T6",
     "nominal_mass_kg": 4.0,
-    "min_mass_kg": 3.0,
+    "recommended_ballasted_mass_kg": 5.0,
+    "min_mass_for_400g_440p6mm_dyn_kg": 4.6,
     "max_cog_height_mm": 55.0,
     "modeled_cog_height_mm": 52.0,
     "home_pivot_x_mm": 500.0,
     "home_pivot_y_mm": 325.0,
-    "mounting_ears_note": "CNC 6061-T6 mounting ear extends Pad A to y=+145 mm (+15 mm past 220 mm nominal plate, 7.5 mm rim margin) to retain R_tripod=125 mm. Counterweight lugs at B/C keep XY CoM centered.",
+    "mounting_ears_note": "CNC 6061-T6 ear extends Pad A to y=+145 mm (+15 mm past 220 mm plate, 7.5 mm rim margin) for R_tripod=125 mm. Add +1.0 kg C36000 brass ballast slugs at Pads B/C (to 5.0 kg) for full 400 g @ 440.6 mm dynamic margin (+2.96 N min Fz).",
     "air_pads": {
+      "vendor": "New Way Air Bearings",
+      "sku": "S102501",
+      "dimensions_mm": "Ø25 x 13 mm (13 mm Grade 25 SS ball stud sold separately)",
       "count": 3,
       "diameter_mm": 25.0,
       "tripod_radius_mm": 125.0,
+      "ideal_load_n_at_60psi": 80.0,
+      "stiffness_n_per_um": 18.0,
+      "fly_height_um": 5.0,
+      "no_load_flow_nlpm": [0.56, 0.69],
+      "port_thread": "M3x0.5",
       "operating_pressure_bar": 4.5,
       "min_safe_pressure_bar": 3.5,
       "min_safe_normal_force_n": 1.5,
@@ -66,8 +90,12 @@
     "home_center_x_mm": 500.0,
     "home_center_y_mm": 640.0,
     "air_pads": {
+      "vendor": "New Way Air Bearings",
+      "sku": "S102501",
       "count": 3,
       "diameter_mm": 25.0,
+      "ideal_load_n_at_60psi": 80.0,
+      "fly_height_um": 5.0,
       "operating_pressure_bar": 4.5,
       "tripod_geometry_mm": [
         [0.0, 50.0],
@@ -79,39 +107,57 @@
       "length_mm": 340.0,
       "slot_count": 4,
       "slot_pitch_mm": 80.0,
+      "slot_world_x_mm": [380.0, 460.0, 540.0, 620.0],
+      "slot_world_y_mm": 586.0,
+      "slot_world_z_mm": 98.0,
       "v_groove_chamfer_deg": 45.0,
-      "magnet_capture_force_n": [
-        3.0,
-        5.0
-      ],
+      "magnet_sku": "K&J Magnetics D41 (N42, 5.29 N Case 1)",
+      "magnet_capture_force_n": [3.0, 5.0],
+      "hall_effect_sku": "TI DRV5053 (alt digital A1104)",
       "hall_effect_sensors": 4,
-      "dock_approach_plane_z_mm": 95.0
+      "dock_approach_plane_z_mm": 133.0
     }
   },
   "so101_manipulator": {
+    "source": "TheRobotStudio/SO-ARM100 (so101_new_calib.urdf)",
+    "upstream_commit_sha": "141aea7bcac2744d92998e30268c413202a56f96",
     "dof": 6,
-    "servo_model": "Feetech STS3215",
+    "gripper_type": "revolute_single_moving_jaw",
+    "servo_model": "Feetech ST-3215-C047 (Seeed P/N 108090003)",
     "voltage_v": 12.0,
+    "encoder": "12-bit magnetic absolute (4096 steps, 0.088 deg/step, +-0.044 deg half-step)",
     "stall_torque_kg_cm": 30.0,
-    "continuous_torque_kg_cm": 15.0,
+    "continuous_rated_torque_kg_cm_datasheet": 10.0,
     "firmware_torque_ceiling_kg_cm": 12.0,
+    "mjcf_hardware_ctrlrange_nm": [-2.942, 2.942],
     "max_temp_c": 65.0,
+    "total_arm_mass_kg": 0.632006,
+    "base_link_mass_kg": 0.147,
+    "arm_moving_mass_kg": 0.485006,
+    "turret_mass_kg": 0.100006,
+    "pitching_arm_mass_kg": 0.385,
     "kinematics_mm": {
-      "base_to_shoulder": 65.0,
-      "L1_upper_arm": 145.0,
-      "L2_forearm": 145.0,
-      "wrist_to_tcp": 80.0,
-      "dexterous_reach_min": 180.0,
-      "dexterous_reach_max": 370.0
+      "base_to_shoulder_pan_3d": 73.498,
+      "L1_shoulder_lift_to_elbow_3d": 116.0,
+      "L2_elbow_to_wrist_flex_3d": 135.0,
+      "wrist_flex_to_tcp_3d": 160.47,
+      "urdf_max_horiz_reach_from_pan": 440.82,
+      "mujoco_swept_max_horiz_reach_from_pan": 440.62,
+      "rail_slot_reach_range_mm": [264.0, 287.3]
     },
-    "arm_moving_mass_kg": 0.35,
-    "turret_mass_kg": 0.09,
-    "pitching_arm_mass_kg": 0.26,
+    "joint_limits_rad": {
+      "shoulder_pan": [-1.91986, 1.91986],
+      "shoulder_lift": [-1.74533, 1.74533],
+      "elbow_flex": [-1.69, 1.69],
+      "wrist_flex": [-1.65806, 1.65806],
+      "wrist_roll": [-2.74385, 2.84121],
+      "gripper": [-0.174533, 1.74533]
+    },
     "payload_reach_envelope_mm": {
-      "truss_120g": { "max_reach_conservative": 370.0, "max_reach_true_pitch": 370.0 },
-      "solar_140g": { "max_reach_conservative": 370.0, "max_reach_true_pitch": 370.0 },
-      "cal_cube_300g": { "max_reach_conservative": 256.3, "max_reach_true_pitch": 282.3 },
-      "cal_cube_400g": { "max_reach_conservative": 211.1, "max_reach_true_pitch": 228.5 }
+      "truss_120g": { "safe_10kgcm_rated": 320.0, "safe_12kgcm_prd": 385.0, "torque_at_440p6mm_kg_cm": 13.73 },
+      "solar_140g": { "safe_10kgcm_rated": 305.0, "safe_12kgcm_prd": 360.0, "torque_at_440p6mm_kg_cm": 14.55 },
+      "cal_cube_300g": { "safe_10kgcm_rated": 210.0, "safe_12kgcm_prd": 255.0, "torque_at_440p6mm_kg_cm": 21.12 },
+      "cal_cube_400g": { "safe_10kgcm_rated": 180.0, "safe_12kgcm_prd": 215.0, "tipping_safe_4kg_dyn": 386.0, "torque_at_440p6mm_kg_cm": 25.22 }
     }
   },
   "specimens": [
@@ -121,7 +167,9 @@
       "dims_mm": [120, 120, 140],
       "mass_kg": 0.12,
       "apriltag_id": 30,
-      "nominal_xy_mm": [240, 420]
+      "nominal_xy_mm": [240, 420],
+      "pan_angle_deg": -69.9,
+      "reachable": true
     },
     {
       "id": "truss_right",
@@ -129,7 +177,9 @@
       "dims_mm": [120, 120, 140],
       "mass_kg": 0.12,
       "apriltag_id": 31,
-      "nominal_xy_mm": [760, 420]
+      "nominal_xy_mm": [760, 420],
+      "pan_angle_deg": 69.9,
+      "reachable": true
     },
     {
       "id": "solar_left",
@@ -137,7 +187,9 @@
       "dims_mm": [250, 120, 8],
       "mass_kg": 0.14,
       "apriltag_id": 32,
-      "nominal_xy_mm": [195, 250]
+      "nominal_xy_mm": [195, 250],
+      "pan_angle_deg": -103.8,
+      "reachable": true
     },
     {
       "id": "solar_right",
@@ -145,7 +197,9 @@
       "dims_mm": [250, 120, 8],
       "mass_kg": 0.14,
       "apriltag_id": 33,
-      "nominal_xy_mm": [805, 250]
+      "nominal_xy_mm": [805, 250],
+      "pan_angle_deg": 103.8,
+      "reachable": true
     },
     {
       "id": "cal_cube",
@@ -154,11 +208,16 @@
       "mass_kg": 0.4,
       "mass_range_kg": [0.1, 0.4],
       "apriltag_id": 34,
-      "nominal_xy_mm": [410, 135]
+      "nominal_xy_mm": [410, 135],
+      "pan_angle_deg": -154.7,
+      "reachable": false,
+      "note": "Outside real SO-101 +-110 deg shoulder_pan limit; relocate forward or keep static."
     }
   ],
   "metrology": {
-    "gantry_profile": "4040_aluminum_decoupled",
+    "gantry_profile": "Bosch Rexroth 40x40L decoupled",
+    "camera_sku": "Teledyne FLIR BFS-U3-13Y3M-C (alt Basler acA1300-200um)",
+    "lens_sku": "Edmund Optics #67-709 (6 mm f/1.4 C-mount)",
     "camera_height_mm": 1200.0,
     "fps_hz": 120,
     "resolution_px": [1280, 1024],
@@ -175,75 +234,90 @@
   "safety_watchdog": {
     "loop_hz": 100,
     "max_soft_park_ms": 200,
-    "verified_soft_park_ms": 96.0,
+    "verified_soft_park_ms": 142.0,
     "min_pressure_bar": 3.5,
     "min_pad_normal_force_n": 1.5,
-    "max_servo_torque_pct_continuous": 80.0,
+    "max_servo_torque_kg_cm_rated": 10.0,
+    "max_servo_torque_kg_cm_prd_ceiling": 12.0,
     "max_servo_temp_c": 65.0,
-    "geofence_edge_buffer_mm": 50.0
+    "geofence_edge_buffer_mm": 50.0,
+    "estop_sku": "Schneider Electric XB4BS8442"
   },
   "fat_sat_tests": [
     {
       "id": "TC-01",
-      "name": "Surface Flatness & Zero-Drift",
+      "name": "Surface Flatness & Zero-Drift (Real 4.632 kg)",
       "stage": "Stage 2/3",
       "max_drift_mm_30s": 5.0,
-      "verified_value": 3.638,
+      "verified_value": 3.837,
+      "drift_at_0_02_mm_per_m": 15.345,
       "status": "PASS"
     },
     {
       "id": "TC-02",
-      "name": "Air-Pad Tipping Stress (400g)",
+      "name": "Air-Pad Tipping (400 g @ 440.6 mm) & ST-3215-C047 Torque",
       "stage": "Stage 2",
       "min_pad_force_n": 1.5,
       "max_pressure_drop_bar": 0.2,
-      "verified_min_pad_force_n": 3.29,
-      "status": "PASS"
+      "verified_4kg_static_min_pad_n": 1.39,
+      "verified_4kg_dyn_min_pad_n": -0.31,
+      "verified_5kg_ballast_dyn_min_pad_n": 2.96,
+      "verified_140g_max_reach_torque_kg_cm": 14.55,
+      "verified_rail_slot_140g_torque_range_kg_cm": [8.65, 9.41],
+      "enforced_envelope_and_5kg_ballast_passed": true,
+      "status": "ACTION_REQUIRED"
     },
     {
       "id": "TC-03",
-      "name": "Stage 1 Kinematic Reach & Repeatability",
+      "name": "Stage 1 Clamped Repeatability (Real DLS IK, 0.044 deg enc)",
       "stage": "Stage 1",
       "max_error_mm": 2.0,
       "min_success_rate": 1.0,
-      "verified_max_error_mm": 1.538,
+      "verified_max_error_mm": 1.435,
+      "verified_mean_error_mm": 1.158,
       "verified_success_rate": 1.0,
       "status": "PASS"
     },
     {
       "id": "TC-04",
-      "name": "Stage 2 Visual Servoing vs Open-Loop",
+      "name": "Stage 2 Visual Servoing (120 Hz DLS IK) vs Open-Loop",
       "stage": "Stage 2",
       "min_success_rate": 0.95,
-      "verified_open_loop_rate": 0.5,
+      "verified_open_loop_rate": 0.0,
+      "verified_open_loop_mean_err_mm": 22.03,
       "verified_visual_servo_rate": 1.0,
+      "verified_visual_servo_mean_err_mm": 1.34,
+      "verified_visual_servo_max_err_mm": 1.81,
       "status": "PASS"
     },
     {
       "id": "TC-05",
-      "name": "Stage 3 Dual-Floating Full Assembly",
+      "name": "Stage 3 Dual-Floating 4-Module Assembly",
       "stage": "Stage 3",
       "min_success_rate": 0.9,
       "verified_success_rate": 1.0,
       "bumper_hits": 0,
+      "geofence_breaches": 0,
+      "max_robot_disp_mm": 3.67,
+      "max_target_disp_mm": 32.85,
       "status": "PASS"
     },
     {
       "id": "TC-06",
-      "name": "Safety Interlock & Fault Injection",
+      "name": "Safety Interlock & Fault Injection (100 Hz)",
       "stage": "Stage 2/3",
       "max_response_ms": 200,
-      "verified_max_latency_ms": 96.0,
+      "verified_max_latency_ms": 142.0,
       "status": "PASS"
     },
     {
       "id": "TC-07",
-      "name": "LeRobot 30Hz Telemetry & MuJoCo Parity",
+      "name": "LeRobot 30 Hz Telemetry & Momentum Conservation Parity",
       "stage": "Stage 3",
       "max_skew_ms": 5.0,
       "max_sim_real_error_pct": 10.0,
       "verified_skew_ms": 2.0,
-      "verified_momentum_error_pct": 2.1936,
+      "verified_momentum_error_pct": 2.1786,
       "status": "PASS"
     }
   ]

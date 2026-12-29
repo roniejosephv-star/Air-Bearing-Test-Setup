@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0.0",
+  "all_checks_passed": true,
+  "checks": {
+    "all_13_collision_stls_watertight": true,
+    "urdf_matches_upstream_so101_verbatim": true,
+    "usd_zero_external_refs": true,
+    "usd_zup_meters": true,
+    "so101_total_mass_parity": true,
+    "so101_moving_mass_parity": true,
+    "so101_pitching_mass_parity": true,
+    "robot_sled_mass_4kg_parity": true,
+    "target_sled_total_mass_2p75kg_parity": true,
+    "specimen_mass_parity": true,
+    "so101_joint_axes_and_limits_parity": true,
+    "shoulder_pan_xy_at_0p500_0p325": true,
+    "max_reach_approx_440p8mm": true,
+    "mjcf_zero_initial_penetrations": true,
+    "mjcf_2s_zero_nans": true,
+    "mjcf_2s_zero_deep_penetrations": true
+  },
+  "collision_stls_watertight": {
+    "robot_sled": true,
+    "target_sled": true,
+    "assembly_rail": true,
+    "truss": true,
+    "solar_panel": true,
+    "cal_cube": true,
+    "so101_base_link": true,
+    "so101_shoulder_link": true,
+    "so101_upper_arm_link": true,
+    "so101_lower_arm_link": true,
+    "so101_wrist_link": true,
+    "so101_gripper_link": true,
+    "so101_moving_jaw_so101_v1_link": true
+  },
+  "urdf": {
+    "urdf_version_loader": "0.0.60",
+    "num_links": 26,
+    "num_joints": 25,
+    "num_actuated_joints": 17,
+    "scene_geometries_loaded": 20,
+    "so101_link_masses_kg": {
+      "base_link": 0.147,
+      "shoulder_link": 0.100006,
+      "upper_arm_link": 0.103,
+      "lower_arm_link": 0.104,
+      "wrist_link": 0.079,
+      "gripper_link": 0.087,
+      "moving_jaw_so101_v1_link": 0.012
+    },
+    "so101_total_mass_kg": 0.632006,
+    "so101_moving_mass_kg": 0.485006,
+    "so101_pitching_mass_kg": 0.385,
+    "robot_sled_mass_kg": 4.0,
+    "target_sled_mass_kg": 2.5,
+    "assembly_rail_mass_kg": 0.25,
+    "target_sled_total_mass_kg": 2.75,
+    "specimen_masses_kg": {
+      "truss_left": 0.12,
+      "truss_right": 0.12,
+      "solar_left": 0.14,
+      "solar_right": 0.14,
+      "cal_cube": 0.4
+    },
+    "so101_joints": {
+      "shoulder_pan": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.91986,
+        "upper_rad": 1.91986
+      },
+      "shoulder_lift": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.74533,
+        "upper_rad": 1.74533
+      },
+      "elbow_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.69,
+        "upper_rad": 1.69
+      },
+      "wrist_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.65806,
+        "upper_rad": 1.65806
+      },
+      "wrist_roll": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -2.74385,
+        "upper_rad": 2.84121
+      },
+      "gripper": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -0.174533,
+        "upper_rad": 1.74533
+      }
+    },
+    "shoulder_pan_world_xyz_m": [
+      0.5000000089686047,
+      0.325,
+      0.1848
+    ],
+    "zero_pose_tcp_world_xyz_m": [
+      0.500009211982845,
+      0.6775261702201599,
+      0.34886971024033286
+    ]
+  },
+  "usd": {
+    "usd_version": [
+      0,
+      26,
+      11
+    ],
+    "up_axis": "Z",
+    "meters_per_unit": 1.0,
+    "gravity": [
+      0.0,
+      0.0,
+      -9.8100004196167
+    ],
+    "external_layer_refs": [],
+    "total_prims": 137,
+    "mesh_prims": 15,
+    "total_embedded_verts": 4564,
+    "total_embedded_tris": 9964,
+    "rigid_body_prims": 19,
+    "so101_link_masses_kg": {
+      "base_link": 0.1469999998807907,
+      "shoulder_link": 0.10000599920749664,
+      "upper_arm_link": 0.10300000011920929,
+      "lower_arm_link": 0.10400000214576721,
+      "wrist_link": 0.07900000363588333,
+      "gripper_link": 0.08699999749660492,
+      "moving_jaw_so101_v1_link": 0.012000000104308128
+    },
+    "so101_total_mass_kg": 0.6320060025900602,
+    "so101_moving_mass_kg": 0.4850060027092695,
+    "so101_pitching_mass_kg": 0.3850000035017729,
+    "robot_sled_mass_kg": 4.0,
+    "target_sled_mass_kg": 2.5,
+    "assembly_rail_mass_kg": 0.25,
+    "target_sled_total_mass_kg": 2.75,
+    "specimen_masses_kg": {
+      "truss_left": 0.11999999731779099,
+      "truss_right": 0.11999999731779099,
+      "solar_left": 0.14000000059604645,
+      "solar_right": 0.14000000059604645,
+      "cal_cube": 0.4000000059604645
+    },
+    "so101_joints": {
+      "shoulder_pan": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.9198600466648905,
+        "upper_rad": 1.9198600466648905,
+        "lower_deg": -109.9998779296875,
+        "upper_deg": 109.9998779296875
+      },
+      "shoulder_lift": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.7453300509426566,
+        "upper_rad": 1.7453300509426566,
+        "lower_deg": -100.00004577636719,
+        "upper_deg": 100.00004577636719
+      },
+      "elbow_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.6899999498190612,
+        "upper_rad": 1.6899999498190612,
+        "lower_deg": -96.82986450195312,
+        "upper_deg": 96.82986450195312
+      },
+      "wrist_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.6580599930754685,
+        "upper_rad": 1.6580599930754685,
+        "lower_deg": -94.99983978271484,
+        "upper_deg": 94.99983978271484
+      },
+      "wrist_roll": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -2.743850077418677,
+        "upper_rad": 2.841209920549794,
+        "lower_deg": -157.21102905273438,
+        "upper_deg": 162.78933715820312
+      },
+      "gripper": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -0.1745329917784602,
+        "upper_rad": 1.7453300509426566,
+        "lower_deg": -10.000003814697266,
+        "upper_deg": 100.00004577636719
+      }
+    },
+    "shoulder_pan_world_xyz_m": [
+      0.50000000897657,
+      0.325,
+      0.18480000000000002
+    ],
+    "zero_pose_tcp_world_xyz_m": [
+      0.500009213506013,
+      0.6775261697666822,
+      0.34886970457746047
+    ]
+  },
+  "mjcf": {
+    "mujoco_version": "4.2.0",
+    "nbody": 17,
+    "ngeom": 20,
+    "njnt": 17,
+    "nu": 6,
+    "nsensor": 10,
+    "nmesh": 13,
+    "so101_link_masses_kg": {
+      "base_link": 0.147,
+      "shoulder_link": 0.100006,
+      "upper_arm_link": 0.103,
+      "lower_arm_link": 0.104,
+      "wrist_link": 0.079,
+      "gripper_link": 0.087,
+      "moving_jaw_so101_v1_link": 0.012
+    },
+    "so101_total_mass_kg": 0.632006,
+    "so101_moving_mass_kg": 0.485006,
+    "so101_pitching_mass_kg": 0.385,
+    "robot_sled_mass_kg": 4.0,
+    "target_sled_mass_kg": 2.5,
+    "assembly_rail_mass_kg": 0.25,
+    "target_sled_total_mass_kg": 2.75,
+    "specimen_masses_kg": {
+      "truss_left": 0.12,
+      "truss_right": 0.12,
+      "solar_left": 0.14,
+      "solar_right": 0.14,
+      "cal_cube": 0.4
+    },
+    "so101_joints": {
+      "shoulder_pan": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.91986,
+        "upper_rad": 1.91986
+      },
+      "shoulder_lift": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.74533,
+        "upper_rad": 1.74533
+      },
+      "elbow_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.69,
+        "upper_rad": 1.69
+      },
+      "wrist_flex": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -1.65806,
+        "upper_rad": 1.65806
+      },
+      "wrist_roll": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -2.74385,
+        "upper_rad": 2.84121
+      },
+      "gripper": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "lower_rad": -0.174533,
+        "upper_rad": 1.74533
+      }
+    },
+    "actuator_ctrlrange_nm": {
+      "act_shoulder_pan": [
+        -2.942,
+        2.942
+      ],
+      "act_shoulder_lift": [
+        -2.942,
+        2.942
+      ],
+      "act_elbow_flex": [
+        -2.942,
+        2.942
+      ],
+      "act_wrist_flex": [
+        -2.942,
+        2.942
+      ],
+      "act_wrist_roll": [
+        -2.942,
+        2.942
+      ],
+      "act_gripper": [
+        -2.942,
+        2.942
+      ]
+    },
+    "shoulder_pan_world_xyz_m": [
+      0.50000000897657,
+      0.325,
+      0.18480500000000002
+    ],
+    "zero_pose_tcp_world_xyz_m": [
+      0.5000092120718023,
+      0.6775261702212121,
+      0.34887471022904404
+    ],
+    "max_horiz_reach_from_pan_mm": 440.6853331805062,
+    "max_horiz_reach_q_rad": {
+      "shoulder_lift": 1.373478888888889,
+      "elbow_flex": -1.3483333333333336,
+      "wrist_flex": -0.07400000000000023
+    },
+    "max_horiz_reach_tcp_m": [
+      0.5000083529496591,
+      0.7656853331015134,
+      0.23530839405530077
+    ],
+    "initial_contact_count": 0,
+    "initial_contacts": [],
+    "initial_min_dist_m": 0.0,
+    "initial_penetrating_overlaps_gt_0p1mm": [],
+    "hero_pose_self_collisions": [],
+    "stability_steps": 1000,
+    "stability_sim_time_s": 2.0,
+    "stability_nan_detected": false,
+    "stability_max_qvel": 0.9246326804060997,
+    "stability_final_tcp_m": [
+      0.5031921430631545,
+      0.6271709089996325,
+      0.07542352889895595
+    ],
+    "stability_final_pen_gt_1mm": []
+  }
+}

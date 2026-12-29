@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Staride SO-101 Air-Bearing Testbed — Real-Mesh MuJoCo MJCF -->
+<!-- Uses exported watertight collision STLs & exact official SO-ARM100 URDF kinematics/inertias. -->
+<!-- Original synthetic sim/staride_so101_mujoco.xml is left untouched for comparison. -->
+<mujoco model="staride_so101_real_testbed">
+  <compiler angle="radian" meshdir="../assets/meshes/collision" inertiafromgeom="false" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast" iterations="50" tolerance="1e-8"/>
+
+  <size memory="64M"/>
+
+  <default>
+    <joint damping="0.05"/>
+    <geom friction="0.4 0.01 0.01" condim="3" solref="0.008 1" solimp="0.9 0.95 0.001" margin="0"/>
+    <motor ctrllimited="true"/>
+    <default class="air_pad_site">
+      <site type="cylinder" size="0.0125 0.002" rgba="0.1 0.95 0.45 0.85"/>
+    </default>
+    <default class="sts3215_joint">
+      <!-- Verified Feetech ST-3215-C047 dynamics parameters from SO-ARM100 MJCF -->
+      <joint damping="0.60" frictionloss="0.052" armature="0.028"/>
+    </default>
+  </default>
+
+  <asset>
+    <mesh name="robot_sled_mesh" file="robot_sled.stl"/>
+    <mesh name="target_sled_mesh" file="target_sled.stl"/>
+    <mesh name="assembly_rail_mesh" file="assembly_rail.stl"/>
+    <mesh name="truss_mesh" file="truss.stl"/>
+    <mesh name="solar_panel_mesh" file="solar_panel.stl"/>
+    <mesh name="cal_cube_mesh" file="cal_cube.stl"/>
+    <mesh name="so101_base_link_mesh" file="so101_base_link.stl"/>
+    <mesh name="so101_shoulder_link_mesh" file="so101_shoulder_link.stl"/>
+    <mesh name="so101_upper_arm_link_mesh" file="so101_upper_arm_link.stl"/>
+    <mesh name="so101_lower_arm_link_mesh" file="so101_lower_arm_link.stl"/>
+    <mesh name="so101_wrist_link_mesh" file="so101_wrist_link.stl"/>
+    <mesh name="so101_gripper_link_mesh" file="so101_gripper_link.stl"/>
+    <mesh name="so101_moving_jaw_so101_v1_link_mesh" file="so101_moving_jaw_so101_v1_link.stl"/>
+
+    <material name="granite" rgba="0.14 0.16 0.20 1"/>
+    <material name="bumper" rgba="0.06 0.06 0.07 1"/>
+    <material name="alu_6061" rgba="0.72 0.75 0.79 1"/>
+    <material name="alu_silver" rgba="0.76 0.78 0.81 1"/>
+    <material name="target_blue" rgba="0.18 0.52 0.85 1"/>
+    <material name="so101_orange" rgba="0.72 0.135 0.010 1"/>
+    <material name="pla_charcoal" rgba="0.08 0.09 0.10 1"/>
+    <material name="truss_yellow" rgba="0.86 0.56 0.025 1"/>
+    <material name="solar_dark" rgba="0.10 0.22 0.48 1"/>
+    <material name="cal_red" rgba="0.68 0.10 0.11 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.5 0.4 1.5" dir="0 0 -1" diffuse="0.9 0.9 0.9"/>
+
+    <!-- Grade 0 Granite Table: 1000 x 800 x 100 mm, top surface at Z = 0 -->
+    <body name="granite_table" pos="0.500 0.400 -0.050">
+      <geom name="table_top" type="box" size="0.500 0.400 0.050" material="granite" friction="0.4 0.01 0.01"/>
+      <!-- 20 x 25 mm EPDM Perimeter Bumpers (inner faces flush at X=0..1.0, Y=0..0.8, world Z=-0.0095..0.0155) -->
+      <geom name="bumper_front" type="box" pos="0 -0.410 0.053" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_rear"  type="box" pos="0  0.410 0.053" size="0.520 0.010 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_left"  type="box" pos="-0.510 0 0.053" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <geom name="bumper_right" type="box" pos=" 0.510 0 0.053" size="0.010 0.400 0.0125" material="bumper" friction="0.6 0.01 0.01"/>
+      <!-- Table corner AprilTag reference sites (IDs 0-3, matching Blender positions) -->
+      <site name="tag_corner_0" pos="-0.458 -0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
+      <site name="tag_corner_1" pos=" 0.458 -0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
+      <site name="tag_corner_2" pos=" 0.458  0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
+      <site name="tag_corner_3" pos="-0.458  0.358 0.0504" size="0.015" rgba="1 1 1 0.5"/>
+    </body>
+
+    <!-- Floating Robot Base Sled: 4.00 kg, Pad A ear to y=+145 mm, bottom of air bearings at Z=+5 um fly height -->
+    <body name="robot_base_sled" pos="0.500 0.325 0.000005">
+      <joint name="robot_sled_x" type="slide" axis="1 0 0" damping="0.002"/>
+      <joint name="robot_sled_y" type="slide" axis="0 1 0" damping="0.002"/>
+      <joint name="robot_sled_yaw" type="hinge" axis="0 0 1" damping="0.001"/>
+      <inertial pos="0.0 0.0 0.052" mass="4.00" diaginertia="0.01908 0.03295 0.04613"/>
+      <geom name="robot_sled_geom" type="mesh" mesh="robot_sled_mesh" material="alu_6061" friction="0.001 0.0001 0.0001"/>
+      <!-- 3x Ø25 mm New Way S102501 Air-Bearing Pad Sites (R_tripod = 125 mm equilateral) -->
+      <site name="robot_pad_A" class="air_pad_site" pos=" 0.00000  0.1250 0.004"/>
+      <site name="robot_pad_B" class="air_pad_site" pos="-0.10825 -0.0625 0.004"/>
+      <site name="robot_pad_C" class="air_pad_site" pos=" 0.10825 -0.0625 0.004"/>
+
+      <!-- Official LeRobot SO-101 6-DOF Manipulator (total=0.632006 kg, moving=0.485006 kg, pitching=0.385 kg) -->
+      <body name="base_link" pos="0 -0.0388353 0.1224" quat="0.7071067812 0 0 0.7071067812">
+        <inertial pos="0.0137179 -5.19711e-05 0.0334843" mass="0.147" fullinertia="0.000114686 0.000136117 0.000130364 -4.59787e-07 4.97151e-06 9.75275e-08"/>
+        <geom name="so101_base_link_geom" type="mesh" mesh="so101_base_link_mesh" material="pla_charcoal"/>
+        <body name="shoulder_link" pos="0.0388353 -8.97657e-09 0.0624" quat="1.760363785e-12 1.326794897e-06 -1 -1.326794897e-06">
+          <joint name="shoulder_pan" type="hinge" axis="0 0 1" range="-1.91986 1.91986" class="sts3215_joint"/>
+          <inertial pos="-0.0307604 -1.66727e-05 -0.0252713" mass="0.100006" fullinertia="8.3759e-05 8.10403e-05 2.39783e-05 7.55525e-08 -1.16342e-06 1.54663e-07"/>
+          <geom name="so101_shoulder_link_geom" type="mesh" mesh="so101_shoulder_link_mesh" material="pla_charcoal"/>
+          <body name="upper_arm_link" pos="-0.0303992 -0.0182778 -0.0542" quat="0.4999981634 -0.5 -0.5 -0.5000018366">
+            <joint name="shoulder_lift" type="hinge" axis="0 0 1" range="-1.74533 1.74533" class="sts3215_joint"/>
+            <inertial pos="-0.0898471 -0.00838224 0.0184089" mass="0.103" fullinertia="4.08002e-05 0.000147318 0.000142487 -1.97819e-05 -4.03016e-08 8.97326e-09"/>
+            <geom name="so101_upper_arm_link_geom" type="mesh" mesh="so101_upper_arm_link_mesh" material="so101_orange"/>
+            <body name="lower_arm_link" pos="-0.11257 -0.028 1.73763e-16" quat="0.7071054825 -4.376672558e-16 1.805564379e-16 0.7071080799">
+              <joint name="elbow_flex" type="hinge" axis="0 0 1" range="-1.69 1.69" class="sts3215_joint"/>
+              <inertial pos="-0.0980701 0.00324376 0.0182831" mass="0.104" fullinertia="2.87438e-05 0.000159844 0.00014529 7.41152e-06 1.26409e-06 -4.90188e-08"/>
+              <geom name="so101_lower_arm_link_geom" type="mesh" mesh="so101_lower_arm_link_mesh" material="so101_orange"/>
+              <body name="wrist_link" pos="-0.1349 0.0052 3.62355e-17" quat="0.7071054825 1.72955356e-15 -1.116241234e-15 -0.7071080799">
+                <joint name="wrist_flex" type="hinge" axis="0 0 1" range="-1.65806 1.65806" class="sts3215_joint"/>
+                <inertial pos="-0.000103312 -0.0386143 0.0281156" mass="0.079" fullinertia="3.68263e-05 2.5391e-05 2.1e-05 1.7893e-08 -5.28128e-08 3.6412e-06"/>
+                <geom name="so101_wrist_link_geom" type="mesh" mesh="so101_wrist_link_mesh" material="so101_orange"/>
+                <body name="gripper_link" pos="5.55112e-17 -0.0611 0.0181" quat="0.01721007249 -0.01720813346 0.7068986593 0.7068960171">
+                  <joint name="wrist_roll" type="hinge" axis="0 0 1" range="-2.74385 2.84121" class="sts3215_joint"/>
+                  <inertial pos="0.000213627 0.000245138 -0.025187" mass="0.087" fullinertia="2.75087e-05 4.33657e-05 3.45059e-05 -3.35241e-07 -5.7352e-06 -5.17847e-08"/>
+                  <geom name="so101_gripper_link_geom" type="mesh" mesh="so101_gripper_link_mesh" material="so101_orange"/>
+                  <site name="gripperframe" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.006" rgba="0 1 1 0.9"/>
+                  <site name="so101_tcp" pos="-0.0079 -0.000218121 -0.0981274" quat="1.326794897e-06 0 1 0" size="0.008" rgba="0 0.8 1 0.6"/>
+                  <body name="moving_jaw_so101_v1_link" pos="0.0202 0.0188 -0.0234" quat="0.7071054825 0.7071080799 -1.853620504e-08 1.853627213e-08">
+                    <joint name="gripper" type="hinge" axis="0 0 1" range="-0.174533 1.74533" class="sts3215_joint"/>
+                    <inertial pos="-0.00157495 -0.0300244 0.0192755" mass="0.012" fullinertia="6.61427e-06 1.89032e-06 5.28738e-06 -3.19807e-07 -5.90717e-09 -1.09945e-07"/>
+                    <geom name="so101_moving_jaw_so101_v1_link_geom" type="mesh" mesh="so101_moving_jaw_so101_v1_link_mesh" material="so101_orange"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Floating Target Sled: 2.50 kg + 340 mm Assembly Rail 0.25 kg = 2.75 kg total -->
+    <body name="target_sled" pos="0.500 0.640 0.000005">
+      <joint name="target_sled_x" type="slide" axis="1 0 0" damping="0.002"/>
+      <joint name="target_sled_y" type="slide" axis="0 1 0" damping="0.002"/>
+      <joint name="target_sled_yaw" type="hinge" axis="0 0 1" damping="0.001"/>
+      <inertial pos="0.0 0.0 0.036" mass="2.50" diaginertia="0.004604 0.024604 0.028167"/>
+      <geom name="target_sled_geom" type="mesh" mesh="target_sled_mesh" material="target_blue" friction="0.001 0.0001 0.0001"/>
+      <site name="target_pad_A" class="air_pad_site" pos=" 0.000  0.050 0.004"/>
+      <site name="target_pad_B" class="air_pad_site" pos="-0.130 -0.050 0.004"/>
+      <site name="target_pad_C" class="air_pad_site" pos=" 0.130 -0.050 0.004"/>
+      <body name="assembly_rail" pos="0.0 -0.054 0.068">
+        <inertial pos="0.0 0.0 0.015" mass="0.25" diaginertia="3.075e-05 0.0024271 0.0024203"/>
+        <geom name="assembly_rail_geom" type="mesh" mesh="assembly_rail_mesh" material="alu_silver"/>
+        <!-- 4 Indexed Docking Slot Sites (80 mm pitch) -->
+        <site name="rail_slot_1" pos="-0.120 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
+        <site name="rail_slot_2" pos="-0.040 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
+        <site name="rail_slot_3" pos=" 0.040 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
+        <site name="rail_slot_4" pos=" 0.120 0.0 0.030" size="0.008" rgba="0 1 0.5 1"/>
+      </body>
+    </body>
+
+    <!-- Assembly Specimens (watertight collision STLs, exact bottom Z = 0.000 on table) -->
+    <body name="truss_left" pos="0.24 0.42 0">
+      <freejoint name="fj_truss_left"/>
+      <inertial pos="0 0 0.07" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
+      <geom name="geom_truss_left" type="mesh" mesh="truss_mesh" material="truss_yellow"/>
+    </body>
+    <body name="truss_right" pos="0.76 0.42 0">
+      <freejoint name="fj_truss_right"/>
+      <inertial pos="0 0 0.07" mass="0.12" diaginertia="0.00034 0.00034 0.000288"/>
+      <geom name="geom_truss_right" type="mesh" mesh="truss_mesh" material="truss_yellow"/>
+    </body>
+    <body name="solar_left" pos="0.195 0.25 0">
+      <freejoint name="fj_solar_left"/>
+      <inertial pos="0 0 0.004" mass="0.14" diaginertia="0.00016875 0.00072991 0.00089717"/>
+      <geom name="geom_solar_left" type="mesh" mesh="solar_panel_mesh" material="solar_dark"/>
+    </body>
+    <body name="solar_right" pos="0.805 0.25 0">
+      <freejoint name="fj_solar_right"/>
+      <inertial pos="0 0 0.004" mass="0.14" diaginertia="0.00016875 0.00072991 0.00089717"/>
+      <geom name="geom_solar_right" type="mesh" mesh="solar_panel_mesh" material="solar_dark"/>
+    </body>
+    <body name="cal_cube" pos="0.41 0.135 0">
+      <freejoint name="fj_cal_cube"/>
+      <inertial pos="0 0 0.03" mass="0.4" diaginertia="0.00024 0.00024 0.00024"/>
+      <geom name="geom_cal_cube" type="mesh" mesh="cal_cube_mesh" material="cal_red"/>
+    </body>
+  </worldbody>
+
+  <!-- Exclude adjacent articulated CAD mesh pairs so joint housings never self-collide -->
+  <contact>
+    <exclude body1="robot_base_sled" body2="base_link"/>
+    <exclude body1="robot_base_sled" body2="shoulder_link"/>
+    <exclude body1="base_link" body2="shoulder_link"/>
+    <exclude body1="shoulder_link" body2="upper_arm_link"/>
+    <exclude body1="upper_arm_link" body2="lower_arm_link"/>
+    <exclude body1="lower_arm_link" body2="wrist_link"/>
+    <exclude body1="wrist_link" body2="gripper_link"/>
+    <exclude body1="gripper_link" body2="moving_jaw_so101_v1_link"/>
+    <exclude body1="target_sled" body2="assembly_rail"/>
+  </contact>
+
+  <!-- Feetech ST-3215-C047 @ 12V: 10.0 kg·cm (0.981 N·m) rated / 30.0 kg·cm (2.942 N·m) stall hardware cap. -->
+  <!-- Controller firmware MUST enforce 10.0 kg·cm rated continuous / 12.0 kg·cm (1.177 N·m) PRD ceiling! -->
+  <actuator>
+    <motor name="act_shoulder_pan"  joint="shoulder_pan"  ctrlrange="-2.942 2.942"/>
+    <motor name="act_shoulder_lift" joint="shoulder_lift" ctrlrange="-2.942 2.942"/>
+    <motor name="act_elbow_flex"    joint="elbow_flex"    ctrlrange="-2.942 2.942"/>
+    <motor name="act_wrist_flex"    joint="wrist_flex"    ctrlrange="-2.942 2.942"/>
+    <motor name="act_wrist_roll"    joint="wrist_roll"    ctrlrange="-2.942 2.942"/>
+    <motor name="act_gripper"       joint="gripper"       ctrlrange="-2.942 2.942"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="robot_sled_pos" objtype="body" objname="robot_base_sled"/>
+    <framepos name="target_sled_pos" objtype="body" objname="target_sled"/>
+    <framepos name="tcp_pos" objtype="site" objname="gripperframe"/>
+    <jointpos name="s_shoulder_pan"  joint="shoulder_pan"/>
+    <jointpos name="s_shoulder_lift" joint="shoulder_lift"/>
+    <jointpos name="s_elbow_flex"    joint="elbow_flex"/>
+    <jointpos name="s_wrist_flex"    joint="wrist_flex"/>
+    <jointpos name="s_wrist_roll"    joint="wrist_roll"/>
+    <jointpos name="s_gripper"       joint="gripper"/>
+    <actuatorfrc name="s_shoulder_lift_torque" actuator="act_shoulder_lift"/>
+  </sensor>
+</mujoco>

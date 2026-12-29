@@ -1,0 +1,688 @@
+{
+  "schema_version": "1.0.0",
+  "document_id": "STR-SO101-HW-CAT-001",
+  "prd_reference": "STR-SO101-PRD-SPEC-001",
+  "generated_at_utc": "2026-12-29T05:42:00Z",
+  "upstream_so101_repo": {
+    "url": "https://github.com/TheRobotStudio/SO-ARM100.git",
+    "local_path": "hardware/upstream/SO-ARM100",
+    "commit_sha": "141aea7bcac2744d92998e30268c413202a56f96",
+    "urdf_path": "hardware/upstream/SO-ARM100/Simulation/SO101/so101_new_calib.urdf",
+    "mjcf_path": "hardware/upstream/SO-ARM100/Simulation/SO101/so101_new_calib.xml",
+    "stl_count": 18,
+    "unit_bug_alert": "wrist_camera_mount_so101_v1.stl has extent [66093.34, 42592.96, 35000.0] mm (stored in mm, not m; scale by 0.001 before MuJoCo import)."
+  },
+  "so101_kinematics_comparison": {
+    "synthetic_placeholder": {
+      "base_to_shoulder_mm": 65.0,
+      "L1_upper_arm_mm": 145.0,
+      "L2_forearm_mm": 145.0,
+      "wrist_to_tcp_mm": 80.0,
+      "max_reach_mm": 370.0,
+      "arm_moving_mass_kg": 0.35,
+      "turret_mass_kg": 0.09,
+      "pitching_arm_mass_kg": 0.26,
+      "gripper_type": "parallel_jaw_slide_0_to_25mm",
+      "joint_limits_rad": {
+        "j1_base_yaw": [-2.6, 2.6],
+        "j2_shoulder_pitch": [-1.8, 1.8],
+        "j3_elbow_pitch": [-2.2, 2.2],
+        "j4_wrist_pitch": [-2.0, 2.0],
+        "j5_wrist_roll": [-3.14, 3.14],
+        "j6_gripper": [0.0, 0.025]
+      }
+    },
+    "real_so101_new_calib_urdf": {
+      "base_to_shoulder_pan_xyz_mm": [38.835, 0.0, 62.4],
+      "base_to_shoulder_pan_3d_mm": 73.498,
+      "shoulder_pan_to_shoulder_lift_xyz_local_mm": [-30.399, -18.278, -54.2],
+      "shoulder_pan_to_shoulder_lift_3d_mm": 64.775,
+      "base_to_shoulder_lift_z_mm": 116.6,
+      "L1_shoulder_lift_to_elbow_3d_mm": 116.0,
+      "L1_axial_x_mm": 112.57,
+      "L1_offset_y_mm": 28.0,
+      "L2_elbow_to_wrist_flex_3d_mm": 135.0,
+      "L2_axial_x_mm": 134.9,
+      "L2_offset_y_mm": 5.2,
+      "wrist_flex_to_wrist_roll_3d_mm": 63.725,
+      "wrist_roll_to_tcp_3d_mm": 98.445,
+      "wrist_flex_to_tcp_3d_mm": 160.47,
+      "sum_L1_L2_L3_mm": 411.47,
+      "max_3d_shoulder_lift_to_tcp_mm": 410.83,
+      "max_horiz_shoulder_pan_to_tcp_mm": 440.81,
+      "max_horiz_base_origin_to_tcp_mm": 479.65,
+      "max_horiz_shoulder_pan_to_wrist_flex_mm": 281.98,
+      "max_z_above_base_mm": 527.02,
+      "total_arm_mass_kg": 0.632006,
+      "base_link_mass_kg": 0.147,
+      "arm_moving_mass_kg": 0.485006,
+      "turret_mass_kg": 0.100006,
+      "pitching_arm_mass_kg": 0.385,
+      "link_masses_kg": {
+        "base_link": 0.147,
+        "shoulder_link": 0.100006,
+        "upper_arm_link": 0.103,
+        "lower_arm_link": 0.104,
+        "wrist_link": 0.079,
+        "gripper_link": 0.087,
+        "moving_jaw_so101_v1_link": 0.012
+      },
+      "gripper_type": "revolute_single_moving_jaw",
+      "joint_limits_rad": {
+        "shoulder_pan": [-1.91986, 1.91986],
+        "shoulder_lift": [-1.74533, 1.74533],
+        "elbow_flex": [-1.69, 1.69],
+        "wrist_flex": [-1.65806, 1.65806],
+        "wrist_roll": [-2.74385, 2.84121],
+        "gripper": [-0.174533, 1.74533]
+      },
+      "joint_limits_deg": {
+        "shoulder_pan": [-110.0, 110.0],
+        "shoulder_lift": [-100.0, 100.0],
+        "elbow_flex": [-96.83, 96.83],
+        "wrist_flex": [-95.0, 95.0],
+        "wrist_roll": [-157.21, 162.79],
+        "gripper": [-10.0, 100.0]
+      },
+      "upstream_mjcf_forcerange_nm": {
+        "sts3215_default_class": [-2.94, 2.94],
+        "actuator_override": [-3.35, 3.35],
+        "prd_firmware_ceiling_12kgcm": [-1.177, 1.177]
+      }
+    }
+  },
+  "download_summary": {
+    "valid_pdfs": 10,
+    "valid_images": 6,
+    "spec_cards": 8,
+    "blocked_or_gated_urls": [
+      {
+        "url": "https://www.insize.com/upload/pdf/6900.pdf",
+        "reason": "HTTP 200 returned HTML page instead of %PDF- (not bypassed)"
+      },
+      {
+        "url": "https://www.insize.com/upload/pdf/4903.pdf",
+        "reason": "HTTP 200 returned HTML page instead of %PDF- (not bypassed)"
+      },
+      {
+        "url": "https://www.festo.com/us/en/a/529395/",
+        "reason": "HTTP 403 Forbidden on automated fetch (not bypassed)"
+      },
+      {
+        "url": "https://www.baslerweb.com/en/shop/aca1300-200um/",
+        "reason": "HTTP 403 Forbidden on automated fetch (not bypassed)"
+      },
+      {
+        "url": "https://www.teledynevisionsolutions.com/globalassets/imported-assets/image/blackfly_csmount_frontback_usb3_rhomboid_600px.png",
+        "reason": "HTTP 403 Forbidden on automated fetch (not bypassed)"
+      },
+      {
+        "url": "https://www.se.com/us/en/product/XB4BS8442/",
+        "reason": "HTTP 403 Forbidden on automated fetch (not bypassed)"
+      },
+      {
+        "url": "https://wiki.dfrobot.com/Gravity__Water_Pressure_Sensor_SKU__SEN0257",
+        "reason": "SSL certificate chain verification failure in urllib (not bypassed)"
+      },
+      {
+        "url": "https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/pressure-sensors/heavy-duty-pressure-transducers/px3-series/documents/sps-siot-px3-series-datasheet-32300791-ciid-148204.pdf",
+        "reason": "HTTP 404 Not Found"
+      },
+      {
+        "url": "https://dl.espressif.com/dl/schematics/PDF/ESP32-S3-DevKitC-1_V1.1_Dimensions.pdf",
+        "reason": "HTTP 404 Not Found (ESP32-S3 SoC + WROOM-1 PDFs downloaded instead)"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "id": "HW-01",
+      "bom_id": "BOM-01",
+      "name": "Grade 0 Lapped Black Granite Surface Plate (1000x800x100 mm)",
+      "vendor": "INSIZE (ref. series; custom 100 mm local metrology order)",
+      "sku": "6900-series (std. ref 6900-0128 1200x800x160 mm)",
+      "dims_mm": { "length": 1000.0, "width": 800.0, "height": 100.0 },
+      "mass_kg": 240.0,
+      "key_specs": {
+        "standard": "DIN 876 / ISO 8512-2 Grade 0",
+        "density_kg_m3": "2900-3050 (nominal 3000)",
+        "overall_flatness_mm_max": 0.015,
+        "local_flatness_mm_100mm": 0.005,
+        "surface_finish_rq_um_max": 0.4,
+        "hardness_mohs": "6-7"
+      },
+      "datasheet_url": "https://www.insize.com/product/6900.html",
+      "local_datasheet": null,
+      "local_image": "hardware/images/insize_6900_granite_plate.webp",
+      "spec_card": "hardware/specs/granite_surface_plate_insize_6900.md",
+      "source_status": "pdf_html_gated_spec_card_and_image_verified"
+    },
+    {
+      "id": "HW-02",
+      "bom_id": "BOM-02",
+      "name": "45x90 T-Slot Aluminum Extrusion Profile (10 mm slot)",
+      "vendor": "Bosch Rexroth",
+      "sku": "3842990300",
+      "dims_mm": { "width": 45.0, "height": 90.0, "slot_width": 10.0 },
+      "mass_kg": 4.2,
+      "key_specs": {
+        "mass_unit": "kg/m",
+        "cross_section_cm2": 15.4,
+        "Ix_cm4": 124.6,
+        "Iy_cm4": 32.8,
+        "core_tap": "M12 / M16",
+        "stand_load_rating_kg": ">= 500"
+      },
+      "datasheet_url": "https://www.boschrexroth.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/bosch_rexroth_4590_stand_and_level.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-03",
+      "bom_id": "BOM-02",
+      "name": "M16x1.0 Fine-Pitch Kinematic Leveling Feet (3x)",
+      "vendor": "Elesa / Mädler (industrial class)",
+      "sku": "M16x1.0 Articulated Steel/PA Swivel Foot (Ø60-80 mm base)",
+      "dims_mm": { "thread": "M16x1.0", "base_diameter": 70.0 },
+      "mass_kg": 0.45,
+      "key_specs": {
+        "qty": 3,
+        "pitch_mm_per_rev": 1.0,
+        "static_load_kn_per_foot": "10-28",
+        "leveling_target_mm_per_m": 0.005
+      },
+      "datasheet_url": "https://www.elesa.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/bosch_rexroth_4590_stand_and_level.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-04",
+      "bom_id": "BOM-02",
+      "name": "Closed-Cell EPDM Foam Perimeter Bumper (20x25 mm)",
+      "vendor": "Armacell / Industrial Rubber Supply (ASTM D1056 2A2)",
+      "sku": "EPDM-2A2-20x25",
+      "dims_mm": { "width": 20.0, "height": 25.0, "perimeter_length": 3600.0 },
+      "mass_kg": 0.3,
+      "key_specs": {
+        "standard": "ASTM D1056 Type 2 Class A Grade 2 (2A2)",
+        "density_kg_m3": "100-288 (typ 160)",
+        "compression_deflection_25pct_kpa": "34.5-62.1",
+        "tensile_kpa_min": "414-450",
+        "hardness_shore_oo": "40-60"
+      },
+      "datasheet_url": "https://www.armacell.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/bosch_rexroth_4590_stand_and_level.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-05",
+      "bom_id": "BOM-02",
+      "name": "Precision Spirit Block Level (0.02 mm/m)",
+      "vendor": "INSIZE",
+      "sku": "4903-150A",
+      "dims_mm": { "length": 150.0, "width": 45.0, "height": 48.0 },
+      "mass_kg": 1.1,
+      "key_specs": {
+        "sensitivity_mm_per_m": 0.02,
+        "sensitivity_deg": 0.001,
+        "v_groove_shaft_range_mm": "15-68",
+        "transverse_vial": true
+      },
+      "datasheet_url": "https://www.insize.com/product/4903.html",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/bosch_rexroth_4590_stand_and_level.md",
+      "source_status": "pdf_html_gated_spec_card_created"
+    },
+    {
+      "id": "HW-06",
+      "bom_id": "BOM-03",
+      "name": "Ø25 mm Porous Carbon Flat Round Air Bearing (6x)",
+      "vendor": "New Way Air Bearings",
+      "sku": "S102501",
+      "dims_mm": { "diameter": 25.0, "height": 13.0, "carbon_face_diameter": 23.0, "ball_socket_diameter": 13.0 },
+      "mass_kg": 0.014,
+      "key_specs": {
+        "qty": 6,
+        "housing": "Anodized aluminum",
+        "media": "Porous carbon",
+        "face_flatness_um": 0.5,
+        "ideal_load_n_at_60psi": 80.0,
+        "stiffness_n_per_um": 18.0,
+        "fly_height_um": 5.0,
+        "no_load_flow_nlpm": "0.56-0.69",
+        "input_pressure_bar": "4.14-5.52 (60-80 psi)",
+        "max_pressure_bar": 6.89,
+        "port_thread": "M3x0.5",
+        "max_speed_m_s": 50.0
+      },
+      "datasheet_url": "https://www.newwayairbearings.com/product/25mm-flat-round-air-bearing/",
+      "local_datasheet": "hardware/datasheets/newway_s102501_drawing.pdf",
+      "local_datasheets_extra": [
+        "hardware/datasheets/newway_s102501_specs_60psi.pdf",
+        "hardware/datasheets/newway_s102501_lift_load_curve.pdf",
+        "hardware/datasheets/newway_flat_round_brochure_v2.pdf"
+      ],
+      "local_image": "hardware/images/newway_s102501_drawing_1024.jpg",
+      "local_images_extra": ["hardware/images/newway_s102501.jpg"],
+      "spec_card": null,
+      "source_status": "verified_pdf_and_image"
+    },
+    {
+      "id": "HW-07",
+      "bom_id": "BOM-03",
+      "name": "13 mm Ball-Joint Tooling Mounting Stud (6x, Grade 25 SS)",
+      "vendor": "New Way Air Bearings / Precision Hardware",
+      "sku": "S102501-compatible 13 mm ball socket mount (tooling ball sold separately)",
+      "dims_mm": { "ball_diameter": 13.0, "mounting_thread": "M6 (typical)" },
+      "mass_kg": 0.025,
+      "key_specs": {
+        "qty": 6,
+        "material": "Stainless steel Grade 25 ball",
+        "note": "Confirm exact stud thread & New Way mounting screw option at PO"
+      },
+      "datasheet_url": "https://www.newwayairbearings.com/product/25mm-flat-round-air-bearing/",
+      "local_datasheet": "hardware/datasheets/newway_s102501_drawing.pdf",
+      "local_image": "hardware/images/newway_s102501_drawing_1024.jpg",
+      "spec_card": null,
+      "source_status": "verified_pdf_note_sold_separately"
+    },
+    {
+      "id": "HW-08",
+      "bom_id": "BOM-04",
+      "name": "CNC 6061-T6 Robot Baseplate w/ Pad A Ear & Target Baseplate",
+      "vendor": "Local CNC Job Shop (stock ASTM B209 / AMS 4027 6061-T6)",
+      "sku": "CUSTOM-6061T6-ROBOT-300x220x8 / TARGET-340x140x8",
+      "dims_mm": {
+        "robot_plate": [300.0, 220.0, 8.0],
+        "robot_pad_A_ear_y_ext": 145.0,
+        "target_plate": [340.0, 140.0, 8.0]
+      },
+      "mass_kg": 2.46,
+      "key_specs": {
+        "density_kg_m3": 2700,
+        "elastic_modulus_gpa": 68.9,
+        "yield_strength_mpa": 276,
+        "robot_bare_plate_est_kg": 1.43,
+        "target_bare_plate_est_kg": 1.03,
+        "robot_tripod_radius_mm": 125.0
+      },
+      "datasheet_url": "https://www.azom.com/article.aspx?ArticleID=6636",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/cnc_6061_t6_plates_and_c36000_brass.md",
+      "source_status": "custom_alloy_spec_card"
+    },
+    {
+      "id": "HW-09",
+      "bom_id": "BOM-04",
+      "name": "C36000 Free-Cutting Brass Ballast Slugs",
+      "vendor": "Standard ASTM B16 Bar Stock (CNC parted)",
+      "sku": "CUSTOM-C36000-BALLAST",
+      "dims_mm": { "example_slug_od": 40.0, "example_slug_height": 20.0 },
+      "mass_kg": 0.214,
+      "key_specs": {
+        "density_kg_m3": 8500,
+        "elastic_modulus_gpa": 97.0,
+        "yield_strength_mpa": 310,
+        "standard": "ASTM B16",
+        "purpose": "Counterweight lugs at Robot Pads B/C & Target Sled tuning to 5.0 kg"
+      },
+      "datasheet_url": "https://www.azom.com/article.aspx?ArticleID=6382",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/cnc_6061_t6_plates_and_c36000_brass.md",
+      "source_status": "custom_alloy_spec_card"
+    },
+    {
+      "id": "HW-10",
+      "bom_id": "BOM-05",
+      "name": "0.35 L 300-Bar Carbon-Wrapped HPA Cylinder (2x)",
+      "vendor": "Tuxing / Acecare",
+      "sku": "TX-0.35L-300BAR (EN 12245 / ISO 11119-3)",
+      "dims_mm": { "outer_diameter": 58.0, "length_bare": 235.0 },
+      "mass_kg": 0.52,
+      "key_specs": {
+        "qty": 2,
+        "capacity_l": 0.35,
+        "working_pressure_bar": 300.0,
+        "test_pressure_bar": "450-500",
+        "burst_pressure_bar": 1020.0,
+        "neck_thread": "M18x1.5-6H",
+        "mass_with_regulator_kg": "0.80-1.10",
+        "stored_free_air_nl": 105.0,
+        "lifespan_years": 15
+      },
+      "datasheet_url": "https://www.tuxingcn.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/hpa_035l_cylinder_regulator_festo_filter.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-11",
+      "bom_id": "BOM-05",
+      "name": "Dual-Stage HPA-to-Pneumatic Regulator (4.5 bar output, 2x)",
+      "vendor": "Industrial HPA / Festo-SMC class",
+      "sku": "M18x1.5 1st Stage + Precision Diaphragm 2nd Stage (4.5 bar)",
+      "dims_mm": { "nominal_inlet": "M18x1.5", "regulated_outlet": "G1/4" },
+      "mass_kg": 0.35,
+      "key_specs": {
+        "qty": 2,
+        "inlet_pressure_bar": 300.0,
+        "intermediate_bar": "10-16",
+        "output_pressure_bar": 4.5,
+        "droop_bar_max": 0.08
+      },
+      "datasheet_url": "https://www.tuxingcn.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/hpa_035l_cylinder_regulator_festo_filter.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-12",
+      "bom_id": "BOM-05",
+      "name": "5 µm Sintered Compressed Air Filter (2x)",
+      "vendor": "Festo",
+      "sku": "MS4-LF-1/4-CRM (P/N 529395)",
+      "dims_mm": { "port": "G1/4", "width": 40.0, "height": 146.0, "depth": 40.0 },
+      "mass_kg": 0.189,
+      "key_specs": {
+        "qty": 2,
+        "filtration_um": 5.0,
+        "operating_pressure_bar": "0-14",
+        "nominal_flow_lpm": 1300,
+        "output_purity": "ISO 8573-1:2010 [6:8:4]",
+        "temp_c": "-10 to +60",
+        "housing": "Die-cast aluminum / Makrolon PC bowl"
+      },
+      "datasheet_url": "https://www.festo.com/us/en/a/529395/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/hpa_035l_cylinder_regulator_festo_filter.md",
+      "source_status": "blocked_403_spec_card_created"
+    },
+    {
+      "id": "HW-13",
+      "bom_id": "BOM-05",
+      "name": "3-Way Anodized Aluminum Pneumatic Manifold (2x)",
+      "vendor": "SMC / Festo / COTS pneumatic manifold",
+      "sku": "G1/4-to-3x-M5/4mm Push-In Block",
+      "dims_mm": { "inlet": "G1/4", "outlets": "3x M5/4mm OD tube" },
+      "mass_kg": 0.08,
+      "key_specs": {
+        "qty": 2,
+        "material": "Anodized 6061 aluminum",
+        "working_pressure_bar_max": 10.0
+      },
+      "datasheet_url": "https://www.smcpneumatics.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/hpa_035l_cylinder_regulator_festo_filter.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-14",
+      "bom_id": "BOM-05",
+      "name": "Analog Pressure Transducer (0-16 bar, 0.5-4.5 V) (2x)",
+      "vendor": "DFRobot (alt: Honeywell PX3 Series)",
+      "sku": "SEN0257",
+      "dims_mm": { "thread": "G1/4 (w/ G1/2 adapter)", "diameter": 22.0, "length": 55.0 },
+      "mass_kg": 0.08,
+      "key_specs": {
+        "qty": 2,
+        "pressure_range_bar": "0-16 (0-1.6 MPa)",
+        "supply_vdc": 5.0,
+        "output_v": "0.5-4.5 linear analog (divider for 3.3 V ESP32-S3 ADC)",
+        "accuracy_pct_fs": "0.5-1.0"
+      },
+      "datasheet_url": "https://wiki.dfrobot.com/Gravity__Water_Pressure_Sensor_SKU__SEN0257",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/hpa_035l_cylinder_regulator_festo_filter.md",
+      "source_status": "ssl_error_spec_card_created"
+    },
+    {
+      "id": "HW-15",
+      "bom_id": "BOM-06",
+      "name": "LeRobot SO-101 6-DOF Follower Manipulator",
+      "vendor": "TheRobotStudio (open-source; Seeed / Hiwonder kit)",
+      "sku": "SO-101 Follower (so101_new_calib)",
+      "dims_mm": { "max_horiz_reach_from_shoulder_pan": 440.81, "max_z_above_base": 527.02, "base_footprint": [110.92, 72.0] },
+      "mass_kg": 0.632006,
+      "key_specs": {
+        "dof": 6,
+        "moving_mass_excl_base_kg": 0.485006,
+        "pitching_mass_excl_base_shoulder_kg": 0.385,
+        "L1_mm": 116.0,
+        "L2_mm": 135.0,
+        "wrist_flex_to_tcp_mm": 160.47,
+        "gripper_type": "Revolute single moving jaw (-10 to +100 deg)"
+      },
+      "datasheet_url": "https://github.com/TheRobotStudio/SO-ARM100",
+      "local_datasheet": "hardware/upstream/SO-ARM100/Simulation/SO101/so101_new_calib.urdf",
+      "local_image": "hardware/images/so101_follower.webp",
+      "spec_card": "hardware/specs/lifepo4_12v_5ah_battery.md",
+      "source_status": "verified_git_clone_urdf_mjcf_stl"
+    },
+    {
+      "id": "HW-16",
+      "bom_id": "BOM-06",
+      "name": "Feetech STS3215 12V 30 kg-cm Serial Bus Servo (6x)",
+      "vendor": "Feetech / Seeed Studio",
+      "sku": "ST-3215-C047 (Seeed P/N 108090003)",
+      "dims_mm": { "length": 45.2, "width": 24.7, "height": 35.0 },
+      "mass_kg": 0.055,
+      "key_specs": {
+        "qty": 6,
+        "voltage_v": 12.0,
+        "stall_torque_kg_cm": 30.0,
+        "rated_torque_kg_cm_datasheet": 10.0,
+        "prd_continuous_ref_kg_cm": 15.0,
+        "prd_firmware_ceiling_kg_cm": 12.0,
+        "gear_ratio": "1:345",
+        "no_load_speed_s_60deg": 0.222,
+        "encoder": "12-bit magnetic absolute (4096 steps, 0.088 deg/step)",
+        "backlash_deg_max": 0.5,
+        "bus": "TTL half-duplex 1 Mbps serial"
+      },
+      "datasheet_url": "https://files.seeedstudio.com/products/Feetech/108090003_FEETECH_ST-3215-C047-Datasheet.pdf",
+      "local_datasheet": "hardware/datasheets/feetech_sts3215_datasheet.pdf",
+      "local_image": "hardware/images/feetech_sts3215.jpg",
+      "spec_card": "hardware/specs/lifepo4_12v_5ah_battery.md",
+      "source_status": "verified_pdf_and_image"
+    },
+    {
+      "id": "HW-17",
+      "bom_id": "BOM-06",
+      "name": "12.8V 5Ah LiFePO4 Battery Pack w/ BMS",
+      "vendor": "Standard Drop-In 4S LiFePO4 (alt: Bioenno BLF-12045W 4.5Ah)",
+      "sku": "LFP-12.8V-5Ah (SLA PS-1250 footprint)",
+      "dims_mm": { "length": 90.0, "width": 70.0, "height": 100.0 },
+      "mass_kg": 0.88,
+      "key_specs": {
+        "voltage_nominal_v": 12.8,
+        "capacity_ah": 5.0,
+        "energy_wh": 64.0,
+        "bms": "Overcharge/overdischarge/overcurrent/short-circuit",
+        "alt_compact_sku": "Bioenno BLF-12045W (4.5Ah, 76x71x58 mm, 0.45 kg)"
+      },
+      "datasheet_url": "https://www.bioennopower.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/lifepo4_12v_5ah_battery.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-18",
+      "bom_id": "BOM-07",
+      "name": "N42 Neodymium Disc Capture Magnet (4x)",
+      "vendor": "K&J Magnetics",
+      "sku": "D41",
+      "dims_mm": { "diameter": 6.35, "thickness": 1.59 },
+      "mass_kg": 0.0004,
+      "key_specs": {
+        "grade": "N42",
+        "pull_force_case1_lb": 1.19,
+        "pull_force_case1_n": 5.29,
+        "target_latch_force_n": "3-5 (tune 0.1-0.3 mm gap)"
+      },
+      "datasheet_url": "https://www.kjmagnetics.com/resources/pdfs/D41.pdf",
+      "local_datasheet": "hardware/datasheets/kj_magnetics_d41_datasheet.pdf",
+      "local_image": "hardware/images/kj_magnetics_d41_n42.jpg",
+      "spec_card": "hardware/specs/assembly_rail_and_specimens.md",
+      "source_status": "verified_pdf_and_image"
+    },
+    {
+      "id": "HW-19",
+      "bom_id": "BOM-07",
+      "name": "Hall-Effect Docking Lock Sensor (4x)",
+      "vendor": "Texas Instruments (alt legacy: Allegro A3144 -> A1104)",
+      "sku": "DRV5053",
+      "dims_mm": { "package": "TO-92 / SOT-23" },
+      "mass_kg": 0.0005,
+      "key_specs": {
+        "qty": 4,
+        "type": "Analog bipolar linear Hall effect",
+        "supply_v": "2.5-38",
+        "legacy_ref": "Allegro A3144 (discontinued; use A1104 for digital switch)"
+      },
+      "datasheet_url": "https://www.ti.com/lit/ds/symlink/drv5053.pdf",
+      "local_datasheet": "hardware/datasheets/ti_drv5053_datasheet.pdf",
+      "local_datasheets_extra": ["hardware/datasheets/allegro_a3144_datasheet.pdf"],
+      "local_image": null,
+      "spec_card": "hardware/specs/assembly_rail_and_specimens.md",
+      "source_status": "verified_pdf"
+    },
+    {
+      "id": "HW-20",
+      "bom_id": "BOM-07",
+      "name": "340 mm 4-Slot Anodized Rail + Specimens (2x Truss, 2x Solar, 1x Cal Cube)",
+      "vendor": "In-House CNC / PLA-CF 3D Print",
+      "sku": "CUSTOM-RAIL-340 / TRUSS-120 / SOLAR-250 / CALCUBE-60",
+      "dims_mm": {
+        "rail": [340.0, 24.0, 30.0],
+        "truss": [120.0, 120.0, 140.0],
+        "solar_panel": [250.0, 120.0, 8.0],
+        "cal_cube": [60.0, 60.0, 60.0]
+      },
+      "mass_kg": 1.17,
+      "key_specs": {
+        "rail_mass_kg": 0.25,
+        "slot_pitch_mm": 80.0,
+        "v_groove_deg": 45.0,
+        "truss_mass_kg_each": 0.12,
+        "solar_mass_kg_each": 0.14,
+        "cal_cube_mass_kg": "0.10-0.40 (steel slug kit)"
+      },
+      "datasheet_url": null,
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/assembly_rail_and_specimens.md",
+      "source_status": "custom_spec_card"
+    },
+    {
+      "id": "HW-21",
+      "bom_id": "BOM-08",
+      "name": "40x40L Decoupled Metrology Gantry Extrusion",
+      "vendor": "Bosch Rexroth",
+      "sku": "40x40L (10 mm slot)",
+      "dims_mm": { "width": 40.0, "height": 40.0, "camera_height_z": 1200.0 },
+      "mass_kg": 1.5,
+      "key_specs": {
+        "mass_unit": "kg/m",
+        "Ix_cm4": 9.1,
+        "Iy_cm4": 9.1,
+        "mounting": "Floor-standing, decoupled from granite plate"
+      },
+      "datasheet_url": "https://www.boschrexroth.com/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/vision_gantry_camera_lens_led.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-22",
+      "bom_id": "BOM-08",
+      "name": "1.3 MP 170 fps Global-Shutter USB3 Camera",
+      "vendor": "Teledyne FLIR (alt: Basler acA1300-200um @ 203 fps)",
+      "sku": "BFS-U3-13Y3M-C",
+      "dims_mm": { "length": 30.0, "width": 29.0, "height": 29.0 },
+      "mass_kg": 0.036,
+      "key_specs": {
+        "sensor": "onsemi PYTHON 1300 (1/2 in, Mono, Global Shutter)",
+        "resolution_px": [1280, 1024],
+        "max_fps": 170,
+        "pixel_size_um": 4.8,
+        "interface": "USB 3.1 Gen 1",
+        "mount": "C-mount",
+        "power_w_max": 3.0,
+        "buffer_mb": 240,
+        "alt_sku": "Basler acA1300-200um (29.3x29x29 mm, 80 g, 203 fps)"
+      },
+      "datasheet_url": "https://www.teledynevisionsolutions.com/products/blackfly-s-usb3/?model=BFS-U3-13Y3M-C",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/vision_gantry_camera_lens_led.md",
+      "source_status": "blocked_403_spec_card_created"
+    },
+    {
+      "id": "HW-23",
+      "bom_id": "BOM-08",
+      "name": "6 mm f/1.4 C-Mount Fixed Focal Length Lens + Polarized 5000K LED Bar",
+      "vendor": "Edmund Optics + CCS Inc.",
+      "sku": "#67-709 (lens) + LDL2-SW2 / PL-LDL2 (LED + polarizer)",
+      "dims_mm": { "lens_diameter": 36.0, "lens_length": 48.9 },
+      "mass_kg": 0.102,
+      "key_specs": {
+        "focal_length_mm": 6.0,
+        "aperture": "f/1.4-f/16",
+        "max_sensor_format": "1/1.8 in",
+        "hfov_on_half_inch_deg": 55.9,
+        "distortion_pct": -6.84,
+        "mod_mm": 80.0,
+        "filter_thread": "M43x0.75 (adapter)",
+        "led_bar": "CCS LDL2 5000K white 24 VDC + PL-LDL2 polarizer"
+      },
+      "datasheet_url": "https://www.edmundoptics.com/p/6mm-c-series-fixed-focal-length-lens/22932/",
+      "local_datasheet": null,
+      "local_image": null,
+      "spec_card": "hardware/specs/vision_gantry_camera_lens_led.md",
+      "source_status": "verified_spec_card"
+    },
+    {
+      "id": "HW-24",
+      "bom_id": "BOM-09",
+      "name": "Edge Mini-PC (Ubuntu/ROS2) + 2x ESP32-S3-DevKitC-1 + E-Stop Switch",
+      "vendor": "ASUS/Intel + Espressif + Schneider Electric",
+      "sku": "NUC13ANHi5 + ESP32-S3-DevKitC-1 (x2) + XB4BS8442",
+      "dims_mm": {
+        "nuc13anhi5": [117.0, 112.0, 54.0],
+        "esp32_s3_devkitc1": [62.74, 25.4],
+        "xb4bs8442": [40.0, 47.0, 82.0],
+        "estop_panel_cutout_mm": 22.0
+      },
+      "mass_kg": 0.65,
+      "key_specs": {
+        "nuc_cpu": "Intel Core i5-1340P (12C/16T, 35-40 W TDP, 120 W PSU)",
+        "nuc_mass_kg": 0.502,
+        "esp32_s3_module": "ESP32-S3-WROOM-1 (240 MHz dual LX7, Wi-Fi/BLE5)",
+        "estop_rating": "1 NC positive opening, IP66/67/69K, Ø40 mm red mushroom turn-to-release",
+        "estop_alt_plastic": "XB5AS8442 (40x43x82 mm)"
+      },
+      "datasheet_url": "https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf",
+      "local_datasheet": "hardware/datasheets/espressif_esp32_s3_datasheet.pdf",
+      "local_datasheets_extra": ["hardware/datasheets/espressif_esp32_s3_wroom_1_datasheet.pdf"],
+      "local_image": null,
+      "spec_card": "hardware/specs/edge_compute_and_estop.md",
+      "source_status": "mixed_verified_pdf_and_403_estop_spec_card"
+    }
+  ]
+}

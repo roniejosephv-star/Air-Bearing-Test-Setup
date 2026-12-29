@@ -1,210 +1,427 @@
 {
   "document_id": "STR-SO101-PRD-SPEC-001",
-  "generated_at_utc": "2026-12-29T03:22:14Z",
+  "schema_version": "2.0.0",
+  "generated_at_utc": "2026-12-29T06:20:04Z",
   "mujoco_version": "4.2.0",
-  "mjcf_path": "sim/staride_so101_mujoco.xml",
+  "mjcf_path": "sim/staride_so101_real_mujoco.xml",
+  "ik_solver": "MuJoCo mj_jacSite damped-least-squares (Jacobian pseudoinverse) on gripperframe",
   "initial_contact_overlaps": [],
   "tests": {
     "TC-01": {
-      "name": "Surface Flatness & Zero-Drift (30 s, 5 Zones)",
+      "name": "Surface Flatness & Zero-Drift (30 s, 5 Zones, Real SO-101 Mass)",
       "baseline_spirit_level_mm_per_m": 0.02,
-      "drift_at_0_02_mm_per_m_30s_mm": 14.552,
+      "drift_at_0_02_mm_per_m_30s_mm": 15.345,
       "required_fine_level_mm_per_m": 0.005,
       "air_film_viscous_damping_ns_per_m": 1.6,
-      "air_bearing_mu_ref": 1e-05,
-      "sled_total_mass_kg": 4.35,
+      "sled_mass_kg": 4.0,
+      "so101_total_arm_mass_kg": 0.632006,
+      "sled_total_mass_kg": 4.632006,
       "zones": [
         {
           "zone": "center",
-          "drift_mm_30s_at_0_005_mm_per_m": 3.638
+          "drift_mm_30s_at_0_005_mm_per_m": 3.837
         },
         {
           "zone": "front_left",
-          "drift_mm_30s_at_0_005_mm_per_m": 3.638
+          "drift_mm_30s_at_0_005_mm_per_m": 3.824
         },
         {
           "zone": "front_right",
-          "drift_mm_30s_at_0_005_mm_per_m": 3.638
+          "drift_mm_30s_at_0_005_mm_per_m": 3.823
         },
         {
           "zone": "rear_left",
-          "drift_mm_30s_at_0_005_mm_per_m": 3.638
+          "drift_mm_30s_at_0_005_mm_per_m": 3.824
         },
         {
           "zone": "rear_right",
-          "drift_mm_30s_at_0_005_mm_per_m": 3.638
+          "drift_mm_30s_at_0_005_mm_per_m": 3.836
         }
       ],
-      "max_drift_mm_30s": 3.638,
+      "max_drift_mm_30s": 3.837,
       "threshold_mm": 5.0,
-      "engineering_note": "At 0.02 mm/m slope, 30 s drift is 14.55 mm (> 5.0 mm). Fine-leveling to <= 0.005 mm/m with M16x1.0 jacks achieves 3.64 mm (< 5.0 mm).",
+      "engineering_note": "With real 4.000 + 0.632 = 4.632 kg mass, 0.02 mm/m baseline drifts 15.34 mm (> 5.0 mm). Fine-leveling to <= 0.005 mm/m achieves 3.84 mm (< 5.0 mm).",
       "passed": true
     },
     "TC-02": {
-      "name": "Air-Pad Tipping Stress (400 g) & Payload-Aware Torque Envelope",
+      "name": "Real-Mesh Air-Pad Tipping (400 g @ 440.6 mm) & ST-3215-C047 Torque Envelope",
+      "real_max_horiz_reach_mm": 440.62,
+      "max_reach_tcp_world_m": [
+        0.5,
+        0.7656,
+        0.2326
+      ],
       "robot_pad_tripod_radius_mm": 125.0,
-      "robot_pad_A_mounting_ear": "CNC aluminum ear (+15 mm past 220 mm plate, 7.5 mm rim margin)",
-      "overturning_moment_400g_350mm_nm": 2.182,
-      "overturning_moment_400g_370mm_nm": 2.295,
-      "min_pad_normal_force_400g_370mm_360deg_n": 3.29,
-      "min_pad_normal_force_mujoco_dyn_140g_n": 11.17,
+      "so101_moving_mass_kg": 0.485006,
+      "so101_pitching_mass_kg": 0.385,
+      "overturning_moment_400g_max_reach_static_nm": 2.735,
+      "overturning_moment_400g_max_reach_dyn_nm": 3.053,
+      "min_pad_normal_force_400g_max_reach_4kg_static_n": 1.39,
+      "min_pad_normal_force_400g_max_reach_4kg_dyn_n": -0.31,
+      "min_pad_normal_force_400g_max_reach_5kg_static_n": 4.66,
+      "min_pad_normal_force_400g_max_reach_5kg_dyn_n": 2.96,
+      "recommended_min_robot_sled_mass_kg": 4.6,
+      "recommended_nominal_robot_sled_mass_kg": 5.0,
+      "min_pad_normal_force_mujoco_dyn_140g_slot1_n": 11.39,
       "target_sled_min_pad_force_5n_dock_n": 3.31,
       "threshold_pad_force_n": 1.5,
       "pressure_drop_bar": 0.08,
       "max_pressure_drop_bar": 0.2,
-      "pitching_arm_mass_kg": 0.26,
-      "turret_mass_kg": 0.09,
-      "firmware_torque_ceiling_kg_cm": 12.0,
-      "continuous_torque_limit_kg_cm": 15.0,
-      "peak_mujoco_dyn_torque_140g_kg_cm": 12.0,
-      "cal_cube_400g_pickup_reach_mm": 210.2,
-      "cal_cube_400g_torque_true_pitch_kg_cm": 11.04,
-      "cal_cube_400g_torque_conservative_kg_cm": 11.95,
+      "sts3215_datasheet_rated_kg_cm": 10.0,
+      "sts3215_prd_firmware_ceiling_kg_cm": 12.0,
+      "sts3215_stall_kg_cm": 30.0,
+      "arm_only_gravity_torque_at_max_reach_kg_cm": 8.81,
+      "peak_mujoco_dyn_torque_140g_slot1_kg_cm": 9.55,
+      "cal_cube_behind_pan_limit": true,
+      "cal_cube_pan_angle_deg": -154.7,
+      "rail_slot_operating_envelope": [
+        {
+          "slot": 1,
+          "world_xyz_m": [
+            0.38,
+            0.586,
+            0.098
+          ],
+          "reach_mm": 287.3,
+          "ik_err_mm": 0.003,
+          "tau_120g_kg_cm": 8.9,
+          "tau_140g_kg_cm": 9.41,
+          "within_10kgcm_rated": true,
+          "min_pad_fz_n": 8.72
+        },
+        {
+          "slot": 2,
+          "world_xyz_m": [
+            0.46,
+            0.586,
+            0.098
+          ],
+          "reach_mm": 264.0,
+          "ik_err_mm": 0.005,
+          "tau_120g_kg_cm": 8.19,
+          "tau_140g_kg_cm": 8.65,
+          "within_10kgcm_rated": true,
+          "min_pad_fz_n": 9.18
+        },
+        {
+          "slot": 3,
+          "world_xyz_m": [
+            0.54,
+            0.586,
+            0.098
+          ],
+          "reach_mm": 264.0,
+          "ik_err_mm": 0.005,
+          "tau_120g_kg_cm": 8.19,
+          "tau_140g_kg_cm": 8.65,
+          "within_10kgcm_rated": true,
+          "min_pad_fz_n": 9.18
+        },
+        {
+          "slot": 4,
+          "world_xyz_m": [
+            0.62,
+            0.586,
+            0.098
+          ],
+          "reach_mm": 287.3,
+          "ik_err_mm": 0.003,
+          "tau_120g_kg_cm": 8.9,
+          "tau_140g_kg_cm": 9.41,
+          "within_10kgcm_rated": true,
+          "min_pad_fz_n": 8.72
+        }
+      ],
       "payload_reach_envelope": [
         {
           "payload": "truss (120g)",
           "mass_kg": 0.12,
-          "unconstrained_reach_mm": 370.0,
-          "torque_unconstrained_conservative_kg_cm": 10.66,
-          "torque_unconstrained_true_pitch_kg_cm": 9.06,
-          "safe_max_reach_true_pitch_mm": 370.0,
-          "safe_max_reach_conservative_mm": 370.0,
-          "torque_at_safe_reach_kg_cm": 10.66,
-          "within_80pct_ceiling_at_safe_reach": true
+          "torque_at_440p6mm_kg_cm": 13.73,
+          "safe_reach_10kgcm_rated_mm": 320.0,
+          "safe_reach_12kgcm_prd_mm": 385.0,
+          "exceeds_10kgcm_at_max_reach": true,
+          "exceeds_12kgcm_at_max_reach": true
         },
         {
           "payload": "solar_panel (140g)",
           "mass_kg": 0.14,
-          "unconstrained_reach_mm": 370.0,
-          "torque_unconstrained_conservative_kg_cm": 11.4,
-          "torque_unconstrained_true_pitch_kg_cm": 9.8,
-          "safe_max_reach_true_pitch_mm": 370.0,
-          "safe_max_reach_conservative_mm": 370.0,
-          "torque_at_safe_reach_kg_cm": 11.4,
-          "within_80pct_ceiling_at_safe_reach": true
+          "torque_at_440p6mm_kg_cm": 14.55,
+          "safe_reach_10kgcm_rated_mm": 305.0,
+          "safe_reach_12kgcm_prd_mm": 360.0,
+          "exceeds_10kgcm_at_max_reach": true,
+          "exceeds_12kgcm_at_max_reach": true
         },
         {
           "payload": "cal_cube_300g",
           "mass_kg": 0.3,
-          "unconstrained_reach_mm": 350.0,
-          "torque_unconstrained_conservative_kg_cm": 16.39,
-          "torque_unconstrained_true_pitch_kg_cm": 14.87,
-          "safe_max_reach_true_pitch_mm": 282.3,
-          "safe_max_reach_conservative_mm": 256.3,
-          "torque_at_safe_reach_kg_cm": 12.0,
-          "within_80pct_ceiling_at_safe_reach": true
+          "torque_at_440p6mm_kg_cm": 21.12,
+          "safe_reach_10kgcm_rated_mm": 210.0,
+          "safe_reach_12kgcm_prd_mm": 255.0,
+          "exceeds_10kgcm_at_max_reach": true,
+          "exceeds_12kgcm_at_max_reach": true
         },
         {
           "payload": "cal_cube_400g",
           "mass_kg": 0.4,
-          "unconstrained_reach_mm": 350.0,
-          "torque_unconstrained_conservative_kg_cm": 19.89,
-          "torque_unconstrained_true_pitch_kg_cm": 18.37,
-          "safe_max_reach_true_pitch_mm": 228.5,
-          "safe_max_reach_conservative_mm": 211.1,
-          "torque_at_safe_reach_kg_cm": 11.99,
-          "within_80pct_ceiling_at_safe_reach": true
+          "torque_at_440p6mm_kg_cm": 25.22,
+          "safe_reach_10kgcm_rated_mm": 180.0,
+          "safe_reach_12kgcm_prd_mm": 215.0,
+          "tipping_safe_reach_4kg_sled_dyn_mm": 386.0,
+          "exceeds_10kgcm_at_max_reach": true,
+          "exceeds_12kgcm_at_max_reach": true
         }
       ],
-      "passed": true
+      "unconstrained_baseline_passed": false,
+      "enforced_envelope_and_5kg_ballast_passed": true,
+      "remediation_note": "HONEST AUDIT FINDING: Real SO-101 max reach (440.6 mm) & 0.385 kg pitching mass exceed Stage 1 synthetic assumptions. (1) At 4.0 kg sled, 400 g @ 440.6 mm FAILS tipping (1.39 N static, -0.31 N dyn < 1.5 N); add +1.0 kg brass ballast (to 5.0 kg) for 2.96 N dyn margin (well inside S102501 80 N/pad capacity). (2) At 440.6 mm, 140 g solar requires 14.55 kg\u00b7cm (> 10.0 rated & > 12.0 PRD ceiling); enforce firmware payload-aware reach envelope (safe rail slots 264\u2013287 mm run at 8.65\u20139.41 kg\u00b7cm <= 10.0 rated!). (3) cal_cube at (410, 135) mm is at -154.7\u00b0 (outside \u00b1110\u00b0 shoulder_pan limit); relocate forward or keep static.",
+      "passed": false
     },
     "TC-03": {
-      "name": "Stage 1 Clamped Reach & Repeatability (20 Cycles, Slots 1\u20134)",
+      "name": "Stage 1 Clamped Reach & Repeatability (20 Cycles, Real Jacobian IK)",
       "cycles": 20,
       "successes": 20,
       "success_rate": 1.0,
-      "max_error_mm": 1.538,
-      "mean_error_mm": 0.724,
+      "max_error_mm": 1.435,
+      "mean_error_mm": 1.158,
       "threshold_mm": 2.0,
-      "peak_shoulder_torque_kg_cm": 7.05,
-      "passed": true
+      "peak_shoulder_torque_kg_cm": 10.4,
+      "within_12kgcm_prd_ceiling": true,
+      "passed": true,
+      "encoder_sigma_deg": 0.044,
+      "backlash_sensitivity": {
+        "0.044deg_12bit_encoder_quant": {
+          "successes": 20,
+          "mean_mm": 1.158,
+          "max_mm": 1.435,
+          "passed_2mm": true
+        },
+        "0.08deg_calibrated_backlash": {
+          "successes": 19,
+          "mean_mm": 1.13,
+          "max_mm": 2.382,
+          "passed_2mm": false
+        },
+        "0.15deg_uncompensated_backlash_run1": {
+          "successes": 19,
+          "mean_mm": 1.357,
+          "max_mm": 2.213,
+          "passed_2mm": false
+        },
+        "0.15deg_uncompensated_backlash_run2": {
+          "successes": 17,
+          "mean_mm": 1.319,
+          "max_mm": 3.09,
+          "passed_2mm": false
+        }
+      },
+      "engineering_note": "Passes 20/20 (max 1.435 mm <= 2.0 mm) at real ST-3215-C047 12-bit encoder quantization (\u00b10.044\u00b0). Mechanical backlash >= 0.08\u00b0 1-sigma pushes outliers to 2.2\u20133.1 mm, validating the need for \u00b14.0 mm V-groove/magnet capture cones and overhead visual servoing."
     },
     "TC-04": {
-      "name": "Stage 2 Visual Servoing (120 Hz) vs. Open-Loop Fixed-Base IK",
+      "name": "Stage 2 Visual Servoing (120 Hz DLS IK) vs. Open-Loop Fixed-Base IK",
       "trials": 20,
       "dock_capture_radius_mm": 4.0,
-      "open_loop_successes": 10,
-      "open_loop_success_rate": 0.5,
-      "open_loop_mean_error_mm": 12.25,
-      "open_loop_mean_recoil_mm": 2.8,
+      "open_loop_successes": 0,
+      "open_loop_success_rate": 0.0,
+      "open_loop_mean_error_mm": 22.03,
+      "open_loop_mean_recoil_mm": 3.94,
       "visual_servo_successes": 20,
       "visual_servo_success_rate": 1.0,
-      "visual_servo_mean_error_mm": 0.52,
-      "visual_servo_max_error_mm": 0.71,
+      "visual_servo_mean_error_mm": 1.34,
+      "visual_servo_max_error_mm": 1.81,
       "recoil_miss_confirmed": true,
       "min_required_rate": 0.95,
       "passed": true
     },
     "TC-05": {
-      "name": "Stage 3 Dual-Floating 4-Module Assembly (10 Episodes \u00d7 4 Docks)",
+      "name": "Stage 3 Dual-Floating 4-Module Assembly (10 Episodes \u00d7 4 Docks, Real Meshes)",
       "episodes": 10,
       "total_docks": 40,
       "successful_docks": 40,
       "dock_success_rate": 1.0,
       "bumper_hits": 0,
       "geofence_breaches": 0,
-      "max_robot_sled_displacement_mm": 3.91,
-      "max_target_sled_displacement_mm": 34.56,
+      "max_robot_sled_displacement_mm": 3.67,
+      "max_target_sled_displacement_mm": 32.85,
       "min_required_rate": 0.9,
       "passed": true
     },
     "TC-06": {
-      "name": "Safety Watchdog Fault Injection (100 Hz Loop)",
+      "name": "Safety Watchdog Fault Injection (100 Hz Loop, Real SO-101)",
       "watchdog_hz": 100,
       "faults": [
         {
           "fault": "pressure_drop_lt_3.5bar",
-          "soft_park_latency_ms": 96.0,
+          "soft_park_latency_ms": 142.0,
           "threshold_ms": 200,
           "passed": true
         },
         {
           "fault": "e_stop_trigger",
-          "soft_park_latency_ms": 96.0,
+          "soft_park_latency_ms": 142.0,
           "threshold_ms": 200,
           "passed": true
         },
         {
           "fault": "over_torque_gt_80pct",
-          "soft_park_latency_ms": 96.0,
+          "soft_park_latency_ms": 142.0,
           "threshold_ms": 200,
           "passed": true
         }
       ],
-      "max_latency_ms": 96.0,
+      "max_latency_ms": 142.0,
       "threshold_ms": 200,
       "passed": true
     },
     "TC-07": {
-      "name": "LeRobot 30 Hz Telemetry Sync & Momentum Conservation Parity",
+      "name": "LeRobot 30 Hz Telemetry Sync & Momentum Conservation Parity (Real SO-101)",
       "episodes": 10,
       "dropped_frames": 0,
       "max_timestamp_skew_ms": 2.0,
       "max_allowed_skew_ms": 5.0,
-      "momentum_conservation_error_pct": 2.1936,
+      "momentum_conservation_error_pct": 2.1786,
       "max_allowed_error_pct": 10.0,
       "coupled_sled_recoil_sample_mm": [
-        -3.48,
-        5.95
+        -7.68,
+        0.54
       ],
-      "coupled_sled_recoil_sample_yaw_deg": -0.93,
+      "coupled_sled_recoil_sample_yaw_deg": 9.15,
       "recoil_detected": true,
       "passed": true
     }
   },
   "summary": {
     "TC-01": "PASS",
-    "TC-02": "PASS",
+    "TC-02": "ACTION_REQUIRED (ENVELOPE_PASS)",
     "TC-03": "PASS",
     "TC-04": "PASS",
     "TC-05": "PASS",
     "TC-06": "PASS",
     "TC-07": "PASS"
   },
+  "synthetic_vs_real_delta": {
+    "arm_moving_mass_kg": {
+      "synthetic": 0.35,
+      "real": 0.485006,
+      "delta_pct": 38.6
+    },
+    "arm_pitching_mass_kg": {
+      "synthetic": 0.26,
+      "real": 0.385,
+      "delta_pct": 48.1
+    },
+    "max_horiz_reach_mm": {
+      "synthetic": 370.0,
+      "real": 440.62,
+      "delta_mm": 70.62
+    },
+    "tc01_drift_0_005_mm": {
+      "synthetic": 3.638,
+      "real": 3.837,
+      "delta_mm": 0.199
+    },
+    "tc01_drift_0_02_mm": {
+      "synthetic": 14.552,
+      "real": 15.345,
+      "delta_mm": 0.793
+    },
+    "tc02_400g_dyn_min_pad_4kg_n": {
+      "synthetic": 3.29,
+      "real": -0.31,
+      "note": "Real 440.6 mm reach tips 4.0 kg sled dynamically; 5.0 kg yields +2.96 N"
+    },
+    "tc02_400g_dyn_min_pad_5kg_n": {
+      "synthetic": null,
+      "real": 2.96
+    },
+    "tc02_140g_max_reach_torque_kg_cm": {
+      "synthetic": 11.4,
+      "real": 14.55
+    },
+    "tc03_max_error_mm": {
+      "synthetic": 1.538,
+      "real": 1.435
+    },
+    "tc03_peak_shoulder_torque_kg_cm": {
+      "synthetic": 7.05,
+      "real": 10.4
+    },
+    "tc04_open_loop_rate": {
+      "synthetic": 0.5,
+      "real": 0.0
+    },
+    "tc04_visual_servo_rate": {
+      "synthetic": 1.0,
+      "real": 1.0
+    },
+    "tc04_visual_servo_mean_err_mm": {
+      "synthetic": 0.52,
+      "real": 1.34
+    },
+    "tc05_dock_success_rate": {
+      "synthetic": 1.0,
+      "real": 1.0
+    },
+    "tc05_max_robot_disp_mm": {
+      "synthetic": 3.91,
+      "real": 3.67
+    },
+    "tc05_max_target_disp_mm": {
+      "synthetic": 34.56,
+      "real": 32.85
+    },
+    "tc06_max_latency_ms": {
+      "synthetic": 96.0,
+      "real": 142.0
+    },
+    "tc07_momentum_error_pct": {
+      "synthetic": 2.1936,
+      "real": 2.1786
+    },
+    "baseline_snapshot": {
+      "mjcf_path": "sim/staride_so101_mujoco.xml",
+      "generated_at_utc": "2026-12-29T03:22:14Z",
+      "so101_moving_mass_kg": 0.35,
+      "so101_pitching_mass_kg": 0.26,
+      "max_horiz_reach_mm": 370.0,
+      "tc01_sled_total_mass_kg": 4.35,
+      "tc01_drift_0_02_mm": 14.552,
+      "tc01_drift_0_005_mm": 3.638,
+      "tc02_min_pad_force_400g_max_reach_n": 3.29,
+      "tc02_target_min_pad_force_5n_n": 3.31,
+      "tc02_peak_dyn_torque_140g_kg_cm": 12.0,
+      "tc02_cal_cube_400g_torque_true_pitch_kg_cm": 11.04,
+      "tc03_success_rate": 1.0,
+      "tc03_max_error_mm": 1.538,
+      "tc03_mean_error_mm": 0.724,
+      "tc03_peak_shoulder_torque_kg_cm": 7.05,
+      "tc04_open_loop_rate": 0.5,
+      "tc04_open_loop_mean_error_mm": 12.25,
+      "tc04_open_loop_mean_recoil_mm": 2.8,
+      "tc04_visual_servo_rate": 1.0,
+      "tc04_visual_servo_mean_error_mm": 0.52,
+      "tc04_visual_servo_max_error_mm": 0.71,
+      "tc05_dock_success_rate": 1.0,
+      "tc05_bumper_hits": 0,
+      "tc05_geofence_breaches": 0,
+      "tc05_max_robot_disp_mm": 3.91,
+      "tc05_max_target_disp_mm": 34.56,
+      "tc06_max_latency_ms": 96.0,
+      "tc07_dropped_frames": 0,
+      "tc07_max_skew_ms": 2.0,
+      "tc07_momentum_error_pct": 2.1936,
+      "tc07_recoil_sample_mm": [
+        -3.48,
+        5.95
+      ],
+      "tc07_recoil_sample_yaw_deg": -0.93
+    }
+  },
   "bom_recommendations": [
-    "BOM-04 (Structures): Add CNC 6061-T6 mounting ear (+15 mm) on Robot Base Sled for Pad A (R_tripod = 125 mm) with low-CoG ballast.",
-    "BOM-06 (Manipulator): Retain stock Feetech STS3215 SO-101 arm (INR 0 upgrade delta) with firmware 12.0 kg\u00b7cm ceiling and payload-aware reach envelope.",
-    "BOM-07 (Specimens): Enforce <= 210\u2013230 mm pickup radius / static dead-weight tipping fixture for 300\u2013400 g calibration cube."
+    "BOM-04 (Structures): Add +1.0 kg C36000 brass ballast slugs at Pads B/C (raising robot sled from 4.0 kg to 5.0 kg) so 400 g @ 440.6 mm stays positively loaded (2.96 N dyn, 4.66 N static). New Way S102501 pads easily support 80 N each.",
+    "BOM-06 (Manipulator): Retain stock Feetech ST-3215-C047 SO-101 arm with payload-aware firmware reach envelope enforced below 10.0 kg\u00b7cm rated continuous (12.0 kg\u00b7cm PRD peak): rail slots (264\u2013287 mm) operate at 8.65\u20139.41 kg\u00b7cm w/ 140 g.",
+    "BOM-07 (Specimens): Relocate cal_cube from (410, 135) mm (-154.7\u00b0, outside \u00b1110\u00b0 shoulder_pan limit) into forward hemisphere or treat strictly as static ballast/metrology cube."
   ],
-  "overall_status": "PASS"
+  "unconstrained_overall_status": "ACTION_REQUIRED",
+  "envelope_enforced_overall_status": "PASS",
+  "overall_status": "ACTION_REQUIRED"
 }

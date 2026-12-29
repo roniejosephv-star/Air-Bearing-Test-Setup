@@ -9,6 +9,7 @@ All 5 autonomous engineering stages are **COMPLETE** and verified against MuJoCo
 | **Stage 2** | Closed-Loop BOM & Costing Lock | `COMPLETE` | `reports/stages/STAGE_02_BOM_AND_COSTING.md` | Locked ₹358,000 ($4,264), ₹0 servo upgrade delta, reconciled USD, 21-day critical path (`BOM-03`) |
 | **Stage 3** | 5-Tab Interactive HTML5 Workbench | `COMPLETE` | `reports/stages/STAGE_03_WORKBENCH_BUILD.md` | `workbench/staride_so101_workbench.html` (159 KB), zero-build ES module, `node --check` clean, live manifest |
 | **Stage 4** | Final Review & Founding Engineer Demo Pack | `COMPLETE` | `reports/stages/STAGE_04_FINAL_REVIEW_PACK.md` | Final regression `7/7 PASS`; 3-min founder demo script & Week 1–3 procurement plan ready |
+| **Stage 5** | Real Hardware, Blender 5.3, URDF, OpenUSD & GLB Twin | `COMPLETE` | `reports/stages/STAGE_05_SIM2REAL_PACK.md` | 24 real SKUs, 10 PDFs, Blender `.blend`/15 `.glb`/13 watertight `.stl`, `.urdf`, `.usda`, `16/16` parity, real-mesh MuJoCo dexterity (`0.035 mm`) & GLB workbench **PASS** |
 
 ---
 

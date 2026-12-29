@@ -16,3 +16,7 @@ desktop.ini
 scratch/
 MUJOCO_LOG.TXT
 
+
+# Cloned upstream CAD repo
+hardware/upstream/SO-ARM100/
+

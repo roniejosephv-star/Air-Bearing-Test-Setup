@@ -1,0 +1,526 @@
+{
+  "schema_version": "1.0.0",
+  "blender_version": "5.3.1",
+  "render_engine": "CYCLES",
+  "coordinate_convention": {
+    "blender_and_stl": "Z-up, right-handed, 1 unit = 1 meter",
+    "glb": "glTF 2.0 standard Y-up (exported via export_yup=True)"
+  },
+  "table_usable_top_z_m": 0.0,
+  "nominal_placements_m": {
+    "robot_sled": [
+      0.5,
+      0.32499998807907104,
+      0.0
+    ],
+    "target_sled": [
+      0.5,
+      0.6399999856948853,
+      0.0
+    ],
+    "so101_base_link": [
+      0.5,
+      0.286165,
+      0.1224
+    ],
+    "so101_base_yaw_rad": 1.570796,
+    "specimens": {
+      "truss_left": [
+        0.23999999463558197,
+        0.41999998688697815,
+        0.0
+      ],
+      "truss_right": [
+        0.7599999904632568,
+        0.41999998688697815,
+        0.0
+      ],
+      "solar_left": [
+        0.19499999284744263,
+        0.25,
+        0.0
+      ],
+      "solar_right": [
+        0.8050000071525574,
+        0.25,
+        0.0
+      ],
+      "cal_cube": [
+        0.4099999964237213,
+        0.13500000536441803,
+        0.0
+      ]
+    }
+  },
+  "visual_glb": {
+    "granite_table": {
+      "path": "assets/meshes/visual/granite_table.glb",
+      "size_bytes": 2761576,
+      "verts": 1804,
+      "faces": 1423,
+      "bbox_min_zup_m": [
+        -0.02,
+        -0.02,
+        -0.78
+      ],
+      "bbox_max_zup_m": [
+        1.02,
+        0.82,
+        0.0155
+      ],
+      "local_origin": "world (0,0,0), usable granite top Z=0"
+    },
+    "gantry_vision": {
+      "path": "assets/meshes/visual/gantry_vision.glb",
+      "size_bytes": 280876,
+      "verts": 2188,
+      "faces": 1863,
+      "bbox_min_zup_m": [
+        -0.088,
+        -0.088,
+        -0.78
+      ],
+      "bbox_max_zup_m": [
+        1.2195,
+        0.888,
+        1.22028
+      ],
+      "local_origin": "world (0,0,0), gantry feet Z=-0.780"
+    },
+    "robot_sled": {
+      "path": "assets/meshes/visual/robot_sled.glb",
+      "size_bytes": 885556,
+      "verts": 8656,
+      "faces": 7721,
+      "bbox_min_zup_m": [
+        -0.15,
+        -0.11,
+        -0.0
+      ],
+      "bbox_max_zup_m": [
+        0.15711,
+        0.145,
+        0.1204
+      ],
+      "local_origin": "sled center (0,0,0), bottom of air bearings Z=0"
+    },
+    "target_sled": {
+      "path": "assets/meshes/visual/target_sled.glb",
+      "size_bytes": 636456,
+      "verts": 4850,
+      "faces": 4260,
+      "bbox_min_zup_m": [
+        -0.17,
+        -0.07,
+        -0.0
+      ],
+      "bbox_max_zup_m": [
+        0.17,
+        0.07,
+        0.0987
+      ],
+      "local_origin": "sled center (0,0,0), bottom of air bearings Z=0"
+    },
+    "truss": {
+      "path": "assets/meshes/visual/truss.glb",
+      "size_bytes": 109268,
+      "verts": 708,
+      "faces": 731,
+      "bbox_min_zup_m": [
+        -0.06,
+        -0.06,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.06,
+        0.06,
+        0.1404
+      ],
+      "local_origin": "specimen XY center, bottom foot Z=0"
+    },
+    "solar_panel": {
+      "path": "assets/meshes/visual/solar_panel.glb",
+      "size_bytes": 38704,
+      "verts": 176,
+      "faces": 158,
+      "bbox_min_zup_m": [
+        -0.125,
+        -0.06,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.125,
+        0.067,
+        0.0084
+      ],
+      "local_origin": "specimen XY center, bottom frame Z=0"
+    },
+    "cal_cube": {
+      "path": "assets/meshes/visual/cal_cube.glb",
+      "size_bytes": 23376,
+      "verts": 172,
+      "faces": 123,
+      "bbox_min_zup_m": [
+        -0.0305,
+        -0.0305,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.0305,
+        0.0305,
+        0.0615
+      ],
+      "local_origin": "cube XY center, bottom face Z=0"
+    },
+    "so101_base_link": {
+      "path": "assets/meshes/visual/so101_base_link.glb",
+      "size_bytes": 4597048,
+      "verts": 33530,
+      "faces": 67326,
+      "bbox_min_zup_m": [
+        -0.03098,
+        -0.05546,
+        -0.0024
+      ],
+      "bbox_max_zup_m": [
+        0.06464,
+        0.05546,
+        0.072
+      ],
+      "local_origin": "exact URDF base_link frame"
+    },
+    "so101_shoulder_link": {
+      "path": "assets/meshes/visual/so101_shoulder_link.glb",
+      "size_bytes": 3589224,
+      "verts": 29619,
+      "faces": 59359,
+      "bbox_min_zup_m": [
+        -0.0506,
+        -0.02788,
+        -0.0644
+      ],
+      "bbox_max_zup_m": [
+        0.0122,
+        0.0287,
+        0.0462
+      ],
+      "local_origin": "exact URDF shoulder_link frame"
+    },
+    "so101_upper_arm_link": {
+      "path": "assets/meshes/visual/so101_upper_arm_link.glb",
+      "size_bytes": 2591988,
+      "verts": 22542,
+      "faces": 45170,
+      "bbox_min_zup_m": [
+        -0.13017,
+        -0.0382,
+        -0.0135
+      ],
+      "bbox_max_zup_m": [
+        0.012,
+        0.012,
+        0.0538
+      ],
+      "local_origin": "exact URDF upper_arm_link frame"
+    },
+    "so101_lower_arm_link": {
+      "path": "assets/meshes/visual/so101_lower_arm_link.glb",
+      "size_bytes": 5390304,
+      "verts": 39767,
+      "faces": 79660,
+      "bbox_min_zup_m": [
+        -0.1451,
+        -0.015,
+        -0.012
+      ],
+      "bbox_max_zup_m": [
+        0.012,
+        0.0219,
+        0.0524
+      ],
+      "local_origin": "exact URDF lower_arm_link frame"
+    },
+    "so101_wrist_link": {
+      "path": "assets/meshes/visual/so101_wrist_link.glb",
+      "size_bytes": 5058384,
+      "verts": 35619,
+      "faces": 71310,
+      "bbox_min_zup_m": [
+        -0.02,
+        -0.06583,
+        -0.009
+      ],
+      "bbox_max_zup_m": [
+        0.01566,
+        0.012,
+        0.0533
+      ],
+      "local_origin": "exact URDF wrist_link frame"
+    },
+    "so101_gripper_link": {
+      "path": "assets/meshes/visual/so101_gripper_link.glb",
+      "size_bytes": 3024080,
+      "verts": 23920,
+      "faces": 47898,
+      "bbox_min_zup_m": [
+        -0.0352,
+        -0.028,
+        -0.10443
+      ],
+      "bbox_max_zup_m": [
+        0.0304,
+        0.0284,
+        0.001
+      ],
+      "local_origin": "exact URDF gripper_link frame"
+    },
+    "so101_moving_jaw_so101_v1_link": {
+      "path": "assets/meshes/visual/so101_moving_jaw_so101_v1_link.glb",
+      "size_bytes": 2052320,
+      "verts": 14103,
+      "faces": 28270,
+      "bbox_min_zup_m": [
+        -0.0123,
+        -0.082,
+        -0.0051
+      ],
+      "bbox_max_zup_m": [
+        0.01,
+        0.00999,
+        0.0429
+      ],
+      "local_origin": "exact URDF moving_jaw_so101_v1_link frame"
+    },
+    "staride_full_assembly": {
+      "path": "assets/meshes/visual/staride_full_assembly.glb",
+      "size_bytes": 30321556,
+      "verts": 218538,
+      "faces": 416161,
+      "bbox_min_zup_m": [
+        -0.088,
+        -0.088,
+        -0.78
+      ],
+      "bbox_max_zup_m": [
+        1.2195,
+        0.888,
+        1.22028
+      ],
+      "local_origin": "world (0,0,0), usable granite top Z=0"
+    }
+  },
+  "collision_stl": {
+    "robot_sled": {
+      "path": "assets/meshes/collision/robot_sled.stl",
+      "size_bytes": 3684,
+      "verts": 48,
+      "faces": 72,
+      "bbox_min_zup_m": [
+        -0.15,
+        -0.11,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.15,
+        0.145,
+        0.12
+      ]
+    },
+    "target_sled": {
+      "path": "assets/meshes/collision/target_sled.stl",
+      "size_bytes": 2484,
+      "verts": 32,
+      "faces": 48,
+      "bbox_min_zup_m": [
+        -0.17,
+        -0.07,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.17,
+        0.07,
+        0.068
+      ]
+    },
+    "assembly_rail": {
+      "path": "assets/meshes/collision/assembly_rail.stl",
+      "size_bytes": 1684,
+      "verts": 18,
+      "faces": 32,
+      "bbox_min_zup_m": [
+        -0.17,
+        -0.012,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.17,
+        0.012,
+        0.03
+      ]
+    },
+    "truss": {
+      "path": "assets/meshes/collision/truss.stl",
+      "size_bytes": 684,
+      "verts": 8,
+      "faces": 12,
+      "bbox_min_zup_m": [
+        -0.06,
+        -0.06,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.06,
+        0.06,
+        0.14
+      ]
+    },
+    "solar_panel": {
+      "path": "assets/meshes/collision/solar_panel.stl",
+      "size_bytes": 684,
+      "verts": 8,
+      "faces": 12,
+      "bbox_min_zup_m": [
+        -0.125,
+        -0.06,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.125,
+        0.06,
+        0.008
+      ]
+    },
+    "cal_cube": {
+      "path": "assets/meshes/collision/cal_cube.stl",
+      "size_bytes": 684,
+      "verts": 8,
+      "faces": 12,
+      "bbox_min_zup_m": [
+        -0.03,
+        -0.03,
+        0.0
+      ],
+      "bbox_max_zup_m": [
+        0.03,
+        0.03,
+        0.06
+      ]
+    },
+    "so101_base_link": {
+      "path": "assets/meshes/collision/so101_base_link.stl",
+      "size_bytes": 80084,
+      "verts": 638,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.03098,
+        -0.05489,
+        -0.00256
+      ],
+      "bbox_max_zup_m": [
+        0.06463,
+        0.05525,
+        0.06961
+      ]
+    },
+    "so101_shoulder_link": {
+      "path": "assets/meshes/collision/so101_shoulder_link.stl",
+      "size_bytes": 7684,
+      "verts": 78,
+      "faces": 152,
+      "bbox_min_zup_m": [
+        -0.05064,
+        -0.02638,
+        -0.06473
+      ],
+      "bbox_max_zup_m": [
+        0.01209,
+        0.02888,
+        0.04625
+      ]
+    },
+    "so101_upper_arm_link": {
+      "path": "assets/meshes/collision/so101_upper_arm_link.stl",
+      "size_bytes": 80084,
+      "verts": 728,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.13017,
+        -0.03837,
+        -0.0136
+      ],
+      "bbox_max_zup_m": [
+        0.01188,
+        0.01207,
+        0.05363
+      ]
+    },
+    "so101_lower_arm_link": {
+      "path": "assets/meshes/collision/so101_lower_arm_link.stl",
+      "size_bytes": 80084,
+      "verts": 708,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.14566,
+        -0.01509,
+        -0.0121
+      ],
+      "bbox_max_zup_m": [
+        0.01284,
+        0.02196,
+        0.05225
+      ]
+    },
+    "so101_wrist_link": {
+      "path": "assets/meshes/collision/so101_wrist_link.stl",
+      "size_bytes": 80084,
+      "verts": 764,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.01979,
+        -0.06611,
+        -0.00907
+      ],
+      "bbox_max_zup_m": [
+        0.01566,
+        0.01218,
+        0.05331
+      ]
+    },
+    "so101_gripper_link": {
+      "path": "assets/meshes/collision/so101_gripper_link.stl",
+      "size_bytes": 80084,
+      "verts": 742,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.0352,
+        -0.028,
+        -0.10448
+      ],
+      "bbox_max_zup_m": [
+        0.03033,
+        0.024,
+        0.00108
+      ]
+    },
+    "so101_moving_jaw_so101_v1_link": {
+      "path": "assets/meshes/collision/so101_moving_jaw_so101_v1_link.stl",
+      "size_bytes": 80084,
+      "verts": 768,
+      "faces": 1600,
+      "bbox_min_zup_m": [
+        -0.0123,
+        -0.08199,
+        -0.0051
+      ],
+      "bbox_max_zup_m": [
+        0.01004,
+        0.00993,
+        0.0429
+      ]
+    }
+  },
+  "stl_unit_notes": [
+    "All 13 follower STLs referenced in so101_new_calib.urdf verified in meters (max extent 0.051..0.142 m).",
+    "wrist_camera_mount_so101_v1.stl (optional accessory, not in base follower URDF) is exported in mm (66093x42593x35000) and auto-scaled x0.001 by importer."
+  ]
+}
