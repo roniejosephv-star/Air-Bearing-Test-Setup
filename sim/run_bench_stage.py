@@ -285,6 +285,7 @@ def run_bench_stage(
     vision_latency_steps: Optional[int] = None,
     vision_dropout_prob: Optional[float] = None,
     report_out: Optional[Path] = None,
+    traj_out: Optional[Path] = None,
 ) -> dict:
     assert stage in (1, 2, 3)
     lock_robot = (stage == 1)
@@ -293,7 +294,7 @@ def run_bench_stage(
     TRAJ_DIR.mkdir(parents=True, exist_ok=True)
     RENDER_DIR.mkdir(parents=True, exist_ok=True)
     video_path = RENDER_DIR / f"bench_stage{stage}_4mod.mp4"
-    traj_path = TRAJ_DIR / f"staride_replay_v2_stage{stage}.json"
+    traj_path = traj_out if traj_out is not None else (TRAJ_DIR / f"staride_replay_v2_stage{stage}.json")
     report_path = report_out if report_out is not None else (ROOT / "reports" / f"bench_stage{stage}_report.json")
 
     model = mujoco.MjModel.from_xml_path(str(MJCF_PATH))

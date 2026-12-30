@@ -42,8 +42,9 @@ SWEEP_CASES = [
 
 
 def _run_case(case: dict) -> dict:
-    # Write to a temp report so canonical bench_stage{1,2,3}_report.json is untouched!
+    # Write to temp report & traj so canonical bench_stage* & staride_replay_v2_stage* are NEVER overwritten!
     tmp_rep = ROOT / "reports" / f"_sweep_{case['id']}.json"
+    tmp_traj = ROOT / "reports" / "trajectories" / f"_sweep_{case['id']}.json"
     rep = run_bench_stage(
         stage=case["stage"],
         record_video=False,
@@ -54,9 +55,12 @@ def _run_case(case: dict) -> dict:
         vision_latency_steps=case["lat_steps"],
         vision_dropout_prob=case["drop_p"],
         report_out=tmp_rep,
+        traj_out=tmp_traj,
     )
     if tmp_rep.exists():
         tmp_rep.unlink()
+    if tmp_traj.exists():
+        tmp_traj.unlink()
     tr = rep["modules"]["truss_right"]
     return {
         "id": case["id"],
