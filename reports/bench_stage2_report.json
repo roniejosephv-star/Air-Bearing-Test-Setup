@@ -77,7 +77,12 @@
     }
   },
   "trajectory_path": "reports/trajectories/staride_replay_v2_stage2.json",
-  "video_path": null,
-  "keyframes": {},
-  "wall_time_s": 105.4
+  "video_path": "reports/renders/bench_stage2_4mod.mp4",
+  "keyframes": {
+    "bench_stage2_02_solar_pick.png": "reports/renders/bench_stage2_02_solar_pick.png",
+    "bench_stage2_03_carry_high.png": "reports/renders/bench_stage2_03_carry_high.png",
+    "bench_stage2_01_truss_pick.png": "reports/renders/bench_stage2_01_truss_pick.png",
+    "bench_stage2_04_all_docked.png": "reports/renders/bench_stage2_04_all_docked.png"
+  },
+  "wall_time_s": 356.9
 }

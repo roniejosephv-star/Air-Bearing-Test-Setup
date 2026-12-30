@@ -1,0 +1,11 @@
+rfq_line,vendor_class,sku_or_file,description,qty,est_lead,notes
+BOM-03a,New Way Air Bearings,S102501,"25 mm Flat Round Porous Carbon Air Bearing (Ø25x13, M3x0.5, 0.53 NLPM)",6,21 d,CRITICAL PATH
+BOM-03b,New Way Air Bearings,S8013B06,"13 mm Round-End Ball Mounting Screw (M10x0.75x54, 16 mm hex nut, 2.3 mm washer)",6,21 d,SOLD SEPARATELY!
+BOM-03c,New Way Air Bearings,S8013H03,Nut Housing Assembly (M10x0.75 ID / M16x2.0 OD),6,21 d,SOLD SEPARATELY!
+BOM-03d,SMC Pneumatics,KQ2L04-M3G,"Male Elbow One-Touch Fitting (M3x0.5 -> Ø4 mm OD PU tube, gasket seal)",6,7 d,Verify 6+2 spares
+BOM-04a,Local CNC (6061-T6),robot_sled_plate_6061_mm.stl,"300x258x8 mm plate, 46 mm Pad A ear, 3x M16x2.0 thru, 2x ballast pockets, <=0.05 mm flat",1,7 d,Sheet 1
+BOM-04b,Local CNC (6061-T6),target_sled_plate_6061_mm.stl,"340x140x8 mm plate, 3x M16x2.0 thru, 4x M5 rail holes, <=0.05 mm flat",1,7 d,Sheet 2
+BOM-04c,Local CNC (C36000),BALLAST-1KG-PAIR,2x 87x45x15 mm brass slugs (~1.0 kg pair) dropping into robot sled pockets,1,7 d,Recommended 5 kg opt
+BOM-07a,3D Print (PLA-CF),rail_dock_funnel_frame_mm.stl,"394.2x152.2x18.74 mm, 35° chamfered ±6 mm dock funnels, 0.2 mm / 4 walls / 35% gyroid",1,5 d,Sheet 2
+BOM-07b,3D Print (PLA-CF),cassette_solar_wing_mm.stl,"66x142x18 mm, 42.0 mm inner gap (5.0 mm/side clearance)",2,5 d,Sheet 3
+BOM-07c,3D Print (PLA-CF/TPU),thandle_specimen_adapter_mm.stl,34x34x46 mm T-handle w/ Ø16 mm stem + M4 thru bore,5,5 d,Sheet 3

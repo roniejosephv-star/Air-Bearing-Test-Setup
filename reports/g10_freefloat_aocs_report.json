@@ -1,0 +1,68 @@
+{
+  "gate": "G10",
+  "tether_k_nm": 0.0,
+  "rw_izz_kgm2": 0.0016,
+  "rw_tau_max_nm": 0.12,
+  "rcs_f_max_n": 0.4,
+  "picked_count": 4,
+  "docked_count": 4,
+  "rms_tau2_kgcm": 5.04,
+  "peak_tau2_kgcm": 12.0,
+  "peak_rw_tau_nm": 0.12,
+  "peak_rw_omega_rad_s": 39.74,
+  "peak_rw_momentum_nms": 0.0636,
+  "total_rcs_impulse_ns": 6.87,
+  "est_cold_gas_air_nl": 8.8,
+  "pct_of_0p35l_300bar_tank": 8.38,
+  "max_robot_recoil_mm": 15.35,
+  "max_robot_yaw_deg": 5.09,
+  "max_target_recoil_mm": 20.69,
+  "max_target_yaw_deg": 3.86,
+  "min_pad_fz_n": 10.62,
+  "worst_penetration_mm": 0.58,
+  "max_knock_mm": 0.0,
+  "modules": {
+    "solar_left": {
+      "picked_ok": true,
+      "docked_ok": true,
+      "pinch_fixed_n": 18.25,
+      "pinch_moving_n": 18.17,
+      "slot_xy_err_mm": 8.32,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": -0.02
+    },
+    "solar_right": {
+      "picked_ok": true,
+      "docked_ok": true,
+      "pinch_fixed_n": 18.41,
+      "pinch_moving_n": 18.33,
+      "slot_xy_err_mm": 7.66,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": 2.55
+    },
+    "truss_left": {
+      "picked_ok": true,
+      "docked_ok": true,
+      "pinch_fixed_n": 18.67,
+      "pinch_moving_n": 18.62,
+      "slot_xy_err_mm": 0.51,
+      "seat_z_err_mm": -0.0,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": -2.45
+    },
+    "truss_right": {
+      "picked_ok": true,
+      "docked_ok": true,
+      "pinch_fixed_n": 18.56,
+      "pinch_moving_n": 18.65,
+      "slot_xy_err_mm": 2.08,
+      "seat_z_err_mm": -0.01,
+      "upright_tilt_deg": 0.0,
+      "final_yaw_deg": 0.44
+    }
+  },
+  "video_path": "reports/renders/g10_freefloat_aocs_4mod.mp4",
+  "wall_time_s": 362.9
+}
