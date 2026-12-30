@@ -1,0 +1,6 @@
+[submodule "third_party/so101-sim2real"]
+	path = third_party/so101-sim2real
+	url = https://github.com/Aron0709/so101-sim2real.git
+[submodule "third_party/SMASHe"]
+	path = third_party/SMASHe
+	url = https://github.com/ashBabu/SMASHe.git

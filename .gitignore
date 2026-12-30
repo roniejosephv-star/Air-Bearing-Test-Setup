@@ -17,6 +17,9 @@ scratch/
 MUJOCO_LOG.TXT
 
 
+# Blender backup files
+*.blend1
+
 # Cloned upstream CAD repo
 hardware/upstream/SO-ARM100/
 
